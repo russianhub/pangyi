@@ -36,6 +36,17 @@ def render(svg, size: int, staging: Path) -> Image.Image:
         return image.convert("RGBA")
 
 
+def clean_edge(image: Image.Image, background: str) -> Image.Image:
+    # Only the outer beige silhouette is translucent. Keep the coverage values
+    # and remove RGB rounding from the renderer's premultiplied edge pixels.
+    alpha = image.getchannel("A")
+    fringe = alpha.point(lambda value: 255 if 0 < value < 255 else 0)
+    color = image.convert("RGB")
+    color.paste(background, (0, 0, *image.size), fringe)
+    color.putalpha(alpha)
+    return color
+
+
 def write_ico(path: Path, images: dict[int, Image.Image]) -> None:
     entries, payload = bytearray(), bytearray()
     position = 6 + 16 * len(images)
@@ -64,7 +75,7 @@ def outline(svg_path: Path, color: str):
     return tree
 
 
-def preview(out, icons, dark, light, font):
+def preview(out, icons, dark, light, font, ink):
     sheet = Image.new("RGB", (1100, 520), "#EFEAE5")
     draw = ImageDraw.Draw(sheet)
     label = ImageFont.load_default(size=20)
@@ -72,7 +83,7 @@ def preview(out, icons, dark, light, font):
         col, row = index % 4, index // 4
         x, y = 24 + col * 268, 18 + row * 240
         draw.rounded_rectangle((x, y, x + 248, y + 218), radius=16, fill="white")
-        draw.text((x + 16, y + 11), f"{size} px", fill="#2B211F", font=label)
+        draw.text((x + 16, y + 11), f"{size} px", fill=ink, font=label)
         # Magnify actual 16/20 px frames without resampling their pixels.
         zoom = min(8, 136 // size)
         shown = image.resize((size * zoom,) * 2, Image.Resampling.NEAREST) if zoom > 1 else image
@@ -91,7 +102,7 @@ def preview(out, icons, dark, light, font):
     social = Image.new("RGB", (1280, 640), "#FFFAF5")
     social.paste(icons[256], (116, 192), icons[256])
     name = ImageFont.truetype(font, 100, index=2)
-    ImageDraw.Draw(social).text((432, 316), "旁译 Pangyi", font=name, fill="#2B211F", anchor="lm")
+    ImageDraw.Draw(social).text((432, 316), "旁译 Pangyi", font=name, fill=ink, anchor="lm")
     social.save(out / "social-preview.png", optimize=True)
 
 
@@ -104,11 +115,12 @@ def main():
     svg = out / "icon.svg"
     master = ET.parse(svg)
     ink = master.getroot().find(f"{{{NAMESPACE}}}path[@id='mark-dark']").get("fill")
+    background = master.getroot().find(f"{{{NAMESPACE}}}rect[@id='background']").get("fill")
     icons, dark, light = {}, {}, {}
     with tempfile.TemporaryDirectory() as directory:
         staging = Path(directory)
         for size in sorted(set(ICO_SIZES + PNG_SIZES)):
-            image = render(master, size, staging)
+            image = clean_edge(render(master, size, staging), background)
             if size in PNG_SIZES:
                 image.save(out / f"icon-{size}.png", optimize=True)
             if size in ICO_SIZES:
@@ -119,7 +131,7 @@ def main():
                 frames[size] = render(tray, size, staging)
             write_ico(out / f"tray-{name}.ico", frames)
         write_ico(out / "pangyi.ico", icons)
-        preview(out, icons, dark, light, args.font)
+        preview(out, icons, dark, light, args.font, ink)
 
 
 if __name__ == "__main__":
