@@ -6,9 +6,9 @@ fn main() {
     build_busy_readings(&manifest);
     learned_index::build(&manifest);
     let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
-    let style = theme_style::prepare(&manifest, &out);
+    let style = theme_style::prepare(&out);
     let config = slint_build::CompilerConfiguration::new()
-        .with_include_paths(vec![style.join("fluent"), style])
+        .with_include_paths(vec![style.join("fluent"), style, manifest.join("ui")])
         .with_style("fluent".into());
     slint_build::compile_with_config(manifest.join("ui/slint-project.json"), config)
         .expect("编译设置界面失败");

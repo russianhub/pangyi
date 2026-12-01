@@ -5,15 +5,19 @@ use std::path::{Component, Path, PathBuf};
 
 use i_slint_compiler::fileaccess::builtin_contents;
 
-pub fn prepare(manifest: &Path, out: &Path) -> PathBuf {
+pub fn prepare(out: &Path) -> PathBuf {
     let root = out.join("pangyi-style");
     let mut files = HashSet::new();
     for path in ["fluent/std-widgets.slint", "fluent/style-base.slint"] {
         copy_widget(&root, Path::new(path), &mut files);
     }
-    let theme = manifest.join("ui/pangyi-theme.slint");
-    println!("cargo:rerun-if-changed={}", theme.display());
-    std::fs::copy(theme, root.join("fluent/pangyi-theme.slint")).unwrap();
+    // Remove the former copy so all imports share the UI theme global.
+    let duplicate = root.join("fluent/pangyi-theme.slint");
+    match std::fs::remove_file(duplicate) {
+        Ok(()) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => panic!("remove generated duplicate theme: {error}"),
+    }
     root
 }
 
