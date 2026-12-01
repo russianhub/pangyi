@@ -1,7 +1,10 @@
 mod learned_index;
+#[path = "../shared/windows_icon.rs"]
+mod windows_icon;
 
 fn main() {
     let manifest = std::path::PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
+    windows_icon::link_bin(manifest.parent().unwrap(), "pangyi-settings");
     build_busy_readings(&manifest);
     learned_index::build(&manifest);
     let ui = manifest.join("ui/app.slint");

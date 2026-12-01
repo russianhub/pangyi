@@ -158,11 +158,17 @@ sys.exit(0 if inner and inner in outer else 1)
     if ($code -ne 0) { throw "$Label does not contain the embedded file bytes" }
 }
 
+$iconVerifier = Join-Path $Repo "tools\check_brand_icons.py"
+$brand = Join-Path $Repo "assets\brand"
+foreach ($binary in @($dll64, $dll32, $settingsExe, $updater)) {
+    Invoke-Python @($iconVerifier, $binary, "1", (Join-Path $brand "pangyi.ico"))
+}
+
 # setup.rs 用 include_bytes! 引用 payload。测试只需要文件存在，不能把真正的 DLL 编进测试二进制。
 $payload = Join-Path $Repo "ime\payload"
 New-Item -ItemType Directory -Force -Path $payload | Out-Null
 $marker = [Text.Encoding]::ASCII.GetBytes("pangyi-ci-placeholder")
-foreach ($name in @("pangyi_ime.dll", "pangyi_ime-x86.dll", "pangyi.ico", "pangyi-updater.exe", "pangyi-settings.exe")) {
+foreach ($name in @("pangyi_ime.dll", "pangyi_ime-x86.dll", "pangyi-updater.exe", "pangyi-settings.exe")) {
     [System.IO.File]::WriteAllBytes((Join-Path $payload $name), $marker)
 }
 
@@ -177,9 +183,7 @@ Write-Host "updater tests"
 # 和 lock 里的根包版本一起改成标签；这里不再 cargo update。
 cargo test --locked --manifest-path updater/Cargo.toml
 
-# DLL 构建时不要留着占位图标，让 build.rs 走「图标不存在就跳过」那条路。
-Remove-Item -Recurse -Force $payload
-
+# 品牌 ICO 已提交，DLL 与 EXE 从同一文件编译 Windows 图标资源。
 Write-Host "building x64 DLL"
 cargo build --release --lib --locked --manifest-path ime/Cargo.toml
 $dll64 = Join-Path $Repo "ime\target\release\pangyi_ime.dll"
@@ -232,12 +236,7 @@ if (-not $hasMsvcrt) { throw "x86 DLL does not import msvcrt.dll: $($imports -jo
 New-Item -ItemType Directory -Force -Path $payload | Out-Null
 Copy-Item $dll64 (Join-Path $payload "pangyi_ime.dll") -Force
 Copy-Item $dll32 (Join-Path $payload "pangyi_ime-x86.dll") -Force
-Invoke-Python @(
-    (Join-Path $Repo "tools\make_ico.py"),
-    (Join-Path $Repo "ime\build\icon"),
-    (Join-Path $payload "pangyi.ico")
-)
-Assert-MinBytes (Join-Path $payload "pangyi.ico") 1000 "pangyi.ico"
+
 
 Write-Host "building updater"
 # 不带 --locked：发版时 release workflow 会先按标签同步 updater/Cargo.toml 的版本号，
@@ -268,6 +267,7 @@ $setup = Join-Path $Repo "ime\target\release\setup.exe"
 Assert-MinBytes $setup 40000000 "setup.exe"
 Assert-Pe $setup 0x8664 "setup.exe"
 Assert-Ascii $setup "/auth/v1"
+Invoke-Python @($iconVerifier, $setup, "1", (Join-Path $brand "pangyi.ico"))
 Assert-FileContains $setup $settingsExe "setup.exe / pangyi-settings.exe"
 $setupBytes = (Get-Item $setup).Length
 $setupMb = $setupBytes / 1MB
@@ -288,4 +288,13 @@ if ($env:GITHUB_STEP_SUMMARY) {
 | setup.exe | $setupBytes | $setupMbText |
 | pangyi-settings.exe (x64) | $settingsBytes | $settingsMbText |
 "@ | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+}
+
+
+if ($env:GITHUB_WORKFLOW -eq "CI") {
+    cargo build --locked --bin app --manifest-path ime/Cargo.toml
+    $companion = Join-Path $Repo "ime\target\debug\app.exe"
+    Invoke-Python @($iconVerifier, $companion, "1", (Join-Path $brand "pangyi.ico"))
+    Invoke-Python @($iconVerifier, $companion, "2", (Join-Path $brand "tray-dark.ico"))
+    Invoke-Python @($iconVerifier, $companion, "3", (Join-Path $brand "tray-light.ico"))
 }
