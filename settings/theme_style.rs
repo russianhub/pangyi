@@ -53,6 +53,10 @@ fn copy_widget(root: &Path, path: &Path, files: &mut HashSet<PathBuf>) {
     let patched = match uri.as_str() {
         "fluent/styling.slint" => palette(source),
         "fluent/button.slint" => danger_button(source),
+        "fluent/combobox.slint" => source.replace(
+            "background.border-color: FluentPalette.border;",
+            "background.border-color: FluentPalette.control-strong-stroke;",
+        ),
         "fluent/lineedit.slint" | "fluent/textedit.slint" => text_input(source),
         _ => source.into(),
     };
@@ -150,7 +154,7 @@ fn danger_button(source: &str) -> String {
         "border-color: root.primary ? FluentPalette.accent-control-border : FluentPalette.control-border;",
         "border-color: root.danger && root.enabled ? PangyiTheme.danger : root.primary ? FluentPalette.accent-control-border : FluentPalette.control-border;",
     ).replace("i-border.border-color: FluentPalette.border;",
-        "i-border.border-color: root.danger ? PangyiTheme.danger : FluentPalette.border;");
+        "i-border.border-color: root.danger ? PangyiTheme.danger : FluentPalette.control-border;");
     format!("import {{ PangyiTheme }} from \"pangyi-theme.slint\";\n{source}")
 }
 
