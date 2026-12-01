@@ -112,3 +112,6 @@ mod guard {
         false
     }
 }
+
+mod turtle;
+pub use turtle::{desktop_turtle_enabled, save_desktop_turtle};
