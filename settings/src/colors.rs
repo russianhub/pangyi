@@ -370,18 +370,21 @@ mod tests {
     #[test]
     fn mascot_hex_values_are_the_ones_drawn_in_the_window() {
         let ui = include_str!("../ui/app.slint");
+        let tokens = include_str!("../ui/pangyi-theme.slint");
         for dark in [false, true] {
             let mascot = mascot_palette(dark);
-            for hex in [
-                mascot.ink,
-                mascot.white,
-                mascot.blush,
-                mascot.red,
-                mascot.red_dark,
-                mascot.skin,
-                mascot.gold,
+            let shade = if dark { "-dark" } else { "" };
+            for (role, color) in [
+                (format!("mascot-ink{shade}"), mascot.ink),
+                ("white".into(), mascot.white),
+                (format!("mascot-blush{shade}"), mascot.blush),
+                ("mascot-red".into(), mascot.red),
+                ("mascot-red-dark".into(), mascot.red_dark),
+                ("mascot-skin".into(), mascot.skin),
+                ("mascot-gold".into(), mascot.gold),
             ] {
-                assert!(ui.contains(&hex.hex()), "界面里缺 {}", hex.hex());
+                assert!(ui.contains(&format!("PangyiTheme.{role}")));
+                assert!(tokens.contains(&format!("{role}: {};", color.hex())));
             }
         }
     }

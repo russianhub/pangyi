@@ -1,0 +1,65 @@
+// Settings-only design tokens. Windows Contrast Themes supply their own colors.
+export global PangyiTheme {
+    in property <bool> classic;
+    in property <bool> forced;
+    in property <color> system-bg;
+    in property <color> system-text;
+    in property <color> system-highlight;
+    in property <color> system-highlight-text;
+    in property <color> system-disabled;
+    out property <bool> custom: !classic || forced;
+    out property <bool> dark: SlintInternal.color-scheme == ColorScheme.dark;
+
+    out property <color> brand: forced ? system-highlight : #CF5C2D;
+    out property <color> bg: forced ? system-bg : dark ? #241C1B : #FFFBF7;
+    out property <color> surface: forced ? system-bg : dark ? #302624 : #FFFFFF;
+    out property <color> selected: forced ? system-highlight : dark ? #3A2B28 : #FDE9D8;
+    out property <color> hover-bg: forced ? system-bg : selected;
+    out property <color> border: forced ? system-text : dark ? #4A3A37 : #EADCD0;
+    out property <color> control-border: forced ? system-text : classic ? legacy-control-border : orange-control-border;
+    out property <color> orange-control-border: dark ? #917B74 : #8C7369;
+    out property <color> legacy-control-border: dark ? #898989 : #777777;
+    out property <color> text: forced ? system-text : dark ? #F7ECE4 : #2B211F;
+    out property <color> secondary: forced ? system-text : dark ? #BFAEA6 : #6B5B55;
+    out property <color> disabled-text: forced ? system-disabled : secondary;
+    out property <color> accent-fill: forced ? system-highlight : dark ? #E87950 : #B84C26;
+    out property <color> accent-hover: forced ? system-highlight : dark ? #F18A64 : #A5401F;
+    out property <color> accent-pressed: forced ? system-highlight : dark ? #DB704A : #8F3718;
+    out property <color> on-accent: forced ? system-highlight-text : dark ? #241C1B : #FFFFFF;
+    out property <color> selected-text: forced ? system-highlight-text : text;
+    out property <color> accent-text: forced ? system-text : dark ? #E87950 : #B0401A;
+    out property <color> focus: forced ? system-text : dark ? #F0916E : #B0401A;
+    // Original Fluent chrome plus the existing purple accent swatch.
+    out property <color> legacy-logo: #2FB8CC;
+    out property <color> legacy-purple: #9A70D8;
+    out property <color> legacy-fill: dark ? #A882E4 : legacy-purple.darker(0.22);
+    out property <color> legacy-on-fill: dark ? #1A102E : white;
+    out property <color> legacy-focus: dark ? white : #191919;
+    out property <float> legacy-muted-alpha: 0.66;
+    out property <float> legacy-hairline-alpha: 0.09;
+    out property <float> legacy-nav-selected-alpha: 0.08;
+    out property <float> legacy-hover-alpha: 0.05;
+    out property <float> legacy-card-alpha: 0.14;
+    out property <float> legacy-track-alpha: 0.6;
+    out property <float> legacy-thumb-alpha: 0.72;
+
+    // Candidate preview fallbacks and illustration colors stay independent of chrome.
+    out property <color> white: #FFFFFF;
+    out property <color> preview-border: #E3E6EA;
+    out property <color> preview-text: #1D1D1F;
+    out property <color> preview-secondary: #6B6B70;
+    out property <color> preview-fill: #DDF2F6;
+    out property <color> preview-accent: #17606C;
+    out property <color> preview-pink: #D46A9C;
+    out property <color> preview-orange: #E09640;
+    out property <color> preview-green: #3EB060;
+    out property <color> mascot-ink: #3A3A3E;
+    out property <color> mascot-ink-dark: #D9D9DE;
+    out property <color> mascot-blush: #F5A8B8;
+    out property <color> mascot-blush-dark: #B56A7C;
+    out property <color> mascot-red: #D94F4F;
+    out property <color> mascot-red-dark: #A93A3A;
+    out property <color> mascot-skin: #FFE3C9;
+    out property <color> mascot-gold: #FFD34D;
+    out property <color> danger: forced ? system-text : dark ? #FF8882 : #B3261E;
+}

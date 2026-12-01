@@ -1,14 +1,17 @@
 mod learned_index;
+mod theme_style;
 
 fn main() {
     let manifest = std::path::PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
     build_busy_readings(&manifest);
     learned_index::build(&manifest);
-    let ui = manifest.join("ui/app.slint");
-    println!("cargo:rerun-if-changed={}", ui.display());
-    // fluent 而不是 fluent-light / fluent-dark，深浅色留给运行时的 Palette.color-scheme。
-    let config = slint_build::CompilerConfiguration::new().with_style("fluent".into());
-    slint_build::compile_with_config(ui, config).expect("编译设置界面失败");
+    let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
+    let style = theme_style::prepare(&manifest, &out);
+    let config = slint_build::CompilerConfiguration::new()
+        .with_include_paths(vec![style.join("fluent"), style])
+        .with_style("fluent".into());
+    slint_build::compile_with_config(manifest.join("ui/slint-project.json"), config)
+        .expect("编译设置界面失败");
 }
 
 fn build_busy_readings(manifest: &std::path::Path) {

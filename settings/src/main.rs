@@ -12,7 +12,7 @@ mod lexicon_ui;
 use pangyi_settings::{
     accent_strong, data_dir, effective_dark, ensure_phrases_file, existing_file_or_dir,
     format_count, load_counts, load_dir, packs_dir, phrase_path, preview_palette, scaled_px,
-    scheme_kind, LocalCounts, OpenTarget, PreviewPalette, Rgb, SchemeKind, Settings, ACCENTS,
+    load_ui_theme, save_ui_theme, LocalCounts, OpenTarget, PreviewPalette, Rgb, Settings, UiTheme,
     ACCOUNT_ARG, ACCOUNT_EXE, ANNO_PX, INDEX_PX, MSG_NO_ACCOUNT, MSG_NO_UPDATER, TEXT_PX,
     UPDATER_DISABLE, UPDATER_ENABLE, UPDATER_EXE, UPDATER_MANUAL,
 };
@@ -67,6 +67,9 @@ fn run() -> Result<(), slint::PlatformError> {
     });
     ui.set_version(env!("CARGO_PKG_VERSION").into());
     wire(&ui, dir.clone());
+    apply_ui_theme(&ui, load_ui_theme(&dir));
+    #[cfg(windows)]
+    let _contrast_watcher = watch_contrast_theme(&ui);
     if let Err(err) = refresh(&ui, &dir) {
         ui.set_status(format!("没能读取设置：{err}").into());
     }
@@ -177,6 +180,25 @@ fn wire(ui: &MainWindow, dir: PathBuf) {
                 s.theme == index
             }),
         );
+    });
+
+    let theme_dir = dir.clone();
+    let weak = ui.as_weak();
+    ui.on_ui_theme_selected(move |index| {
+        let theme = match index {
+            0 => UiTheme::Orange,
+            1 => UiTheme::ClassicPurple,
+            _ => return,
+        };
+        if let Some(ui) = weak.upgrade() {
+            match save_ui_theme(&theme_dir, theme) {
+                Ok(()) => apply_ui_theme(&ui, theme),
+                Err(error) => {
+                    apply_ui_theme(&ui, load_ui_theme(&theme_dir));
+                    ui.set_status(format!("未能保存主题色：{error}").into());
+                }
+            }
+        }
     });
 
     let dir_accent = dir.clone();
@@ -364,7 +386,6 @@ fn push_settings(ui: &MainWindow, settings: &Settings, system_dark: bool) {
     ui.set_accent_index(settings.accent);
     ui.set_trmode(pangyi_settings::trmode_segment(settings.trmode));
     let dark = effective_dark(settings.theme, system_dark);
-    apply_scheme(ui, scheme_kind(settings.theme));
     let palette = preview_palette(settings.accent, dark);
     push_preview(ui, &palette, settings.scale, settings.horizontal);
     ui.set_mascot_dark(dark);
@@ -373,8 +394,7 @@ fn push_settings(ui: &MainWindow, settings: &Settings, system_dark: bool) {
     ui.set_dot2(color(accent_strong(2, dark)));
     ui.set_dot3(color(accent_strong(3, dark)));
     ui.set_dot4(color(accent_strong(4, dark)));
-    let accent_pick = usize::try_from(settings.accent.clamp(0, 4)).unwrap_or(0);
-    ui.set_on_accent(color(ACCENTS[accent_pick][usize::from(dark)].on_strong));
+
 }
 
 fn push_preview(ui: &MainWindow, palette: &PreviewPalette, scale: i32, horizontal: bool) {
@@ -398,15 +418,79 @@ fn push_stats(ui: &MainWindow, counts: &LocalCounts) {
     ui.set_stat_learned(format_count(counts.learned, "行").into());
 }
 
-fn apply_scheme(ui: &MainWindow, kind: SchemeKind) {
-    // 生成代码的 setter 用的是这套枚举。数值和设置文件里的 theme 不是同一套。
-    use slint::private_unstable_api::re_exports::ColorScheme;
-    let scheme = match kind {
-        SchemeKind::Light => ColorScheme::Light,
-        SchemeKind::Dark => ColorScheme::Dark,
-        SchemeKind::Follow => ColorScheme::Unknown,
+fn apply_ui_theme(ui: &MainWindow, theme: UiTheme) {
+    let classic = theme == UiTheme::ClassicPurple;
+    ui.global::<PangyiTheme>().set_classic(classic);
+    ui.set_ui_theme_index(i32::from(classic));
+}
+
+#[cfg(windows)]
+fn watch_contrast_theme(ui: &MainWindow) -> slint::Timer {
+    let weak = ui.as_weak();
+    let mut previous = None;
+    let update = move || {
+        let Some(ui) = weak.upgrade() else { return };
+        let current = windows_contrast_colors();
+        if current == previous {
+            return;
+        }
+        previous = current;
+        let palette = ui.global::<PangyiTheme>();
+        if let Some([bg, text, highlight, highlighted, disabled]) = current {
+            palette.set_system_bg(color(bg));
+            palette.set_system_text(color(text));
+            palette.set_system_highlight(color(highlight));
+            palette.set_system_highlight_text(color(highlighted));
+            palette.set_system_disabled(color(disabled));
+        }
+        palette.set_forced(current.is_some());
     };
-    ui.global::<Palette>().set_color_scheme(scheme);
+    let timer = slint::Timer::default();
+    let update = std::cell::RefCell::new(update);
+    (update.borrow_mut())();
+    timer.start(slint::TimerMode::Repeated, std::time::Duration::from_millis(750), move || {
+        (update.borrow_mut())();
+    });
+    timer
+}
+
+#[cfg(windows)]
+fn windows_contrast_colors() -> Option<[Rgb; 5]> {
+    #[repr(C)]
+    struct HighContrast {
+        size: u32,
+        flags: u32,
+        scheme: *mut u16,
+    }
+
+    #[link(name = "user32")]
+    extern "system" {
+        fn SystemParametersInfoW(action: u32, size: u32, data: *mut core::ffi::c_void, flags: u32) -> i32;
+        fn GetSysColor(index: i32) -> u32;
+    }
+
+    const GET_HIGH_CONTRAST: u32 = 0x0042;
+    const HIGH_CONTRAST_ON: u32 = 0x0001;
+    const WINDOW: i32 = 5;
+    const WINDOW_TEXT: i32 = 8;
+    const HIGHLIGHT: i32 = 13;
+    const HIGHLIGHT_TEXT: i32 = 14;
+    const GRAY_TEXT: i32 = 17;
+    let mut value = HighContrast {
+        size: std::mem::size_of::<HighContrast>() as u32,
+        flags: 0,
+        scheme: std::ptr::null_mut(),
+    };
+    let ok = unsafe {
+        SystemParametersInfoW(GET_HIGH_CONTRAST, value.size, (&mut value as *mut HighContrast).cast(), 0)
+    };
+    if ok == 0 || value.flags & HIGH_CONTRAST_ON == 0 {
+        return None;
+    }
+    Some([WINDOW, WINDOW_TEXT, HIGHLIGHT, HIGHLIGHT_TEXT, GRAY_TEXT].map(|index| {
+        let rgb = unsafe { GetSysColor(index) };
+        Rgb::new(rgb as u8, (rgb >> 8) as u8, (rgb >> 16) as u8)
+    }))
 }
 
 fn color(rgb: Rgb) -> slint::Color {

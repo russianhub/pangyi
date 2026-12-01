@@ -10,6 +10,7 @@ pub mod learned;
 mod local_files;
 mod settings_file;
 mod updater_cfg;
+mod ui_theme;
 #[path = "../../shared/quick_add.rs"]
 pub mod quick_add;
 pub use lexicon::quick_add_word;
@@ -34,6 +35,7 @@ pub use settings_file::{
     scale_value_for_segment, settings_path, theme_segment, trmode_segment, write_atomic, Loaded,
     Settings, TextFile, DEFAULT_BODY,
 };
+pub use ui_theme::{load_ui_theme, save_ui_theme, UiTheme};
 pub use updater_cfg::{
     read_updater_enabled, updater_enabled_text, ACCOUNT_ARG, ACCOUNT_EXE, MSG_NO_ACCOUNT,
     MSG_NO_UPDATER, OPEN_VERB, UPDATER_DISABLE, UPDATER_ENABLE, UPDATER_EXE, UPDATER_MANUAL,
