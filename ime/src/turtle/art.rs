@@ -1,4 +1,4 @@
-// The artwork is drawn in logical pixels. Only the head and neck geometry move.
+// Source-derived BGRA animation at the logical window size.
 pub const WIDTH: i32 = 182;
 pub const HEIGHT: i32 = 136;
 const MAX_LENGTH: usize = 12;
@@ -34,157 +34,50 @@ pub fn parse_point(text: &str) -> Option<(i32, i32)> {
     Some((x.parse().ok()?, y.parse().ok()?))
 }
 
-type Rgb = [u8; 3];
-
-struct Canvas<'a> {
-    pixels: &'a mut [u32],
-    width: i32,
-    height: i32,
-}
-
-impl Canvas<'_> {
-    fn shape(
-        &mut self,
-        center: (f32, f32),
-        radii: (f32, f32),
-        colors: (Rgb, Rgb),
-        distance: impl Fn(f32, f32) -> f32,
-    ) {
-        let sx = self.width as f32 / WIDTH as f32;
-        let sy = self.height as f32 / HEIGHT as f32;
-        let (cx, cy) = center;
-        let (rx, ry) = radii;
-        let left = (((cx - rx) * sx).floor() as i32 - 1).max(0);
-        let right = (((cx + rx) * sx).ceil() as i32 + 1).min(self.width);
-        let top = (((cy - ry) * sy).floor() as i32 - 1).max(0);
-        let bottom = (((cy + ry) * sy).ceil() as i32 + 1).min(self.height);
-        for row in top..bottom {
-            let y = ((row as f32 + 0.5) / sy - cy) / ry;
-            let shade = (y * 0.5 + 0.5).clamp(0.0, 1.0);
-            for col in left..right {
-                let x = ((col as f32 + 0.5) / sx - cx) / rx;
-                let coverage = (0.5 - distance(x, y) * (rx * sx).min(ry * sy)).clamp(0.0, 1.0);
-                let a = (coverage * 255.0).round() as u32;
-                if a == 0 {
-                    continue;
-                }
-                let pixel = &mut self.pixels[(row * self.width + col) as usize];
-                let old = *pixel;
-                let over = |shift: u32, foreground: u32| {
-                    (foreground * a + ((old >> shift) & 255u32) * (255 - a) + 127) / 255
-                };
-                let color = |i: usize| {
-                    (f32::from(colors.0[i]) * (1.0 - shade) + f32::from(colors.1[i]) * shade)
-                        .round() as u32
-                };
-                *pixel = over(24, 255) << 24
-                    | over(16, color(0)) << 16
-                    | over(8, color(1)) << 8
-                    | over(0, color(2));
-            }
-        }
-    }
-
-    fn oval(&mut self, x: f32, y: f32, rx: f32, ry: f32, light: Rgb, dark: Rgb) {
-        self.shape((x, y), (rx, ry), (light, dark), |x, y| x.hypot(y) - 1.0);
-    }
-}
+const FRAME_COUNT: usize = 37;
+const FRAME_BYTES: usize = (WIDTH * HEIGHT * 4) as usize;
+const SPRITES: &[u8] = include_bytes!("sprites/turtle.bgra.zlib");
 
 pub fn draw(pixels: &mut [u32], width: i32, height: i32, stretch: f32) {
-    pixels.fill(0);
-    let mut c = Canvas {
-        pixels,
-        width,
-        height,
-    };
-    let mint = [202, 242, 215];
-    let jade = [103, 170, 139];
-    let rim = [109, 176, 142];
-    let cream = [255, 233, 163];
-    let ink = [38, 52, 45];
-    // Far feet, belly, shell, and shell markings remain anchored.
-    c.oval(37., 111., 17., 14., mint, jade);
-    c.oval(92., 112., 18., 14., mint, jade);
-    c.oval(64., 99., 47., 21., mint, jade);
-    c.oval(59., 77., 46., 39., [149, 211, 168], [76, 140, 112]);
-    c.oval(60., 93., 48., 20., [161, 219, 177], rim);
-    c.oval(59., 72., 44., 34., [157, 221, 178], [92, 161, 128]);
-    for (x, y, radius) in [(40., 68., 16.), (71., 51., 11.)] {
-        c.shape(
-            (x, y),
-            (radius, radius),
-            ([255, 247, 195], cream),
-            |x, y| {
-                // The lobes cap the top and the diagonal folds into the lower point.
-                let x = x.abs() * 0.64;
-                let y = (1.0 - y) * 0.59;
-                let distance = if x + y > 1.0 {
-                    (x - 0.25).hypot(y - 0.75) - 0.5 * std::f32::consts::FRAC_1_SQRT_2
-                } else {
-                    let diagonal = (x + y).max(0.0) * 0.5;
-                    let d = x.hypot(y - 1.0).min((x - diagonal).hypot(y - diagonal));
-                    d.copysign(x - y)
-                };
-                distance / 0.59
-            },
-        );
-    }
-    c.oval(56., 113., 18., 15., mint, jade);
-
-    let head_x = 106. + 45. * stretch;
-    let head_y = 92. - 58. * stretch;
-    // Two rounded segments keep a constant neck width and lift the neck in an arc.
-    let (ax, ay) = (86., 97.);
-    let (dx, dy) = (head_x - ax, head_y - ay);
-    let (rx, ry) = (dx.abs() / 2. + 16., dy.abs() / 2. + 16.);
-    let (mx, my) = (dx * 0.54 + 7.0 * stretch, dy * 0.46 + 13.0 * stretch);
-    c.shape(
-        ((head_x + ax) / 2., (head_y + ay) / 2.),
-        (rx, ry),
-        (mint, jade),
-        |x, y| {
-            let (x, y) = (x * rx + dx / 2., y * ry + dy / 2.);
-            let squared_distance = |x: f32, y: f32, dx: f32, dy: f32| {
-                let t = ((x * dx + y * dy) / (dx * dx + dy * dy)).clamp(0., 1.);
-                (x - t * dx).powi(2) + (y - t * dy).powi(2)
-            };
-            let first = squared_distance(x, y, mx, my);
-            let second = squared_distance(x - mx, y - my, dx - mx, dy - my);
-            (first.min(second).sqrt() - 15.) / rx.min(ry)
-        },
-    );
-    c.oval(head_x, head_y, 28., 24., [220, 250, 223], [130, 193, 159]);
-    c.oval(
-        head_x + 6.,
-        head_y + 9.,
-        20.,
-        13.,
-        [246, 249, 210],
-        [219, 231, 176],
-    );
-    c.oval(
-        head_x - 8.,
-        head_y + 6.,
-        4.,
-        2.,
-        [249, 192, 171],
-        [241, 176, 157],
-    );
-    c.oval(
-        head_x + 22.,
-        head_y + 4.,
-        3.,
-        2.,
-        [249, 192, 171],
-        [241, 176, 157],
-    );
-    for (x, y) in [(head_x - 6., head_y - 1.), (head_x + 17., head_y - 4.)] {
-        c.oval(x, y, 3.8, 5., ink, ink);
-        c.oval(x - 1., y - 1.5, 1.2, 1.4, [255; 3], [255; 3]);
-    }
-    c.shape((head_x + 6., head_y + 5.), (5., 3.5), (ink, ink), |x, y| {
-        (x.hypot(y) - 0.70).abs().max(-y + 0.12) - 0.18
+    static ATLAS: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
+    let atlas = ATLAS.get_or_init(|| {
+        let limit = FRAME_COUNT * FRAME_BYTES;
+        let bytes = miniz_oxide::inflate::decompress_to_vec_zlib_with_limit(SPRITES, limit)
+            .expect("invalid embedded desktop turtle atlas");
+        assert_eq!(bytes.len(), limit);
+        bytes
     });
+    let frame = (stretch.clamp(0., 1.) * (FRAME_COUNT - 1) as f32).round() as usize;
+    let sprite = &atlas[frame * FRAME_BYTES..(frame + 1) * FRAME_BYTES];
+    if (width, height) == (WIDTH, HEIGHT) {
+        for (pixel, bgra) in pixels.iter_mut().zip(sprite.chunks_exact(4)) {
+            *pixel = u32::from_le_bytes(bgra.try_into().unwrap());
+        }
+        return;
+    }
+    let sample = |x: usize, y: usize, channel: usize| {
+        f32::from(sprite[(y * WIDTH as usize + x) * 4 + channel])
+    };
+    for y in 0..height {
+        let source_y =
+            ((y as f32 + 0.5) * HEIGHT as f32 / height as f32 - 0.5).clamp(0., (HEIGHT - 1) as f32);
+        let y0 = source_y as usize;
+        let y1 = (y0 + 1).min(HEIGHT as usize - 1);
+        let fy = source_y.fract();
+        for x in 0..width {
+            let source_x = ((x as f32 + 0.5) * WIDTH as f32 / width as f32 - 0.5)
+                .clamp(0., (WIDTH - 1) as f32);
+            let x0 = source_x as usize;
+            let x1 = (x0 + 1).min(WIDTH as usize - 1);
+            let fx = source_x.fract();
+            let bgra = std::array::from_fn(|channel| {
+                let top = (1. - fx) * sample(x0, y0, channel) + fx * sample(x1, y0, channel);
+                let bottom = (1. - fx) * sample(x0, y1, channel) + fx * sample(x1, y1, channel);
+                ((1. - fy) * top + fy * bottom).round() as u8
+            });
+            pixels[(y * width + x) as usize] = u32::from_le_bytes(bgra);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -212,6 +105,24 @@ mod tests {
             home([0, 0, 1920, 1040], (182, 136), Some((-1250, 436)), 16),
             (0, 436)
         );
+    }
+
+    #[test]
+    fn every_animation_frame_has_valid_premultiplied_pixels() {
+        let mut pixels = vec![0; (WIDTH * HEIGHT) as usize];
+        for frame in 0..FRAME_COUNT {
+            draw(
+                &mut pixels,
+                WIDTH,
+                HEIGHT,
+                frame as f32 / (FRAME_COUNT - 1) as f32,
+            );
+            assert!(pixels.iter().any(|&pixel| pixel >> 24 == 255));
+            for pixel in &pixels {
+                let [b, g, r, a] = pixel.to_le_bytes();
+                assert!(b <= a && g <= a && r <= a);
+            }
+        }
     }
 
     #[test]
