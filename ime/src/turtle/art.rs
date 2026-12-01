@@ -115,21 +115,17 @@ pub fn draw(pixels: &mut [u32], width: i32, height: i32, stretch: f32) {
             (radius, radius),
             ([255, 247, 195], cream),
             |x, y| {
-                // Two round lobes and a rounded point.
-                let x = x.abs();
-                let y = -y + 0.30;
+                // The lobes cap the top and the diagonal folds into the lower point.
+                let x = x.abs() * 0.64;
+                let y = (1.0 - y) * 0.59;
                 let distance = if x + y > 1.0 {
-                    (x - 0.5).hypot(y - 0.5) - 0.7071
+                    (x - 0.25).hypot(y - 0.75) - 0.5 * std::f32::consts::FRAC_1_SQRT_2
                 } else {
-                    let diagonal = ((x + y).max(0.0) * 0.5).min(0.5);
-                    let d = x.hypot(y).min((x - diagonal).hypot(y - diagonal));
-                    if x < y {
-                        -d
-                    } else {
-                        d
-                    }
+                    let diagonal = (x + y).max(0.0) * 0.5;
+                    let d = x.hypot(y - 1.0).min((x - diagonal).hypot(y - diagonal));
+                    d.copysign(x - y)
                 };
-                distance
+                distance / 0.59
             },
         );
     }
@@ -137,18 +133,24 @@ pub fn draw(pixels: &mut [u32], width: i32, height: i32, stretch: f32) {
 
     let head_x = 106. + 45. * stretch;
     let head_y = 92. - 58. * stretch;
-    // A capped segment keeps a constant neck width as the head moves.
+    // Two rounded segments keep a constant neck width and lift the neck in an arc.
     let (ax, ay) = (86., 97.);
     let (dx, dy) = (head_x - ax, head_y - ay);
     let (rx, ry) = (dx.abs() / 2. + 16., dy.abs() / 2. + 16.);
+    let (mx, my) = (dx * 0.54 + 7.0 * stretch, dy * 0.46 + 13.0 * stretch);
     c.shape(
         ((head_x + ax) / 2., (head_y + ay) / 2.),
         (rx, ry),
         (mint, jade),
         |x, y| {
             let (x, y) = (x * rx + dx / 2., y * ry + dy / 2.);
-            let t = ((x * dx + y * dy) / (dx * dx + dy * dy)).clamp(0., 1.);
-            ((x - t * dx).hypot(y - t * dy) - 15.) / rx.min(ry)
+            let squared_distance = |x: f32, y: f32, dx: f32, dy: f32| {
+                let t = ((x * dx + y * dy) / (dx * dx + dy * dy)).clamp(0., 1.);
+                (x - t * dx).powi(2) + (y - t * dy).powi(2)
+            };
+            let first = squared_distance(x, y, mx, my);
+            let second = squared_distance(x - mx, y - my, dx - mx, dy - my);
+            (first.min(second).sqrt() - 15.) / rx.min(ry)
         },
     );
     c.oval(head_x, head_y, 28., 24., [220, 250, 223], [130, 193, 159]);
