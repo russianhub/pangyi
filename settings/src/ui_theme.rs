@@ -111,6 +111,45 @@ mod tests {
             4.5,
             "classic dark purple control",
         );
+        let blend = |front: slint::Color, back: slint::Color, amount: f32| {
+            let channel =
+                |a, b| (f32::from(a) * amount + f32::from(b) * (1.0 - amount)).round() as u8;
+            slint::Color::from_rgb_u8(
+                channel(front.red(), back.red()),
+                channel(front.green(), back.green()),
+                channel(front.blue(), back.blue()),
+            )
+        };
+        let source = include_str!("../ui/pangyi-theme.slint");
+        let pressed: f32 = source
+            .lines()
+            .find_map(|line| {
+                line.trim()
+                    .strip_prefix("out property <float> legacy-pressed-opacity: ")
+            })
+            .unwrap()
+            .trim_end_matches(';')
+            .parse()
+            .unwrap();
+        for (background, accent, foreground) in [
+            ("FFFFFF", "005FB8", "FFFFFF"),
+            ("2C2C2C", "60CDFF", "000000"),
+        ] {
+            for amount in [1.0, 0.9, pressed] {
+                check(
+                    hex(foreground),
+                    blend(hex(accent), hex(background), amount),
+                    4.5,
+                    "classic Fluent button",
+                );
+            }
+            check(
+                hex(foreground),
+                hex("0078D4"),
+                4.5,
+                "classic Fluent text selection",
+            );
+        }
         for (dark, surface) in [(false, "FAFAFA"), (true, "2C2C2C")] {
             for (fg, min) in [("legacy-control-border", 3.0), ("danger", 4.5)] {
                 check(token(fg, dark), hex(surface), min, fg);

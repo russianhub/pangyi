@@ -114,6 +114,10 @@ fn palette(source: &str) -> String {
             {
                 if left.trim() == "out property <brush> text-accent-foreground-secondary" {
                     result.push_str(&format!("{left}: accent-foreground;\n"));
+                } else if *token == "accent-pressed" {
+                    result.push_str(&format!(
+                        "{left}: PangyiTheme.custom ? PangyiTheme.accent-pressed : accent-background.with-alpha(PangyiTheme.legacy-pressed-opacity);\n"
+                    ));
                 } else if *token == "control-border" {
                     result.push_str(&format!("{left}: PangyiTheme.control-border;\n"));
                 } else {
