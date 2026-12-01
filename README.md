@@ -4,8 +4,6 @@
 
 敲中文拼音，在 Windows 输入法的候选窗里看俄语释义。
 
-![旁译 v4.18.0：中文输入、俄语释义、本机运行；画面为功能示意](docs/hero-v4.18.0.jpg)
-
 **面向俄语学习者的 Windows 系统输入法。** 输入熟悉的中文拼音，在候选窗里查看对应的俄语释义；有重音的数据会显示重音。写作、聊天、记单词，都从一次输入开始。
 
 **[↓ 下载 v4.21.0 Windows 安装包](https://github.com/russianhub/pangyi/releases/download/v4.21.0/pangyi-v4.21.0.exe)** · [更新说明](docs/releases/v4.21.0.md) · [反馈问题](https://github.com/russianhub/pangyi/issues)
