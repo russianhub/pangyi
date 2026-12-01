@@ -158,12 +158,6 @@ sys.exit(0 if inner and inner in outer else 1)
     if ($code -ne 0) { throw "$Label does not contain the embedded file bytes" }
 }
 
-$iconVerifier = Join-Path $Repo "tools\check_brand_icons.py"
-$brand = Join-Path $Repo "assets\brand"
-foreach ($binary in @($dll64, $dll32, $settingsExe, $updater)) {
-    Invoke-Python @($iconVerifier, $binary, "1", (Join-Path $brand "pangyi.ico"))
-}
-
 # setup.rs 用 include_bytes! 引用 payload。测试只需要文件存在，不能把真正的 DLL 编进测试二进制。
 $payload = Join-Path $Repo "ime\payload"
 New-Item -ItemType Directory -Force -Path $payload | Out-Null
@@ -260,6 +254,12 @@ Write-Host ("pangyi-settings.exe size={0} bytes ({1:0.00} MB)" -f $settingsBytes
 # setup.rs 用 include_bytes! 引用这份文件，必须先于 setup.exe 放进 payload。
 Copy-Item $settingsExe (Join-Path $payload "pangyi-settings.exe") -Force
 Write-Host "copied pangyi-settings.exe into ime\payload before setup.exe"
+
+$iconVerifier = Join-Path $Repo "tools\check_brand_icons.py"
+$brand = Join-Path $Repo "assets\brand"
+foreach ($binary in @($dll64, $dll32, $settingsExe, $updater)) {
+    Invoke-Python @($iconVerifier, $binary, "1", (Join-Path $brand "pangyi.ico"))
+}
 
 Write-Host "building setup installer"
 cargo build --release --bin setup --features account --locked --manifest-path ime/Cargo.toml
