@@ -142,10 +142,9 @@ impl Index {
 
 pub fn builtin() -> &'static Index {
     static INDEX: std::sync::OnceLock<Index> = std::sync::OnceLock::new();
-    INDEX.get_or_init(|| Index::from_tsv(concat!(
-        include_str!("../dictionaries/russian-mirror-core.tsv"), "\n",
-        include_str!("../dictionaries/russian-mirror-ruwikt.tsv"),
-    ), false))
+    INDEX.get_or_init(|| {
+        Index::from_tsv(include_str!("../dictionaries/russian-mirror-core.tsv"), false)
+    })
 }
 
 #[allow(dead_code)] // called only by the input service
@@ -189,6 +188,31 @@ pub fn note_choice(dir: &Path, word: &str) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn release_contains_exactly_the_200_original_mirror_words() {
+        let expected: Vec<_> = include_str!("../dictionaries/russian-mirror-core.tsv")
+            .lines()
+            .filter(|line| !line.is_empty() && !line.starts_with('#'))
+            .map(|line| {
+                let mut fields = line.split('\t');
+                let word = fields.next().unwrap();
+                let trigger = fields.next().unwrap();
+                let gloss = fields.next().unwrap();
+                (key(trigger), word, gloss)
+            })
+            .collect();
+        let actual: std::collections::BTreeSet<_> = builtin().0.iter()
+            .flat_map(|(trigger, words)| words.iter()
+                .map(move |word| (trigger.clone(), word.head.as_str(), word.chinese.as_str())))
+            .collect();
+        assert_eq!(expected.len(), 200);
+        assert_eq!(actual.len(), 200);
+        assert_eq!(actual, expected.into_iter().collect());
+        for excluded in ["авиабилет", "альдегид", "галлий"] {
+            assert!(builtin().lookup(&Index::default(), excluded).is_empty());
+        }
+    }
+
     #[test]
     fn folds_only_matching_spelling() {
         assert_eq!(

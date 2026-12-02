@@ -55,9 +55,7 @@ License: MIT
 CC BY-SA 要求：署名 + 以相同方式共享。若本项目再分发上述数据的衍生表，
 必须保留本文件并沿用 CC BY-SA 许可。
 
-## 俄语镜像词表
+## 首版俄语镜像词表
 
-`dictionaries/russian-mirror-ruwikt.tsv` 仅选取内置词库中来源标记为
-`rw` 的俄语维基词典词条，筛取单个俄语词、去除注音重音并反向配对。
-来源为 Wiktionary.org，按 [CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/) 分发。
-`dictionaries/russian-mirror-core.tsv` 的常用词中文释义是本项目本次编写，按 MIT 分发。
+`dictionaries/russian-mirror-core.tsv` 的 200 条常用词中文释义由本项目编写，按 MIT 分发。
+本节只说明俄语镜像内置表。原有中文方向词库仍按上文列出的各自来源和许可分发。
