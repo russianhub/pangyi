@@ -11,7 +11,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from scipy.spatial import Delaunay
+from scipy.interpolate import RBFInterpolator
 
 
 WIDTH, HEIGHT, FRAMES = 182, 136, 37
@@ -57,26 +57,18 @@ def isolate(image, offset):
     return np.dstack((rgb.astype(np.float32) * alpha[..., None], alpha * 255.0))
 
 
-def coordinates(source, target, triangles):
-    """Map each output triangle to the corresponding area in a reference pose."""
-    ys, xs = np.mgrid[:SOURCE_HEIGHT, :SOURCE_WIDTH]
-    mapped_x = xs.astype(np.float32)
-    mapped_y = ys.astype(np.float32)
-    for tri in triangles:
-        destination = target[tri].astype(np.float32)
-        left, top, w, h = cv2.boundingRect(destination)
-        local = np.zeros((h, w), np.uint8)
-        cv2.fillConvexPoly(local, np.round((destination - (left, top)) * 256).astype(np.int32), 1, shift=8)
-        y, x = np.where(local)
-        x, y = x + left, y + top
-        affine = cv2.getAffineTransform(destination, source[tri].astype(np.float32))
-        mapped_x[y, x] = affine[0, 0]*x + affine[0, 1]*y + affine[0, 2]
-        mapped_y[y, x] = affine[1, 0]*x + affine[1, 1]*y + affine[1, 2]
-    return mapped_x, mapped_y
+def coordinates(source, target):
+    """Estimate a smooth displacement field between corresponding landmarks."""
+    grid_x, grid_y = np.meshgrid(np.linspace(0, SOURCE_WIDTH - 1, 86),
+                                 np.linspace(0, SOURCE_HEIGHT - 1, 73))
+    grid = np.column_stack((grid_x.ravel(), grid_y.ravel()))
+    lookup = RBFInterpolator(target, source - target, smoothing=45.0)
+    delta = lookup(grid).reshape(*grid_x.shape, 2).astype(np.float32)
+    return cv2.resize(delta, (SOURCE_WIDTH, SOURCE_HEIGHT), interpolation=cv2.INTER_CUBIC)
 
 
 def refine(warped, amount):
-    # The landmark mesh moves the head over large distances. A local flow pass
+    # The landmark field moves the head over large distances. A local flow pass
     # aligns the remaining contours before blending the two source textures.
     images = [
         cv2.cvtColor(np.uint8(np.clip(p[:, :, :3] + 248 * (1 - p[:, :, 3:] / 255), 0, 255)),
@@ -102,9 +94,10 @@ def frame(sprites, landmarks, position):
     else:
         a, b = landmarks[segment:segment + 2]
         middle = (1 - amount) * a + amount * b
-        triangles = Delaunay(middle).simplices
+        x, y = np.meshgrid(np.arange(SOURCE_WIDTH), np.arange(SOURCE_HEIGHT))
+        grid = np.float32(np.dstack((x, y)))
         warped = [
-            cv2.remap(pose, *coordinates(original, middle, triangles), cv2.INTER_LINEAR)
+            cv2.remap(pose, grid + coordinates(original, middle), None, cv2.INTER_LINEAR)
             for pose, original in zip(sprites[segment:segment + 2], (a, b))
         ]
         aligned = refine(warped, amount)
@@ -112,8 +105,9 @@ def frame(sprites, landmarks, position):
     # Keep the unobstructed shell and front foot anchored to the idle reference.
     y, x = np.mgrid[:SOURCE_HEIGHT, :SOURCE_WIDTH]
     shell = np.clip((128 - x) / 18, 0, 1)
+    shell_top = np.clip((182 - x) / 25, 0, 1) * np.clip((112 - y) / 23, 0, 1)
     feet = np.clip((y - 251) / 8, 0, 1) * np.clip((299 - x) / 12, 0, 1)
-    anchored = np.maximum(shell, feet)[..., None]
+    anchored = np.maximum(np.maximum(shell, shell_top), feet)[..., None]
     mixed = mixed * (1 - anchored) + sprites[0] * anchored
     scale = min(WIDTH / SOURCE_WIDTH, HEIGHT / SOURCE_HEIGHT)
     scaled_width = round(SOURCE_WIDTH * scale)
