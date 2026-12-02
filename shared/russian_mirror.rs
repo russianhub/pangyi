@@ -140,6 +140,52 @@ impl Index {
     }
 }
 
+pub fn builtin() -> &'static Index {
+    static INDEX: std::sync::OnceLock<Index> = std::sync::OnceLock::new();
+    INDEX.get_or_init(|| Index::from_tsv(concat!(
+        include_str!("../dictionaries/russian-mirror-core.tsv"), "\n",
+        include_str!("../dictionaries/russian-mirror-ruwikt.tsv"),
+    ), false))
+}
+
+#[allow(dead_code)] // called only by the input service
+pub fn note_choice(dir: &Path, word: &str) -> std::io::Result<()> {
+    use std::{fs, io::{self, Read, Write}};
+    if validate_word(word).is_err() { return Ok(()); }
+    fs::create_dir_all(dir)?;
+    let guard = fs::OpenOptions::new().create(true).truncate(false).read(true).write(true)
+        .open(dir.join("learned.lock"))?;
+    if guard.try_lock().is_err() { return Ok(()); }
+    let path = dir.join("learned.txt");
+    let mut body = String::new();
+    match fs::File::open(&path) {
+        Ok(file) => { file.take(262145).read_to_string(&mut body)?; }
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error),
+    }
+    if body.len() > 262144 { return Ok(()); }
+    let mut words = BTreeMap::new();
+    for line in body.lines() {
+        let Some((head, count)) = line.split_once('\t') else { continue };
+        if let Ok(count) = count.parse::<u32>() {
+            if validate_word(head).is_ok() { words.insert(head.to_owned(), count); }
+        }
+    }
+    if words.len() >= 5000 && !words.contains_key(word) { return Ok(()); }
+    let count = words.entry(word.to_owned()).or_default();
+    *count = count.saturating_add(1);
+    let temp = dir.join("learned.pending");
+    let result = (|| {
+        let mut file = fs::File::create(&temp)?;
+        for (head, count) in words { writeln!(file, "{head}\t{count}")?; }
+        file.sync_all()?;
+        drop(file);
+        fs::rename(&temp, &path)
+    })();
+    if result.is_err() { let _ = fs::remove_file(temp); }
+    result
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
