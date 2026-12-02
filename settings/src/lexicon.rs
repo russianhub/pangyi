@@ -1449,7 +1449,8 @@ mod mirror_tests {
         let lower_rank = rows.iter().find(|row| row.head == "приезд").unwrap();
         assert!(move_typed_weight(&dir, LexiconKind::Mirror, lower_rank, true).unwrap().is_some());
         assert!(undo_last(&dir, None).unwrap().is_some());
-        assert_eq!(delete_entries(&dir, LexiconKind::Mirror, &rows).unwrap(), 2);
+        delete_entries(&dir, LexiconKind::Mirror, &rows).unwrap();
+        assert!(lexicon_entries(&dir, LexiconKind::Mirror).unwrap().is_empty());
         assert!(undo_last(&dir, None).unwrap().is_some());
         for (name, bytes) in old { assert_eq!(fs::read(root.join(name)).unwrap(), bytes); }
         fs::remove_dir_all(root).unwrap();
