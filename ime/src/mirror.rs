@@ -25,20 +25,41 @@ fn profile(manager: Option<&ITfInputProcessorProfileMgr>) -> Option<TF_INPUTPROC
         .then_some(profile)
 }
 
+fn standard_letter(scan: u32, upper: bool) -> Option<char> {
+    let (keys, offset) = match scan {
+        0x29 => ("ё", 0),
+        0x10..=0x1b => ("йцукенгшщзхъ", scan - 0x10),
+        0x1e..=0x28 => ("фывапролджэ", scan - 0x1e),
+        0x2c..=0x34 => ("ячсмитьбю", scan - 0x2c),
+        _ => return None,
+    };
+    let letter = keys.chars().nth(offset as usize)?;
+    if upper {
+        letter.to_uppercase().next()
+    } else {
+        Some(letter)
+    }
+}
+
 fn character(active: &TF_INPUTPROCESSORPROFILE, vk: WPARAM, lp: LPARAM) -> Option<char> {
     let mut state = [0u8; 256];
     state[VK_SHIFT.0 as usize] = if shift_down() { 0x80 } else { 0 };
     state[VK_CAPITAL.0 as usize] = u8::from(caps_on());
-    let layout = unsafe { GetKeyboardLayout(0) };
-    let layout = if layout.0 as u16 == LANG {
-        layout
+    let current = unsafe { GetKeyboardLayout(0) };
+    let layout = if current.0 as u16 == LANG {
+        current
     } else {
         active.hklSubstitute
     };
-    if layout.0 as u16 != LANG {
-        return None;
-    }
     let scan = ((lp.0 as u32) >> 16) & 0x1ff;
+    let layout = if layout.0 as u16 != LANG {
+        if let Some(letter) = standard_letter(scan, shift_down() ^ caps_on()) {
+            return Some(letter);
+        }
+        current
+    } else {
+        layout
+    };
     let mut out = [0u16; 4];
     // Flag 4 keeps the layout's dead-key state unchanged while testing a key.
     let count = unsafe { ToUnicodeEx(vk.0 as u32, scan, &state, &mut out, 4, layout) };
@@ -353,6 +374,9 @@ mod tests {
 
     #[test]
     fn russian_oem_letters_and_candidate_selection() {
+        assert_eq!(standard_letter(0x29, true), Some('Ё'));
+        assert_eq!(standard_letter(0x19, false), Some('з'));
+        assert_eq!(standard_letter(0x12c, false), None);
         assert!(action(0xc0, Some('ё'), false, 0) == Some(Action::Insert('ё')));
         assert!(action(0x31, Some('1'), true, 2) == Some(Action::Pick(0)));
         assert!(action(0x31, Some('!'), true, 2) == Some(Action::Append('!')));

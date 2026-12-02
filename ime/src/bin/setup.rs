@@ -433,7 +433,7 @@ fn russian_profile(add: bool) -> windows::core::Result<()> {
         }
         if !found && !add { return Ok(()); }
         if add {
-            let layout = LoadKeyboardLayoutW(w!("00000419"), KLF_NOTELLSHELL)?;
+            let layout = LoadKeyboardLayoutW(w!("00000419"), KLF_NOTELLSHELL).unwrap_or_default();
             let name: Vec<_> = "旁译 · 俄语".encode_utf16().collect();
             let icon: Vec<_> = format!("{DIR}\\{ICO_NAME}").encode_utf16().collect();
             if let Err(error) = profiles.RegisterProfile(&CLSID, LANG, &PROFILE, &name, &icon,
@@ -643,10 +643,9 @@ unsafe fn open_settings_or_legacy() -> ! {
 fn main() {
     unsafe {
         let args: Vec<String> = std::env::args().collect();
-        if let Some(flag) = args.get(1).filter(|flag| matches!(flag.as_str(),
-            plan::ARG_ADD_RUSSIAN | plan::ARG_REMOVE_RUSSIAN)) {
-            if elevated() { change_russian(flag == plan::ARG_ADD_RUSSIAN); }
-            else { relaunch_elevated(flag); }
+        if let Some(add) = plan::russian_component_request(args.get(1).map(String::as_str)) {
+            if elevated() { change_russian(add); }
+            else { relaunch_elevated(if add { plan::ARG_ADD_RUSSIAN } else { plan::ARG_REMOVE_RUSSIAN }); }
             return;
         }
         let entry = plan::route(&args, installed_current());
