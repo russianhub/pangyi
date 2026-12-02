@@ -75,7 +75,7 @@ fn main() {
     let rc_src = format!(
         "#pragma code_page(65001)\n\
          1 ICON \"{ico}\"\n\
-         1 24 "{setup_manifest}"\n\
+         1 24 \"{setup_manifest}\"\n\
          \n\
          VS_VERSION_INFO VERSIONINFO\n\
          \x20FILEVERSION {v0},{v1},{v2},0\n\
