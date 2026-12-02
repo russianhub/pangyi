@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 pub const COMMAND: &str = "--add-candidate-from-stdin";
+pub const MIRROR_COMMAND: &str = "--add-russian-candidate-from-stdin";
 pub const EXISTS: i32 = 2;
 pub const FAILED: i32 = 3;
 pub const MAX_REQUEST_BYTES: u64 = 8192;

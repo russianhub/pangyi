@@ -269,6 +269,25 @@ Assert-MinBytes $setup 40000000 "setup.exe"
 Assert-Pe $setup 0x8664 "setup.exe"
 Assert-Ascii $setup "/auth/v1"
 Assert-FileContains $setup $settingsExe "setup.exe / pangyi-settings.exe"
+$mirrorCore = Join-Path $Repo "dictionaries/russian-mirror-core.tsv"
+$notice = Join-Path $Repo "NOTICE.md"
+foreach ($binary in @($dll64, $dll32, $settingsExe, $setup)) {
+    Assert-FileContains $binary $mirrorCore "$binary / original Russian mirror table"
+}
+Assert-FileContains $setup $notice "setup.exe / NOTICE.md"
+$mirrorAudit = @"
+import mmap, sys
+for file in sys.argv[1:]:
+    with open(file, "rb") as source, mmap.mmap(source.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        if data.find(b"russian-mirror-ruwikt.tsv") != -1 or data.find(
+            "\u7b5b\u53d6\u5355\u4e2a\u4fc4\u8bed\u8bcd".encode("utf-8")
+        ) != -1:
+            raise SystemExit(f"archived Russian mirror data or attribution found in {file}")
+"@
+$mirrorAuditPath = Join-Path ([System.IO.Path]::GetTempPath()) "pangyi-mirror-binary-audit.py"
+[System.IO.File]::WriteAllText($mirrorAuditPath, $mirrorAudit)
+Invoke-Python @($mirrorAuditPath, $dll64, $dll32, $settingsExe, $setup)
+
 $setupBytes = (Get-Item $setup).Length
 $setupMb = $setupBytes / 1MB
 Write-Host ("setup.exe size={0} bytes ({1:0.00} MB)" -f $setupBytes, $setupMb)

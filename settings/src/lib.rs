@@ -12,7 +12,7 @@ mod settings_file;
 mod updater_cfg;
 #[path = "../../shared/quick_add.rs"]
 pub mod quick_add;
-pub use lexicon::quick_add_word;
+pub use lexicon::{quick_add_word, quick_add_mirror};
 
 pub use colors::{
     accent_name, accent_strong, base_palette, effective_dark, mascot_palette, preview_palette,
@@ -21,7 +21,7 @@ pub use colors::{
 };
 pub use lexicon::{
     commit_import, crowded_reading, delete_entries, edit_lexicon, export_backup, lexicon_entries,
-    move_weight, preview_import, read_import, undo_action, undo_last, DuplicatePolicy,
+    move_weight, move_typed_weight, preview_import, read_import, undo_action, undo_last, DuplicatePolicy,
     ImportPreview, LexiconEntry, LexiconKind,
 };
 pub use local_files::{
@@ -115,3 +115,6 @@ mod guard {
 
 mod turtle;
 pub use turtle::{desktop_turtle_enabled, save_desktop_turtle};
+
+#[path = "../../shared/russian_mirror.rs"]
+pub mod russian_mirror;

@@ -24,8 +24,12 @@ pub struct LearnedWord {
     pub count: u32,
 }
 
-pub fn load(dir: &Path) -> Vec<LearnedWord> {
-    fn parse(text: &str) -> Option<Vec<LearnedWord>> {
+pub fn load(dir: &Path) -> Vec<LearnedWord> { load_typed(dir, false) }
+
+pub fn load_mirror(dir: &Path) -> Vec<LearnedWord> { load_typed(dir, true) }
+
+fn load_typed(dir: &Path, mirror: bool) -> Vec<LearnedWord> {
+    fn parse(text: &str, mirror: bool) -> Option<Vec<LearnedWord>> {
         let mut counts = BTreeMap::new();
         for line in text.lines().filter(|line| !line.trim().is_empty()) {
             let (head, count) = line.split_once('\t')?;
@@ -33,7 +37,7 @@ pub fn load(dir: &Path) -> Vec<LearnedWord> {
                 return None;
             }
             let count: u32 = count.trim().parse().ok()?;
-            if count > 0 && format::validate_head(head).is_ok() {
+            if count > 0 && valid_head(head, mirror) {
                 counts.insert(head, count);
             }
         }
@@ -46,7 +50,7 @@ pub fn load(dir: &Path) -> Vec<LearnedWord> {
         Some(words)
     }
 
-    read_text(dir, LEARNED_FILE).ok().and_then(|text| parse(&text)).unwrap_or_default()
+    read_text(dir, LEARNED_FILE).ok().and_then(|text| parse(&text, mirror)).unwrap_or_default()
 }
 
 fn read_text(dir: &Path, file: &str) -> io::Result<String> {
@@ -85,8 +89,25 @@ pub fn suggestions<'a>(dir: &Path, learned: &'a [LearnedWord]) -> Vec<&'a Learne
     filter(dir, learned).unwrap_or_default()
 }
 
-pub fn ignore(dir: &Path, head: &str) -> io::Result<()> {
-    if format::validate_head(head).is_err() || head.chars().any(char::is_control) {
+pub fn mirror_suggestions<'a>(dir: &Path, words: &'a [LearnedWord]) -> Vec<&'a LearnedWord> {
+    let hidden = ignored(dir).unwrap_or_default();
+    let known: HashSet<_> = lexicon_entries(dir, LexiconKind::Mirror).unwrap_or_default()
+        .into_iter().map(|row| row.head.to_lowercase()).collect();
+    words.iter().filter(|word| !hidden.contains(&word.head) && !known.contains(&word.head.to_lowercase()))
+        .take(SHOW_LIMIT).collect()
+}
+
+fn valid_head(head: &str, mirror: bool) -> bool {
+    if mirror { crate::russian_mirror::validate_word(head).is_ok() }
+    else { format::validate_head(head).is_ok() }
+}
+
+pub fn ignore(dir: &Path, head: &str) -> io::Result<()> { ignore_typed(dir, head, false) }
+
+pub fn ignore_mirror(dir: &Path, head: &str) -> io::Result<()> { ignore_typed(dir, head, true) }
+
+fn ignore_typed(dir: &Path, head: &str, mirror: bool) -> io::Result<()> {
+    if !valid_head(head, mirror) || head.chars().any(char::is_control) {
         return Err(io::Error::new(io::ErrorKind::InvalidInput, "无效的词头"));
     }
     let _lock = lock(dir)?;

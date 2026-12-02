@@ -62,9 +62,10 @@ struct Task {
     window: HWND,
     serial: usize,
     candidate: Candidate,
+    mirror: bool,
 }
 
-pub(crate) fn start(window: HWND, serial: usize, candidate: Candidate) -> bool {
+pub(crate) fn start(window: HWND, serial: usize, candidate: Candidate, mirror: bool) -> bool {
     if RUNNING.swap(true, Ordering::AcqRel) {
         return false;
     }
@@ -82,7 +83,7 @@ pub(crate) fn start(window: HWND, serial: usize, candidate: Candidate) -> bool {
             RUNNING.store(false, Ordering::Release);
             return false;
         }
-        let task = Box::into_raw(Box::new(Task { module, window, serial, candidate }));
+        let task = Box::into_raw(Box::new(Task { module, window, serial, candidate, mirror }));
         match CreateThread(None, 0, Some(worker), Some(task.cast()), THREAD_CREATION_FLAGS(0), None) {
             Ok(handle) => {
                 let _ = CloseHandle(handle);
@@ -121,7 +122,7 @@ fn write_candidate(task: &Task) -> Feedback {
         return Feedback::Busy;
     }
     let Ok(mut child) = Command::new(program)
-        .arg(protocol::COMMAND)
+        .arg(if task.mirror { protocol::MIRROR_COMMAND } else { protocol::COMMAND })
         .creation_flags(CREATE_NO_WINDOW.0)
         .stdin(Stdio::piped())
         .stdout(Stdio::null())

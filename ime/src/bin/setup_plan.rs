@@ -21,6 +21,24 @@ pub const PUBLIC_DESKTOP_LEGACY_LINK: &str = r"C:\Users\Public\Desktop\旁译 �
 
 pub const ARG_ACCOUNT: &str = "--account";
 pub const ARG_UNINSTALL: &str = "--uninstall";
+pub const ARG_ADD_RUSSIAN: &str = "--add-russian-profile";
+pub const ARG_REMOVE_RUSSIAN: &str = "--remove-russian-profile";
+pub const ARG_FRESH_RUSSIAN: &str = "--install-with-russian";
+pub const NOTICE_NAME: &str = "NOTICE.md";
+pub const LICENSE_NAME: &str = "LICENSE";
+
+pub fn russian_component_request(first_argument: Option<&str>) -> Option<bool> {
+    match first_argument {
+        Some(ARG_ADD_RUSSIAN) => Some(true),
+        Some(ARG_REMOVE_RUSSIAN) => Some(false),
+        _ => None,
+    }
+}
+
+pub fn fresh_russian_component(existing_install: bool, confirmed: bool) -> bool {
+    !existing_install && confirmed
+}
+
 pub const ARG_INSTALL: &str = "--install";
 pub const ARG_LEGACY_SETTINGS: &str = "--legacy-settings";
 
@@ -111,6 +129,8 @@ pub fn install_dir_keep_names() -> &'static [&'static str] {
         VERSION_FILE,
         ACCOUNT_EXAMPLE_NAME,
         UPDATER_NAME,
+        NOTICE_NAME,
+        LICENSE_NAME,
         "account.toml",
         SETTINGS_NAME,
     ]
@@ -161,6 +181,8 @@ pub fn uninstall_install_dir_files() -> &'static [&'static str] {
         VERSION_FILE,
         ACCOUNT_EXAMPLE_NAME,
         UPDATER_NAME,
+        NOTICE_NAME,
+        LICENSE_NAME,
     ]
 }
 
@@ -467,5 +489,27 @@ dependencies = [\n";
         assert!(src.contains("r\"C:\\Program Files\\Pangyi\\pangyi.exe\""));
         assert!(src.contains("pub const ACCOUNT_ARG: &str = \"--account\""));
         assert!(!src.contains("pangyi-settings.exe --account"));
+    }
+}
+
+#[cfg(test)]
+mod mirror_component_tests {
+    use super::*;
+    #[test]
+    fn only_a_confirmed_fresh_install_adds_russian() {
+        assert!(fresh_russian_component(false, true));
+        assert!(!fresh_russian_component(false, false));
+        assert!(!fresh_russian_component(true, true));
+        assert!(uninstall_install_dir_files().contains(&NOTICE_NAME));
+        assert!(uninstall_install_dir_files().contains(&LICENSE_NAME));
+    }
+
+    #[test]
+    fn russian_removal_is_an_explicit_action_for_downgrade() {
+        assert_eq!(russian_component_request(Some(ARG_REMOVE_RUSSIAN)), Some(false));
+        assert_eq!(russian_component_request(Some(ARG_ADD_RUSSIAN)), Some(true));
+        assert_eq!(russian_component_request(Some(ARG_UNINSTALL)), None);
+        assert_eq!(russian_component_request(Some(ARG_INSTALL)), None);
+        assert_eq!(russian_component_request(None), None);
     }
 }

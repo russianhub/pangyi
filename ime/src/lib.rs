@@ -8,6 +8,7 @@
 pub mod cand;
 pub mod dict;
 pub mod emoji;
+pub mod mirror;
 mod gloss_override;
 mod packs;
 mod quick_add;
@@ -155,6 +156,8 @@ struct TextService {
     /// 连接点被占满时我们要一直有机会重试，但不能每来一次焦点事件就猛打一次。
     last_advise_ms: Cell<u32>,
     buf: RefCell<String>,
+    mirror_buffer: Cell<bool>,
+    profile_manager: RefCell<Option<windows::Win32::UI::TextServices::ITfInputProcessorProfileMgr>>,
     /// 拼音串里的插入位置（字节下标，拼音全是 ASCII 所以字节=字符）。
     /// v4.14.0：←/→ 移动光标、字母插在光标处、退格/Delete 吃光标，
     /// 微软拼音同款「改前面打错的字母」。
@@ -175,6 +178,8 @@ impl TextService {
             active: Cell::new(false),
             last_advise_ms: Cell::new(0),
             buf: RefCell::new(String::new()),
+            mirror_buffer: Cell::new(false),
+            profile_manager: RefCell::new(None),
             #[cfg(windows)]
             turtle: turtle::Host::default(),
             cursor: Cell::new(0),
@@ -205,6 +210,7 @@ impl ITfTextInputProcessorEx_Impl for TextService {
 /// std::sync::Mutex 不可重入，于是敲第一个字母就把输入线程锁死，
 /// 表现就是"切到旁译之后打不出字，得重新开一个程序才行"。
 fn set_all_cands(hits: Vec<dict::Hit>, key: &str) {
+    cand::set_mirror(false);
     {
         let mut g = ALL_CANDS.lock().unwrap();
         g.clear();
@@ -557,6 +563,9 @@ impl TextService {
         }
 
         self.active.set(true);
+        *self.profile_manager.borrow_mut() = mirror::manager().ok();
+        self.mirror_buffer.set(self.mirror_profile().is_some());
+        status::set_active(!self.mirror_buffer.get());
         self.advised.set(false);
         self.last_advise_ms.set(0);
         // 按键接收器只在这里挂 —— 这是 TSF 规定唯一正确的时机
@@ -618,6 +627,8 @@ impl TextService {
         self.turtle.stop();
         // 先落闸：之后任何焦点事件都不允许再挂接收器
         self.active.set(false);
+        self.profile_manager.borrow_mut().take();
+        self.mirror_buffer.set(false);
 
         // 1) 撤按键接收器。老版本只把 advised 置回 false 却不撤，
         //    TSF 那边的订阅还留着，切回来时行为就不确定了。
@@ -714,6 +725,13 @@ impl ITfKeyEventSink_Impl for TextService {
     fn OnTestKeyDown(&self, _pic: Option<&ITfContext>, wparam: WPARAM, lp: LPARAM) -> Result<BOOL> {
         // Caps 影子状态维护放最前面：大写分支（下面 line 570 一带）全靠它
         track_caps(wparam);
+        if let Some(profile) = self.mirror_profile() {
+            return Ok(BOOL(self.mirror_claim(&profile, wparam, lp) as i32));
+        }
+        if self.mirror_buffer.get() {
+            return Ok(BOOL((!command_modifier_down() && letter_vk(wparam.0).is_some()
+                && !settings::english() && !shift_down() && !caps_on()) as i32));
+        }
         // Shift 的按下/抬起在测试回调里直接记，不靠 OnKeyDown/OnKeyUp：
         // 按 TSF 契约，OnKeyDown/OnKeyUp 只在测试回调返回 TRUE 时才会被回调，
         // 而 Shift 不能被 claim（会吞掉 Shift+字母、Shift+方向键）。
@@ -781,6 +799,11 @@ impl ITfKeyEventSink_Impl for TextService {
     }
 
     fn OnKeyDown(&self, pic: Option<&ITfContext>, wparam: WPARAM, lp: LPARAM) -> Result<BOOL> {
+        if let Some(profile) = self.mirror_profile() {
+            return self.mirror_key(&profile, pic, wparam, lp);
+        }
+        self.sync_direction(false, pic);
+
         if let Some(candidate) = self.quick_add_candidate(wparam, lp) {
             unsafe { cand::quick_add(candidate); }
             return Ok(BOOL(1));

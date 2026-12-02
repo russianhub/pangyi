@@ -54,6 +54,8 @@ fn quote(p: &Path) -> String {
 fn main() {
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
     let ico = manifest.join("payload").join("pangyi.ico");
+    let setup_manifest = manifest.join("build/setup.manifest");
+    println!("cargo:rerun-if-changed=build/setup.manifest");
     println!("cargo:rerun-if-changed=payload/pangyi.ico");
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=payload/pangyi_ime.dll");
@@ -73,6 +75,7 @@ fn main() {
     let rc_src = format!(
         "#pragma code_page(65001)\n\
          1 ICON \"{ico}\"\n\
+         1 24 \"{setup_manifest}\"\n\
          \n\
          VS_VERSION_INFO VERSIONINFO\n\
          \x20FILEVERSION {v0},{v1},{v2},0\n\
@@ -102,7 +105,8 @@ fn main() {
          \x20       VALUE \"Translation\", 0x804, 1200\n\
          \x20   END\n\
          END\n",
-        ico = quote(&ico)
+        ico = quote(&ico),
+        setup_manifest = quote(&setup_manifest)
     );
 
     let rc_path = out_dir.join("pangyi.rc");
@@ -126,6 +130,11 @@ fn main() {
     match status {
         Ok(s) if s.success() && obj.is_file() => {
             // 只贴到 setup 这个 bin 上（桌面上的「旁译.exe」就是它），DLL 不带资源
+            if target.ends_with("windows-msvc") {
+                // The resource object already contains RT_MANIFEST; link.exe
+                // must not generate a second manifest resource.
+                println!("cargo:rustc-link-arg-bin=setup=/MANIFEST:NO");
+            }
             println!("cargo:rustc-link-arg-bin=setup={}", quote(&obj));
         }
         other => {
