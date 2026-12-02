@@ -67,7 +67,7 @@ def coordinates(source, target):
     return cv2.resize(delta, (SOURCE_WIDTH, SOURCE_HEIGHT), interpolation=cv2.INTER_CUBIC)
 
 
-def refine(warped, amount):
+def refine(warped, amount, segment):
     # The landmark field moves the head over large distances. A local flow pass
     # aligns the remaining contours before blending the two source textures.
     images = [
@@ -78,8 +78,17 @@ def refine(warped, amount):
     flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     y, x = np.mgrid[:SOURCE_HEIGHT, :SOURCE_WIDTH]
     grid = np.float32(np.dstack((x, y)))
+    # The underside emerging between the short and long poses has no matching
+    # texture in the other pose. Frame-local flow can snap between the neck,
+    # foot and background there. Use the smooth landmark motion in that area.
+    strength = 1.0
+    if segment == 1:
+        across = np.clip((x - 177) / 37, 0, 1)
+        down = np.clip((y - 112) / 42, 0, 1)
+        smooth = lambda t: t * t * (3 - 2 * t)
+        strength = (1 - smooth(across) * smooth(down)).astype(np.float32)[..., None]
     return [
-        cv2.remap(warped[i], grid - ratio * flow.calc(images[i], images[1-i], None),
+        cv2.remap(warped[i], grid - ratio * strength * flow.calc(images[i], images[1-i], None),
                   None, cv2.INTER_LINEAR)
         for i, ratio in enumerate((amount, 1 - amount))
     ]
@@ -100,7 +109,7 @@ def frame(sprites, landmarks, position):
             cv2.remap(pose, grid + coordinates(original, middle), None, cv2.INTER_LINEAR)
             for pose, original in zip(sprites[segment:segment + 2], (a, b))
         ]
-        aligned = refine(warped, amount)
+        aligned = refine(warped, amount, segment)
         mixed = (1 - amount) * aligned[0] + amount * aligned[1]
     # Keep the unobstructed shell and front foot anchored to the idle reference.
     y, x = np.mgrid[:SOURCE_HEIGHT, :SOURCE_WIDTH]

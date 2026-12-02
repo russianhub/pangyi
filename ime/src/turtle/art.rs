@@ -126,6 +126,36 @@ mod tests {
     }
 
     #[test]
+    fn lower_neck_changes_smoothly_between_input_poses() {
+        let atlas = miniz_oxide::inflate::decompress_to_vec_zlib_with_limit(
+            SPRITES,
+            FRAME_COUNT * FRAME_BYTES,
+        )
+        .unwrap();
+        let mut total = 0;
+        let mut samples = 0;
+        // Measure the change in pixel velocity under the neck. A steadily
+        // moving outline is expected, but frame-local alignment can jump.
+        for frame in 17..35 {
+            for y in 85..113 {
+                for x in 111..142 {
+                    let pixel = ((y * WIDTH + x) * 4) as usize;
+                    for channel in 0..4 {
+                        let value = |index| i32::from(atlas[index * FRAME_BYTES + pixel + channel]);
+                        total += (value(frame - 1) - 2 * value(frame) + value(frame + 1)).abs();
+                        samples += 1;
+                    }
+                }
+            }
+        }
+        assert!(
+            total < 5 * samples,
+            "under-neck flicker score: {}",
+            total as f32 / samples as f32
+        );
+    }
+
+    #[test]
     fn transparent_corners_and_fixed_shell_and_foot() {
         let mut pixels = vec![0; (WIDTH * HEIGHT) as usize];
         draw(&mut pixels, WIDTH, HEIGHT, 0.0);
