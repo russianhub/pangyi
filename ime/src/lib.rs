@@ -210,6 +210,7 @@ impl ITfTextInputProcessorEx_Impl for TextService {
 /// std::sync::Mutex 不可重入，于是敲第一个字母就把输入线程锁死，
 /// 表现就是"切到旁译之后打不出字，得重新开一个程序才行"。
 fn set_all_cands(hits: Vec<dict::Hit>, key: &str) {
+    cand::set_mirror(false);
     {
         let mut g = ALL_CANDS.lock().unwrap();
         g.clear();

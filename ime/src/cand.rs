@@ -36,6 +36,12 @@ static SEL: AtomicUsize = AtomicUsize::new(0);
 /// 青条选中哪一侧：false = 中文（默认），true = 俄语侧 —— 上屏只出俄语，
 /// 中文不输入。←/→ 切换，鼠标点俄语列同样进入；每次换新候选组自动回中文侧。
 static RU_SEL: AtomicBool = AtomicBool::new(false);
+static MIRROR: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub(crate) fn set_mirror(enabled: bool) {
+    MIRROR.store(enabled, Ordering::Relaxed);
+}
+
 /// 俄语侧选中第几个义项（0 起）。只在 ru_sel 且该行义项 ≥2 时有意义；
 /// 换候选组 / 换行 / 切侧都归零，→ 循环、鼠标点哪个义项就落在哪个（v4.9.0）。
 static RU_SENSE: AtomicUsize = AtomicUsize::new(0);
@@ -852,7 +858,7 @@ unsafe extern "system" fn proc_cand(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> 
             let y = ((l.0 >> 16) as i16) as i32;
             if let Some((i, ru)) = hit_test(x, y) {
                 select(i);
-                set_ru_sel(ru && !crate::settings::horizontal());
+                set_ru_sel(ru && !MIRROR.load(Ordering::Relaxed) && !crate::settings::horizontal());
                 // 点俄语列时记下点中的义项（v4.9.0）：必须先 set_ru_sel 再 store，
                 // 顺序承重 —— set_ru_sel 内部会归零，先 store 会被抹掉
                 if ru && !crate::settings::horizontal() {

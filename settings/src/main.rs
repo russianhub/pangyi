@@ -23,10 +23,15 @@ use pangyi_settings::quick_add;
 slint::include_modules!();
 
 fn main() {
-    if std::env::args().nth(1).as_deref() == Some(quick_add::COMMAND) {
+    let command = std::env::args().nth(1);
+    let mirror = command.as_deref() == Some(quick_add::MIRROR_COMMAND);
+    if mirror || command.as_deref() == Some(quick_add::COMMAND) {
         let result = serde_json::from_reader(std::io::stdin().lock().take(quick_add::MAX_REQUEST_BYTES + 1))
             .map_err(std::io::Error::other)
-            .and_then(|candidate| pangyi_settings::quick_add_word(&data_dir(), candidate));
+            .and_then(|candidate| {
+                if mirror { pangyi_settings::quick_add_mirror(&data_dir(), candidate) }
+                else { pangyi_settings::quick_add_word(&data_dir(), candidate) }
+            });
         std::process::exit(match result {
             Ok(true) => 0,
             Ok(false) => quick_add::EXISTS,
@@ -76,6 +81,16 @@ fn run() -> Result<(), slint::PlatformError> {
 
 fn wire(ui: &MainWindow, dir: PathBuf) {
     let ui_weak = ui.as_weak();
+    let weak = ui_weak.clone();
+    ui.on_russian_profile_change(move |add| {
+        let arg = if add { "--add-russian-profile" } else { "--remove-russian-profile" };
+        let result = spawn_program(ACCOUNT_EXE, &[arg], false)
+            .map_err(|error| format!("无法打开旁译安装组件：{error}"));
+        if let Some(ui) = weak.upgrade() {
+            set_action_status(&ui, result);
+        }
+    });
+
     lexicon_ui::wire(ui, &dir);
 
     let path = dir.clone();

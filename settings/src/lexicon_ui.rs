@@ -6,7 +6,7 @@ use std::rc::Rc;
 use pangyi_settings::learned::{self, LearnedWord, Preparation};
 use pangyi_settings::{
     commit_import, crowded_reading, delete_entries, edit_lexicon, export_backup, lexicon_entries,
-    load_counts, move_weight, preview_import, read_import, undo_action, undo_last, DuplicatePolicy,
+    load_counts, move_typed_weight, preview_import, read_import, undo_action, undo_last, DuplicatePolicy,
     ImportPreview, LexiconEntry, LexiconKind,
 };
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
@@ -50,7 +50,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
     ui.on_lex_filter(move || {
         let Some(ui) = weak.upgrade() else { return };
         let mut state = state.borrow_mut();
-        match lexicon_entries(&folder, kind(&ui)) {
+        match lexicon_entries(&scope(&ui, &folder), kind(&ui)) {
             Ok(mut entries) => {
                 state.all = entries.clone();
                 let live: HashSet<_> = entries.iter().collect();
@@ -160,9 +160,17 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
 
     let weak = ui.as_weak();
     let state = editor.clone();
+    let folder = dir.to_path_buf();
+    let was_mirror = std::cell::Cell::new(false);
     ui.on_lex_kind_changed(move || {
         if let Some(ui) = weak.upgrade() {
             state.borrow_mut().selected.clear();
+            let mirror = kind(&ui) == LexiconKind::Mirror;
+            if was_mirror.replace(mirror) != mirror {
+                ui.set_learned_open(false);
+                ui.invoke_lex_cancel_import();
+                update_undo(&ui, &folder);
+            }
             ui.set_lex_theme_filter("".into());
             ui.invoke_lex_clear();
             ui.invoke_lex_filter();
@@ -222,7 +230,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
         }
         let original = state.borrow().original.clone();
         let previous_undo = ui.get_lex_undo_id();
-        match edit_lexicon(&folder, kind(&ui), original.as_ref(), Some(replacement)) {
+        match edit_lexicon(&scope(&ui, &folder), kind(&ui), original.as_ref(), Some(replacement)) {
             Ok(()) => {
                 ui.invoke_lex_clear();
                 refresh(&ui, &folder);
@@ -250,7 +258,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
         let Some(original) = state.borrow().original.clone() else {
             return;
         };
-        if kind(&ui) != LexiconKind::Words
+        if !kind(&ui).weighted()
             || original.head != ui.get_lex_head().as_str()
             || original.reading != ui.get_lex_reading().as_str()
             || original.russian != ui.get_lex_russian().as_str()
@@ -260,7 +268,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
             ui.invoke_show_lex_status("请先保存词条修改，再调整顺序。".into(), false);
             return;
         }
-        match move_weight(&folder, &original, up) {
+        match move_typed_weight(&scope(&ui, &folder), kind(&ui), &original, up) {
             Ok(Some(entry)) => {
                 set_fields(&ui, &entry);
                 state.borrow_mut().original = Some(entry);
@@ -286,7 +294,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
                     state.original.iter().cloned().collect()
                 }
             };
-            match delete_entries(&folder, kind(&ui), &selected) {
+            match delete_entries(&scope(&ui, &folder), kind(&ui), &selected) {
                 Ok(()) => {
                     ui.invoke_lex_clear();
                     refresh(&ui, &folder);
@@ -309,7 +317,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
     let folder = dir.to_path_buf();
     ui.on_lex_undo(move || {
         let Some(ui) = weak.upgrade() else { return };
-        match undo_last(&folder, Some(ui.get_lex_undo_id().as_str())) {
+        match undo_last(&scope(&ui, &folder), Some(ui.get_lex_undo_id().as_str())) {
             Ok(Some(description)) => {
                 ui.invoke_lex_clear();
                 ui.invoke_show_lex_status(format!("已撤销「{description}」。无需重启。").into(), false);
@@ -330,7 +338,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
     let state = editor.clone();
     ui.on_lex_import(move || {
         let Some(ui) = weak.upgrade() else { return };
-        match choose_tsv() {
+        match choose_tsv(false) {
             Ok(Some(path)) => match read_import(&path) {
                 Ok(bytes) => {
                     let theme = path
@@ -355,6 +363,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
     let state = editor.clone();
     ui.on_lex_add_pack(move |index| {
         let Some(ui) = weak.upgrade() else { return };
+        if kind(&ui) != LexiconKind::Mirror {
         if let Some(text) = THEMES.get(index as usize) {
             start_import(
                 &ui,
@@ -363,6 +372,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
                 text.as_bytes().to_vec(),
                 ["出行俄语", "点餐俄语", "办公俄语"][index as usize],
             );
+        }
         }
     });
 
@@ -380,7 +390,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
             2 => DuplicatePolicy::Merge,
             _ => DuplicatePolicy::Skip,
         };
-        state.preview = match preview_import(&folder, *kind, bytes, policy, theme) {
+        state.preview = match preview_import(&scope(&ui, &folder), *kind, bytes, policy, theme) {
             Ok(plan) => {
                 ui.set_lex_preview_summary(
                     format!(
@@ -440,7 +450,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
             let Some(plan) = state.preview.as_ref() else {
                 return;
             };
-            commit_import(&folder, plan).map(|()| plan.added + plan.replaced + plan.merged)
+            commit_import(&scope(&ui, &folder), plan).map(|()| plan.added + plan.replaced + plan.merged)
         };
         match result {
             Ok(changed) => {
@@ -462,7 +472,7 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
     let folder = dir.to_path_buf();
     ui.on_lex_export(move || {
         let Some(ui) = weak.upgrade() else { return };
-        match export_backup(&folder) {
+        match export_backup(&scope(&ui, &folder)) {
             Ok(path) => {
                 let _ = crate::open_target(&pangyi_settings::OpenTarget::Directory(path.clone()));
                 ui.invoke_show_lex_status(format!("备份已导出到 {}", path.display()).into(), false);
@@ -479,6 +489,37 @@ pub(super) fn wire(ui: &MainWindow, dir: &Path) {
         }
     });
 
+    let weak = ui.as_weak();
+    let folder = dir.to_path_buf();
+    ui.on_lex_export_tsv(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        if kind(&ui) != LexiconKind::Mirror { return; }
+        let result = (|| {
+            let Some(target) = choose_tsv(true)? else { return Ok(false); };
+            let folder = scope(&ui, &folder);
+            let source = folder.join("user-dict.tsv");
+            let body = match std::fs::read_to_string(source) {
+                Ok(body) => body,
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+                Err(error) => return Err(error.to_string()),
+            };
+            // Never replace an existing file from either of the live lexicons.
+            let root = folder.parent().unwrap_or(&folder);
+            let target_parent = target.parent().and_then(|path| std::fs::canonicalize(path).ok());
+            let actual_parent = std::fs::canonicalize(&target).ok()
+                .and_then(|path| path.parent().map(Path::to_owned));
+            if [folder.as_path(), root].iter().filter_map(|path| std::fs::canonicalize(path).ok())
+                .any(|path| Some(&path) == target_parent.as_ref() || Some(&path) == actual_parent.as_ref())
+            { return Err("请选择本机词库之外的导出位置".into()); }
+            pangyi_settings::write_atomic(&target, &body).map_err(|error| error.to_string())?;
+            Ok(true)
+        })();
+        match result {
+            Ok(true) => ui.invoke_show_lex_status("已导出俄语镜像 TSV。".into(), false),
+            Ok(false) => {}
+            Err(error) => ui.invoke_show_lex_status(format!("导出失败：{error}").into(), false),
+        }
+    });
     wire_learned(ui, &editor, dir);
 }
 
@@ -490,7 +531,8 @@ fn wire_learned(ui: &MainWindow, editor: &Rc<RefCell<Editor>>, dir: &Path) {
         let Some(ui) = weak.upgrade() else { return };
         let mut state = state.borrow_mut();
         if open {
-            state.learned = learned::load(&folder);
+            state.learned = if kind(&ui) == LexiconKind::Mirror { learned::load_mirror(&scope(&ui, &folder)) }
+                else { learned::load(&folder) };
             show_learned(&ui, &folder, &state.learned);
         } else {
             state.learned.clear();
@@ -503,6 +545,23 @@ fn wire_learned(ui: &MainWindow, editor: &Rc<RefCell<Editor>>, dir: &Path) {
     let folder = dir.to_path_buf();
     ui.on_learned_add(move |head| {
         let Some(ui) = weak.upgrade() else { return false };
+        if kind(&ui) == LexiconKind::Mirror {
+            let gloss = pangyi_settings::russian_mirror::builtin().lookup(
+                &pangyi_settings::russian_mirror::Index::default(), head.as_str())
+                .into_iter().find(|(word, _)| word == head.as_str()).map(|(_, gloss)| gloss);
+            if let Some(chinese) = gloss {
+                let candidate = pangyi_settings::quick_add::Candidate {
+                    head: head.to_string(), reading: head.to_string(), russian: chinese
+                };
+                report_learned_add(&ui, &folder, pangyi_settings::quick_add_mirror(&folder, candidate), false);
+                return false;
+            }
+            ui.invoke_lex_clear();
+            ui.set_lex_head(head.clone());
+            ui.set_lex_reading(head);
+            ui.invoke_show_lex_status("请填写中文释义，再添加词条。".into(), false);
+            return true;
+        }
         match learned::prepare(head.as_str()) {
             Preparation::Ready(entry) => {
                 report_learned_add(&ui, &folder, learned::add(&folder, entry), false);
@@ -524,7 +583,9 @@ fn wire_learned(ui: &MainWindow, editor: &Rc<RefCell<Editor>>, dir: &Path) {
     let folder = dir.to_path_buf();
     ui.on_learned_ignore(move |head| {
         let Some(ui) = weak.upgrade() else { return };
-        match learned::ignore(&folder, head.as_str()) {
+        let result = if kind(&ui) == LexiconKind::Mirror { learned::ignore_mirror(&scope(&ui, &folder), head.as_str()) }
+            else { learned::ignore(&folder, head.as_str()) };
+        match result {
             Ok(()) => show_learned(&ui, &folder, &state.borrow().learned),
             Err(error) => ui.invoke_show_lex_status(format!("无法忽略词条：{error}").into(), false),
         }
@@ -535,7 +596,7 @@ fn wire_learned(ui: &MainWindow, editor: &Rc<RefCell<Editor>>, dir: &Path) {
     let folder = dir.to_path_buf();
     ui.on_learned_restore(move || {
         let Some(ui) = weak.upgrade() else { return };
-        match learned::restore_ignored(&folder) {
+        match learned::restore_ignored(&scope(&ui, &folder)) {
             Ok(()) => {
                 show_learned(&ui, &folder, &state.borrow().learned);
                 ui.invoke_show_lex_status("已恢复忽略的词。".into(), false);
@@ -546,14 +607,17 @@ fn wire_learned(ui: &MainWindow, editor: &Rc<RefCell<Editor>>, dir: &Path) {
 }
 
 fn show_learned(ui: &MainWindow, dir: &Path, words: &[LearnedWord]) {
-    let choices: Vec<_> = learned::suggestions(dir, words).into_iter()
+    let folder = scope(ui, dir);
+    let suggestions = if kind(ui) == LexiconKind::Mirror { learned::mirror_suggestions(&folder, words) }
+        else { learned::suggestions(dir, words) };
+    let choices: Vec<_> = suggestions.into_iter()
         .map(|word| LearnedChoice {
             head: word.head.as_str().into(),
             usage: format!("使用 {} 次", word.count).into(),
         })
         .collect();
     ui.set_learned_choices(ModelRc::new(VecModel::from(choices)));
-    ui.set_learned_has_ignored(learned::has_ignored(dir));
+    ui.set_learned_has_ignored(learned::has_ignored(&folder));
 }
 
 fn report_learned_add(
@@ -609,11 +673,16 @@ mod learned_editor_tests {
 }
 
 fn kind(ui: &MainWindow) -> LexiconKind {
-    if ui.get_lex_kind() == 1 {
-        LexiconKind::Glosses
-    } else {
-        LexiconKind::Words
+    match ui.get_lex_kind() {
+        1 => LexiconKind::Glosses,
+        2 => LexiconKind::Mirror,
+        _ => LexiconKind::Words,
     }
+}
+
+fn scope(ui: &MainWindow, root: &Path) -> PathBuf {
+    if kind(ui) == LexiconKind::Mirror { pangyi_settings::russian_mirror::directory(root) }
+    else { root.to_path_buf() }
 }
 
 fn set_fields(ui: &MainWindow, entry: &LexiconEntry) {
@@ -626,7 +695,7 @@ fn set_fields(ui: &MainWindow, entry: &LexiconEntry) {
 }
 
 pub(super) fn update_undo(ui: &MainWindow, folder: &Path) {
-    let action = undo_action(folder);
+    let action = undo_action(&scope(ui, folder));
     ui.set_lex_can_undo(action.is_some());
     ui.set_lex_undo_id(
         action
@@ -642,7 +711,7 @@ pub(super) fn update_undo(ui: &MainWindow, folder: &Path) {
 fn refresh(ui: &MainWindow, folder: &Path) {
     update_undo(ui, folder);
     ui.invoke_lex_filter();
-    crate::push_stats(ui, &load_counts(folder));
+    if kind(ui) != LexiconKind::Mirror { crate::push_stats(ui, &load_counts(folder)); }
 }
 
 pub(super) fn refresh_external(ui: &MainWindow, folder: &Path) {
@@ -650,7 +719,7 @@ pub(super) fn refresh_external(ui: &MainWindow, folder: &Path) {
     update_undo(ui, folder);
     if ui.get_lex_undo_id() != previous {
         ui.invoke_lex_filter();
-        crate::push_stats(ui, &load_counts(folder));
+        if kind(ui) != LexiconKind::Mirror { crate::push_stats(ui, &load_counts(folder)); }
     }
 }
 
@@ -668,10 +737,10 @@ fn start_import(
 }
 
 #[cfg(windows)]
-fn choose_tsv() -> Result<Option<PathBuf>, String> {
+fn choose_tsv(save: bool) -> Result<Option<PathBuf>, String> {
     use std::os::windows::ffi::OsStringExt;
     use windows_sys::Win32::UI::Controls::Dialogs::{
-        CommDlgExtendedError, GetOpenFileNameW, OFN_EXPLORER, OFN_FILEMUSTEXIST, OFN_NOCHANGEDIR,
+        CommDlgExtendedError, GetOpenFileNameW, GetSaveFileNameW, OFN_OVERWRITEPROMPT, OFN_EXPLORER, OFN_FILEMUSTEXIST, OFN_NOCHANGEDIR,
         OFN_PATHMUSTEXIST, OPENFILENAMEW,
     };
 
@@ -681,17 +750,19 @@ fn choose_tsv() -> Result<Option<PathBuf>, String> {
         .encode_utf16()
         .collect();
     let mut path = vec![0u16; 32_768];
+    let extension = [116u16, 115, 118, 0];
     let mut dialog = OPENFILENAMEW {
         lStructSize: std::mem::size_of::<OPENFILENAMEW>() as u32,
         hwndOwner: unsafe { GetActiveWindow() },
         lpstrFilter: filter.as_ptr(),
         lpstrFile: path.as_mut_ptr(),
         nMaxFile: path.len() as u32,
-        Flags: OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST,
+        lpstrDefExt: if save { extension.as_ptr() } else { std::ptr::null() },
+        Flags: OFN_EXPLORER | OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | if save { OFN_OVERWRITEPROMPT } else { OFN_FILEMUSTEXIST },
         ..Default::default()
     };
     // 对话框返回前，过滤器和路径缓冲区一直存在。
-    if unsafe { GetOpenFileNameW(&mut dialog) } != 0 {
+    if unsafe { if save { GetSaveFileNameW(&mut dialog) } else { GetOpenFileNameW(&mut dialog) } } != 0 {
         let end = path
             .iter()
             .position(|&unit| unit == 0)
@@ -705,7 +776,7 @@ fn choose_tsv() -> Result<Option<PathBuf>, String> {
 }
 
 #[cfg(not(windows))]
-fn choose_tsv() -> Result<Option<PathBuf>, String> {
+fn choose_tsv(_save: bool) -> Result<Option<PathBuf>, String> {
     Err("文件选择窗口仅在 Windows 上可用".into())
 }
 

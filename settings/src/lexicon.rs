@@ -26,12 +26,15 @@ use format::{
 pub enum LexiconKind {
     Words,
     Glosses,
+    Mirror,
 }
 
 impl LexiconKind {
+    pub fn weighted(self) -> bool { self != Self::Glosses }
+
     fn filename(self) -> &'static str {
         match self {
-            Self::Words => WORDS_FILE,
+            Self::Words | Self::Mirror => WORDS_FILE,
             Self::Glosses => GLOSSES_FILE,
         }
     }
@@ -68,6 +71,16 @@ impl LexiconEntry {
         }
         if self.head.starts_with(['#', '\u{feff}']) {
             return Err("词头不能以 # 或 BOM 开头");
+        }
+        if kind == LexiconKind::Mirror {
+            crate::russian_mirror::validate_word(&self.head)?;
+            let reading = crate::russian_mirror::validate_word(&self.reading)?;
+            if self.russian.is_empty() || self.russian.chars().count() > MAX_GLOSS_CHARS {
+                return Err("中文释义须为 1–400 个字符");
+            }
+            if self.theme.chars().count() > 80 { return Err("主题超过 80 个字符"); }
+            parse_weight(&self.extra)?;
+            return Ok((self.head.to_lowercase(), reading, String::new()));
         }
         validate_head(&self.head)?;
         if self.theme.chars().count() > 80 {
@@ -127,9 +140,11 @@ fn parse_record(
 ) -> Result<(Key, LexiconEntry, bool), &'static str> {
     let fields: Vec<_> = line.split('\t').collect();
     if fields.len() < if kind == LexiconKind::Words { 2 } else { 3 } || fields.len() > 4 {
-        return Err("列数不符：自定义词需 2–4 列，释义覆盖需 3–4 列");
+        return Err(if kind == LexiconKind::Mirror {
+            "镜像词条需 3–4 列：俄语词头、俄语触发词、中文释义和可选权重"
+        } else { "列数不符：自定义词需 2–4 列，释义覆盖需 3–4 列" });
     }
-    let import_weight = default_weight && kind == LexiconKind::Words;
+    let import_weight = default_weight && kind.weighted();
     let extra = fields.get(3).copied().unwrap_or_default();
     let used_default = import_weight
         && (extra.trim().is_empty()
@@ -208,6 +223,10 @@ fn theme_line(line: &str, kind: LexiconKind) -> Option<(Key, &str)> {
         .trim_end_matches(['\r', '\n'])
         .split_once('\t')?;
     let (reading, theme) = rest.split_once('\t')?;
+    if kind == LexiconKind::Mirror {
+        let entry = LexiconEntry { head: head.into(), reading: reading.into(), russian: "释义".into(), theme: theme.into(), ..Default::default() };
+        return (!theme.is_empty()).then_some((entry.key(kind).ok()?, theme));
+    }
     let reading = analyze_reading(reading).ok()?;
     if theme.is_empty() || theme.chars().count() > 80 || theme.chars().any(char::is_control) {
         return None;
@@ -291,11 +310,13 @@ pub fn edit_lexicon(
     }
     if let Some(key) = &key {
         if Some(key) != original_key.as_ref() && current.contains_key(key) {
-            return Err(invalid("这个词头和拼音已经存在，请选择原词条进行编辑"));
+            return Err(invalid(if kind == LexiconKind::Mirror {
+                "这个俄语词头和触发词已经存在，请选择原词条进行编辑"
+            } else { "这个词头和拼音已经存在，请选择原词条进行编辑" }));
         }
     }
 
-    let changed_weight = kind == LexiconKind::Words
+    let changed_weight = kind.weighted()
         && original
             .zip(replacement.as_ref())
             .is_some_and(|(old, new)| effective_weight(old) != effective_weight(new));
@@ -322,9 +343,18 @@ pub fn quick_add_word(dir: &Path, candidate: crate::quick_add::Candidate) -> io:
     })
 }
 
-pub(crate) fn add_word_with_undo(dir: &Path, mut entry: LexiconEntry) -> io::Result<bool> {
+pub fn quick_add_mirror(root: &Path, candidate: crate::quick_add::Candidate) -> io::Result<bool> {
+    add_typed_word(&crate::russian_mirror::directory(root), LexiconKind::Mirror, LexiconEntry {
+        head: candidate.head, reading: candidate.reading, russian: candidate.russian, ..Default::default()
+    })
+}
+
+pub(crate) fn add_word_with_undo(dir: &Path, entry: LexiconEntry) -> io::Result<bool> {
+    add_typed_word(dir, LexiconKind::Words, entry)
+}
+
+fn add_typed_word(dir: &Path, kind: LexiconKind, mut entry: LexiconEntry) -> io::Result<bool> {
     entry.normalize();
-    let kind = LexiconKind::Words;
     let key = entry.key(kind).map_err(invalid)?;
     let _lock = lock(dir)?;
     let before = read_local(&dir.join(kind.filename()))?;
@@ -348,7 +378,10 @@ pub fn move_weight(
     selected: &LexiconEntry,
     up: bool,
 ) -> io::Result<Option<LexiconEntry>> {
-    let kind = LexiconKind::Words;
+    move_typed_weight(dir, LexiconKind::Words, selected, up)
+}
+
+pub fn move_typed_weight(dir: &Path, kind: LexiconKind, selected: &LexiconEntry, up: bool) -> io::Result<Option<LexiconEntry>> {
     let key = selected.key(kind).map_err(invalid)?;
     let _lock = lock(dir)?;
     let path = dir.join(kind.filename());
@@ -1382,5 +1415,43 @@ mod tests {
         );
         assert!(!dir.join(LexiconKind::Words.filename()).exists());
         fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod mirror_tests {
+    use super::*;
+    #[test]
+    fn russian_import_and_undo_preserve_old_user_bytes() {
+        let root = crate::settings_file::test_dir("俄语镜像");
+        let dir = crate::russian_mirror::directory(&root);
+        let old = [("user-dict.tsv", b"legacy words".as_slice()), ("user-gloss.tsv", b"legacy glosses"), ("learned.txt", b"legacy learning"), ("lexicon-undo.json", b"legacy undo")];
+        for (name, bytes) in old { fs::write(root.join(name), bytes).unwrap(); }
+        let bytes = "\u{feff}привет\tпри\t你好\t9\r\nприезд\tпри\t到达\tbad\r\n".as_bytes();
+        let preview = preview_import(&dir, LexiconKind::Mirror, bytes, DuplicatePolicy::Skip, "测试").unwrap();
+        assert_eq!(preview.added, 2);
+        commit_import(&dir, &preview).unwrap();
+        let rows = lexicon_entries(&dir, LexiconKind::Mirror).unwrap();
+        assert_eq!(rows.len(), 2);
+        assert!(rows.iter().all(|row| row.theme == "测试"));
+        assert!(export_backup(&dir).unwrap().join(WORDS_FILE).exists());
+        crate::russian_mirror::note_choice(&dir, "привет").unwrap();
+        assert_eq!(crate::learned::load_mirror(&dir)[0].head, "привет");
+        assert!(crate::learned::load(&dir).is_empty());
+        assert!(undo_last(&dir, None).unwrap().is_some());
+        assert!(lexicon_entries(&dir, LexiconKind::Mirror).unwrap().is_empty());
+        for (head, gloss) in [("привет", "你好"), ("приезд", "到达")] {
+            assert!(quick_add_mirror(&root, crate::quick_add::Candidate {
+                head: head.into(), reading: "при".into(), russian: gloss.into(),
+            }).unwrap());
+        }
+        let rows = lexicon_entries(&dir, LexiconKind::Mirror).unwrap();
+        let lower_rank = rows.iter().find(|row| row.head == "приезд").unwrap();
+        assert!(move_typed_weight(&dir, LexiconKind::Mirror, lower_rank, true).unwrap().is_some());
+        assert!(undo_last(&dir, None).unwrap().is_some());
+        assert_eq!(delete_entries(&dir, LexiconKind::Mirror, &rows).unwrap(), 2);
+        assert!(undo_last(&dir, None).unwrap().is_some());
+        for (name, bytes) in old { assert_eq!(fs::read(root.join(name)).unwrap(), bytes); }
+        fs::remove_dir_all(root).unwrap();
     }
 }

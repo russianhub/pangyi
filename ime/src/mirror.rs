@@ -1,5 +1,4 @@
 use super::*;
-use std::sync::OnceLock;
 use windows::Win32::System::Com::{CoCreateInstance, CLSCTX_INPROC_SERVER};
 use windows::Win32::UI::{
     Input::KeyboardAndMouse::{GetKeyboardLayout, ToUnicodeEx, VK_CAPITAL, VK_SHIFT},
@@ -12,10 +11,10 @@ use windows::Win32::UI::{
 #[path = "../../shared/russian_mirror.rs"]
 pub(crate) mod data;
 
-pub(crate) const LANG: u16 = 0x0419;
-pub(crate) const PROFILE: GUID = GUID::from_u128(0x99a66820_323d_4df8_b5e9_b58ddf5847d1);
+pub const LANG: u16 = 0x0419;
+pub const PROFILE: GUID = GUID::from_u128(0x99a66820_323d_4df8_b5e9_b58ddf5847d1);
 
-pub(crate) fn manager() -> Result<ITfInputProcessorProfileMgr> {
+pub fn manager() -> Result<ITfInputProcessorProfileMgr> {
     unsafe { CoCreateInstance(&CLSID_TF_InputProcessorProfiles, None, CLSCTX_INPROC_SERVER) }
 }
 
@@ -51,17 +50,6 @@ fn character(active: &TF_INPUTPROCESSORPROFILE, vk: WPARAM, lp: LPARAM) -> Optio
 }
 
 fn lookup(prefix: &str) -> Vec<(String, String)> {
-    static BASE: OnceLock<data::Index> = OnceLock::new();
-    let base = BASE.get_or_init(|| {
-        data::Index::from_tsv(
-            concat!(
-                include_str!("../../dictionaries/russian-mirror-core.tsv"),
-                "\n",
-                include_str!("../../dictionaries/russian-mirror-ruwikt.tsv"),
-            ),
-            false,
-        )
-    });
     let root = std::path::PathBuf::from(settings::cfg_file());
     let user = root
         .parent()
@@ -74,7 +62,7 @@ fn lookup(prefix: &str) -> Vec<(String, String)> {
             (text.len() <= 262144).then_some(text)
         })
         .unwrap_or_default();
-    base.lookup(&data::Index::from_tsv(&user, true), prefix)
+    data::builtin().lookup(&data::Index::from_tsv(&user, true), prefix)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -244,6 +232,11 @@ impl TextService {
                 } else {
                     selected_row()
                 };
+                if let Some((head, _)) = &row {
+                    if let Some(root) = std::path::Path::new(&settings::cfg_file()).parent() {
+                        let _ = data::note_choice(&data::directory(root), head);
+                    }
+                }
                 let mut text = row.map_or_else(|| self.buf.borrow().clone(), |(head, _)| head);
                 if let Action::Append(c) = action {
                     text.push(c);
@@ -282,6 +275,7 @@ impl TextService {
                         cand::set_preedit(&key);
                         cand::set_sentence(None);
                     }
+                    cand::set_mirror(true);
                     *ALL_CANDS.lock().unwrap() = lookup(&key);
                     PAGE.store(0, Ordering::Relaxed);
                     refresh_page();
