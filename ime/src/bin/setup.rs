@@ -381,13 +381,98 @@ fn place_single_app() {
     }
 }
 
-fn install() {
+fn installed_before() -> bool {
+    let dir = Path::new(DIR);
+    [VERSION_FILE, APP_NAME, DLL64_NAME].iter().any(|name| dir.join(name).is_file())
+}
+
+fn choose_russian_component() -> bool {
+    use windows::Win32::Foundation::BOOL;
+    use windows::Win32::UI::Controls::*;
+    let title = wide("旁译安装");
+    let instruction = wide("选择要安装的输入法");
+    let content = wide("中文旁译会正常安装。俄语输入可在旁译设置中添加或移除。");
+    let verification = wide("同时安装「旁译 · 俄语」");
+    let mut button = 0;
+    let mut checked = BOOL(1);
+    let config = TASKDIALOGCONFIG {
+        cbSize: std::mem::size_of::<TASKDIALOGCONFIG>() as u32,
+        pszWindowTitle: PCWSTR(title.as_ptr()),
+        pszMainInstruction: PCWSTR(instruction.as_ptr()),
+        pszContent: PCWSTR(content.as_ptr()),
+        pszVerificationText: PCWSTR(verification.as_ptr()),
+        dwFlags: TDF_VERIFICATION_FLAG_CHECKED,
+        dwCommonButtons: TDCBF_OK_BUTTON,
+        ..Default::default()
+    };
+    if unsafe { TaskDialogIndirect(&config, Some(&mut button), None, Some(&mut checked)) }.is_ok() {
+        return button == IDOK.0 && checked.as_bool();
+    }
+    let question = wide("同时安装「旁译 · 俄语」？可在设置中添加或移除。");
+    unsafe { MessageBoxW(None, PCWSTR(question.as_ptr()), PCWSTR(title.as_ptr()), MB_YESNO) == IDYES }
+}
+
+fn russian_profile(add: bool) -> windows::core::Result<()> {
+    use pangyi_ime::mirror::{manager, LANG, PROFILE};
+    use windows::Win32::Foundation::BOOL;
+    use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_APARTMENTTHREADED};
+    use windows::Win32::UI::Input::KeyboardAndMouse::{LoadKeyboardLayoutW, KLF_NOTELLSHELL};
+    use windows::Win32::UI::TextServices::{ITfInputProcessorProfiles, TF_INPUTPROCESSORPROFILE, TF_PROFILETYPE_INPUTPROCESSOR};
+    use windows::core::w;
+
+    unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED)?; }
+    let result = (|| unsafe {
+        let profiles = manager()?;
+        let mut existing = TF_INPUTPROCESSORPROFILE::default();
+        let found = profiles.GetProfile(TF_PROFILETYPE_INPUTPROCESSOR, LANG, &CLSID, &PROFILE,
+            None, &mut existing).is_ok() && existing.guidProfile == PROFILE;
+        if found && add {
+            use windows::core::ComInterface;
+            let languages: ITfInputProcessorProfiles = profiles.cast()?;
+            return languages.EnableLanguageProfile(&CLSID, LANG, &PROFILE, BOOL(1));
+        }
+        if !found && !add { return Ok(()); }
+        if add {
+            let layout = LoadKeyboardLayoutW(w!("00000419"), KLF_NOTELLSHELL)?;
+            let name: Vec<_> = "旁译 · 俄语".encode_utf16().collect();
+            let icon: Vec<_> = format!("{DIR}\\{ICO_NAME}").encode_utf16().collect();
+            if let Err(error) = profiles.RegisterProfile(&CLSID, LANG, &PROFILE, &name, &icon,
+                0, layout, 0, BOOL(1), 0) {
+                let _ = profiles.UnregisterProfile(&CLSID, LANG, &PROFILE, 0);
+                return Err(error);
+            }
+            Ok(())
+        } else {
+            profiles.UnregisterProfile(&CLSID, LANG, &PROFILE, 0)
+        }
+    })();
+    unsafe { CoUninitialize(); }
+    result
+}
+
+fn change_russian(add: bool) {
+    if !installed_before() {
+        msg("旁译 · 俄语", "请先完整安装旁译。");
+        return;
+    }
+    let result = russian_profile(add);
+    match result {
+        Ok(()) => msg("旁译 · 俄语", if add {
+            "已注册「旁译 · 俄语」。如果语言列表中还没有俄语，请先在 Windows 的语言设置中添加俄语。然后按 Win+空格切换，必要时注销后重新登录。"
+        } else { "已移除「旁译 · 俄语」。已有镜像词库继续保留在本机。" }),
+        Err(error) => msg("旁译 · 俄语", &format!("无法更改俄语输入配置。请注销后重新登录并重试。\n\n{error}")),
+    }
+}
+
+fn install(add_russian: bool) {
     let dir = Path::new(DIR);
     if std::fs::create_dir_all(dir).is_err() {
         msg("旁译 安装失败", "无法创建安装目录。");
         return;
     }
     let ico = dir.join(ICO_NAME);
+    let _ = std::fs::write(dir.join(plan::NOTICE_NAME), include_bytes!("../../../NOTICE.md"));
+    let _ = std::fs::write(dir.join(plan::LICENSE_NAME), include_bytes!("../../../LICENSE"));
     let _ = std::fs::write(&ico, ICO);
     // 示例里没有地址和密钥。真正的 account.toml 若已存在，不要覆盖。
     let _ = std::fs::write(dir.join(ACCOUNT_EXAMPLE_NAME), ACCOUNT_EXAMPLE);
@@ -476,6 +561,11 @@ fn install() {
     reg_del_tree(HKEY_CURRENT_USER, &format!("Software\\Classes\\WOW6432Node\\CLSID\\{CLSID_STR}"));
 
     place_single_app();
+    if add_russian {
+        if let Err(error) = russian_profile(true) {
+            msg("旁译 · 俄语", &format!("俄语组件注册失败。可稍后从设置重新添加。\n\n{error}"));
+        }
+    }
 
     msg(
         "旁译 安装完成",
@@ -484,6 +574,7 @@ fn install() {
 }
 
 fn uninstall() {
+    let _ = russian_profile(false);
     let dir = Path::new(DIR);
     let clsid_key = format!("SOFTWARE\\Classes\\CLSID\\{CLSID_STR}");
     reg_del_tree(HKEY_LOCAL_MACHINE, &clsid_key);
@@ -552,6 +643,12 @@ unsafe fn open_settings_or_legacy() -> ! {
 fn main() {
     unsafe {
         let args: Vec<String> = std::env::args().collect();
+        if let Some(flag) = args.get(1).filter(|flag| matches!(flag.as_str(),
+            plan::ARG_ADD_RUSSIAN | plan::ARG_REMOVE_RUSSIAN)) {
+            if elevated() { change_russian(flag == plan::ARG_ADD_RUSSIAN); }
+            else { relaunch_elevated(flag); }
+            return;
+        }
         let entry = plan::route(&args, installed_current());
         const BACKUP_DONE: &str = "--lexicon-backup-done";
         if matches!(entry, plan::Entry::Install) && !args.iter().any(|arg| arg == BACKUP_DONE) {
@@ -563,11 +660,19 @@ fn main() {
                 }
             }
         }
+        let already_installed = installed_before();
+        let confirmed = if matches!(entry, plan::Entry::Install) && !already_installed {
+            if args.iter().any(|arg| arg == BACKUP_DONE) {
+                args.iter().any(|arg| arg == plan::ARG_FRESH_RUSSIAN)
+            } else { choose_russian_component() }
+        } else { false };
+        let add_russian = plan::fresh_russian_component(already_installed, confirmed);
         // 提权重新启动时带上 --install / --uninstall，避免 UAC 之后把强制重装丢掉。
         if let Some(arg) = plan::elevation_arg(entry) {
             if !elevated() {
                 if matches!(entry, plan::Entry::Install) {
-                    relaunch_elevated(&format!("{arg} {BACKUP_DONE}"));
+                    let component = if add_russian { plan::ARG_FRESH_RUSSIAN } else { "" };
+                    relaunch_elevated(&format!("{arg} {BACKUP_DONE} {component}"));
                 } else {
                     relaunch_elevated(arg);
                 }
@@ -580,7 +685,7 @@ fn main() {
             plan::Entry::OpenSettings => open_settings_or_legacy(),
             plan::Entry::Uninstall => uninstall(),
             plan::Entry::Install => {
-                install();
+                install(add_russian);
                 // 装完打开新的设置窗口。文件没写上时退回旧面板。
                 open_settings_or_legacy();
             }

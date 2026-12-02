@@ -52,6 +52,10 @@ fn quote(p: &Path) -> String {
 }
 
 fn main() {
+    if std::env::var("TARGET").is_ok_and(|target| target.ends_with("windows-msvc")) {
+        println!("cargo:rustc-link-arg-bin=setup=/MANIFEST:EMBED");
+        println!(r#"cargo:rustc-link-arg-bin=setup=/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'"#);
+    }
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
     let ico = manifest.join("payload").join("pangyi.ico");
     println!("cargo:rerun-if-changed=payload/pangyi.ico");
