@@ -954,9 +954,13 @@ unsafe fn set_add_feedback(h: HWND, feedback: isize) {
 }
 
 pub(crate) unsafe fn quick_add(candidate: crate::quick_add::Candidate) {
+    quick_add_for(candidate, false);
+}
+
+pub(crate) unsafe fn quick_add_for(candidate: crate::quick_add::Candidate, mirror: bool) {
     let h = hwnd();
     let serial = ADD_SERIAL.fetch_add(1, Ordering::Relaxed).wrapping_add(1);
-    if !crate::quick_add::start(h, serial, candidate) {
+    if !crate::quick_add::start(h, serial, candidate, mirror) {
         set_add_feedback(h, crate::quick_add::Feedback::Busy as isize);
     }
 }
