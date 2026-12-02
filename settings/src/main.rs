@@ -89,6 +89,16 @@ fn wire(ui: &MainWindow, dir: PathBuf) {
         let key = index + 1;
         act(&weak, &path, save_key(&path, "quick_add_key", &key.to_string(), |s| i32::from(s.quick_add_key) == key));
     });
+    let path = dir.clone();
+    let weak = ui_weak.clone();
+    ui.on_desktop_turtle_toggled(move |enabled| {
+        let result = pangyi_settings::save_desktop_turtle(&path, enabled)
+            .map_err(|error| format!("无法保存桌宠设置：{error}"));
+        if let Some(ui) = weak.upgrade() {
+            ui.set_desktop_turtle(pangyi_settings::desktop_turtle_enabled(&path));
+            set_action_status(&ui, result);
+        }
+    });
     let dir_max = dir.clone();
     let weak = ui_weak.clone();
     ui.on_max_selected(move |index| {
@@ -347,6 +357,7 @@ fn bit(on: bool) -> &'static str {
 fn refresh(ui: &MainWindow, dir: &Path) -> Result<(), String> {
     let loaded = load_dir(dir).map_err(|err| err.to_string())?;
     push_settings(ui, &loaded.settings, system_is_dark());
+    ui.set_desktop_turtle(pangyi_settings::desktop_turtle_enabled(dir));
     ui.set_updater_on(pangyi_settings::read_updater_enabled(dir));
     Ok(())
 }
