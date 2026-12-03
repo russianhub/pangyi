@@ -108,6 +108,21 @@ mod tests {
     }
 
     #[test]
+    fn temporary_work_area_changes_keep_the_original_anchor() {
+        let saved = Some((-220, 850));
+        let size = (WIDTH, HEIGHT);
+        let primary = [0, 0, 1920, 1040];
+        let secondary_with_tall_taskbar = [-1920, 0, 0, 920];
+        let secondary_restored = [-1920, 0, 0, 1040];
+        assert_eq!(home(primary, size, saved, 16), (0, 850));
+        assert_eq!(
+            home(secondary_with_tall_taskbar, size, saved, 16),
+            (-220, 784)
+        );
+        assert_eq!(home(secondary_restored, size, saved, 16), (-220, 850));
+    }
+
+    #[test]
     fn every_animation_frame_has_valid_premultiplied_pixels() {
         let mut pixels = vec![0; (WIDTH * HEIGHT) as usize];
         for frame in 0..FRAME_COUNT {
