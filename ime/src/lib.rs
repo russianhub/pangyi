@@ -14,6 +14,8 @@ mod quick_add;
 mod user_dict;
 pub mod settings;
 pub mod status;
+#[cfg(windows)]
+mod turtle;
 
 use std::cell::{Cell, RefCell};
 use std::os::raw::c_void;
@@ -135,6 +137,8 @@ macro_rules! dlog {
 
 #[implement(ITfTextInputProcessorEx, ITfKeyEventSink, ITfThreadMgrEventSink, ITfCompositionSink)]
 struct TextService {
+    #[cfg(windows)]
+    turtle: turtle::Host,
     /// COM 存活标记：对象销毁时给 LIVE 减一（见 LIVE 的注释）
     _live: LiveGuard,
     client_id: Cell<u32>,
@@ -171,6 +175,8 @@ impl TextService {
             active: Cell::new(false),
             last_advise_ms: Cell::new(0),
             buf: RefCell::new(String::new()),
+            #[cfg(windows)]
+            turtle: turtle::Host::default(),
             cursor: Cell::new(0),
         }
     }
@@ -418,6 +424,8 @@ impl TextService {
     fn refresh_composition(&self, pic: Option<&ITfContext>) {
         let key = self.buf.borrow().clone();
         if key.is_empty() {
+            #[cfg(windows)]
+            turtle::composition_length(0);
             // 删到空了：把组合真正结束掉，否则文档里会残留最后一个拼音字母
             // （直接置 None 只是丢掉引用，组合文字还在文档里，见 EndSession 的注释）
             unsafe { cand_hide(); }
@@ -554,6 +562,8 @@ impl TextService {
         // 按键接收器只在这里挂 —— 这是 TSF 规定唯一正确的时机
         self.advise_key_sink();
         unsafe { cand_init(); }
+        #[cfg(windows)]
+        self.turtle.start();
         Ok(())
     }
 
@@ -604,6 +614,8 @@ impl TextService {
         log("Deactivate");
         // 轮询窗口留着（宿主进程还在跑），只是不再切换/弹提示
         crate::status::set_active(false);
+        #[cfg(windows)]
+        self.turtle.stop();
         // 先落闸：之后任何焦点事件都不允许再挂接收器
         self.active.set(false);
 
@@ -663,6 +675,8 @@ impl ITfCompositionSink_Impl for TextService {
             slot.take()
         };
         drop(ended);
+        #[cfg(windows)]
+        turtle::composition_length(0);
         self.buf.borrow_mut().clear();
         self.cursor.set(0);
         UI_CANDS.lock().unwrap().clear();
@@ -688,6 +702,8 @@ impl ITfKeyEventSink_Impl for TextService {
             // 已经挂好就是空操作 —— 老代码在这里无条件重挂，是失败刷屏的来源。
             self.advise_key_sink();
         } else {
+            #[cfg(windows)]
+            turtle::composition_length(0);
             // 只收候选窗；不要动组合——实测清组合会让上屏丢字
             unsafe { cand_hide(); }
             SENT.lock().unwrap().clear(); // 换焦点：没说完的句子作废
@@ -1640,6 +1656,8 @@ impl ITfThreadMgrEventSink_Impl for TextService {
         // 窗口关掉时 focus 会变成空文档管理器或另一个窗口的，指针比对
         // 一判一个准；同一窗口内焦点移动（同一 dim）不触发，组合不动。
         if focus.map(|f| f.as_raw()) != prev.map(|p| p.as_raw()) {
+            #[cfg(windows)]
+            turtle::composition_length(0);
             unsafe { cand_hide(); }
             SENT.lock().unwrap().clear(); // 语境换了，没说完的句子作废
         }
@@ -1738,6 +1756,8 @@ impl ITfEditSession_Impl for CompSession {
                 if let Some(comp) = current {
                     if let Ok(r) = comp.GetRange() {
                         let hr = r.SetText(ec, 0, &self.text);
+                        #[cfg(windows)]
+                        if hr.is_ok() { turtle::composition_length(self.text.len()); }
                         dlog!("CompSession SetText len={} -> {hr:?}", self.text.len());
                     } else {
                         dlog!("CompSession: StartComposition 后的 GetRange 失败");
@@ -1795,6 +1815,8 @@ struct DoneSession {
 
 impl ITfEditSession_Impl for DoneSession {
     fn DoEditSession(&self, ec: u32) -> Result<()> {
+        #[cfg(windows)]
+        turtle::composition_length(0);
         unsafe {
             // 换字 + 结束组合放在同一次会话里（拆成两次会让某些宿主把文字丢掉）。
             // take() 的锁必须在 GetRange/SetText/EndComposition 之前放开：
@@ -1840,7 +1862,11 @@ impl ITfEditSession_Impl for UpdateSession {
             let current = COMPOSITION.lock().unwrap().clone();
             if let Some(comp) = current {
                 if let Ok(r) = comp.GetRange() {
-                    let _ = r.SetText(ec, 0, &self.text);
+                    let result = r.SetText(ec, 0, &self.text);
+                    #[cfg(windows)]
+                    if result.is_ok() { turtle::composition_length(self.text.len()); }
+                    #[cfg(not(windows))]
+                    let _ = result;
                 }
             }
             comp_set_caret(&self.ctx, ec, self.sel);
@@ -1887,6 +1913,8 @@ struct EndSession;
 
 impl ITfEditSession_Impl for EndSession {
     fn DoEditSession(&self, ec: u32) -> Result<()> {
+        #[cfg(windows)]
+        turtle::composition_length(0);
         unsafe {
             let current = COMPOSITION.lock().unwrap().take();
             dlog!("EndSession: 有组合={}", current.is_some());

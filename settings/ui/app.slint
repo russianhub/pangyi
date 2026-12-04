@@ -822,6 +822,8 @@ export component MainWindow inherits Window {
     in-out property <string> status: "";
     in-out property <bool> quick-add: true;
     in property <int> quick-add-key-index: 1;
+    in-out property <bool> desktop-turtle;
+    callback desktop-turtle-toggled(bool);
     callback quick-add-toggled(bool);
     callback quick-add-key-selected(int);
     in property <bool> lex-keyboard-focus;
@@ -1183,6 +1185,17 @@ export component MainWindow inherits Window {
                                     toggled => {
                                         root.emoji-toggled(root.emoji);
                                     }
+                                }
+                            }
+
+                            Row {
+                                label: "桌宠";
+                                desc: "使用旁译时，小乌龟会跟着尚未上屏的拼音伸脖子。";
+
+                                CheckBox {
+                                    text: "显示桌宠";
+                                    checked <=> root.desktop-turtle;
+                                    toggled => { root.desktop-turtle-toggled(self.checked); }
                                 }
                             }
 
