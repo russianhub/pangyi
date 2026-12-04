@@ -12,13 +12,14 @@ export struct LearnedChoice {
     usage: string,
 }
 
-export { Palette }
+import { PangyiTheme } from "pangyi-theme.slint";
+export { PangyiTheme, Palette }
 
 component LogoMark inherits Rectangle {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: #2FB8CC;
+    background: PangyiTheme.custom ? PangyiTheme.selected : PangyiTheme.legacy-logo;
     horizontal-stretch: 0;
     vertical-stretch: 0;
 
@@ -26,7 +27,7 @@ component LogoMark inherits Rectangle {
         text: "中Я";
         font-family: "Microsoft YaHei UI";
         font-size: 12px;
-        color: #FFFFFF;
+        color: PangyiTheme.custom ? PangyiTheme.selected-text : PangyiTheme.white;
         horizontal-alignment: center;
         vertical-alignment: center;
         width: 100%;
@@ -38,13 +39,13 @@ component Mascots inherits Rectangle {
     in property <bool> dark;
     in property <length> side: 32px;
     // 颜色与 ime/src/settings.rs 里熊猫、套娃的浅色 / 深色相同。
-    property <color> ink: dark ? #D9D9DE : #3A3A3E;
-    property <color> paper: #FFFFFF;
-    property <color> blush: dark ? #B56A7C : #F5A8B8;
-    property <color> red: #D94F4F;
-    property <color> red-dark: #A93A3A;
-    property <color> skin: #FFE3C9;
-    property <color> gold: #FFD34D;
+    property <color> ink: dark ? PangyiTheme.mascot-ink-dark : PangyiTheme.mascot-ink;
+    property <color> paper: PangyiTheme.white;
+    property <color> blush: dark ? PangyiTheme.mascot-blush-dark : PangyiTheme.mascot-blush;
+    property <color> red: PangyiTheme.mascot-red;
+    property <color> red-dark: PangyiTheme.mascot-red-dark;
+    property <color> skin: PangyiTheme.mascot-skin;
+    property <color> gold: PangyiTheme.mascot-gold;
 
     width: side * 2.3;
     height: side;
@@ -237,15 +238,21 @@ component Mascots inherits Rectangle {
     }
 }
 
-// 当前配色。由 MainWindow 在配色或深浅变化时同步。控件不再用系统蓝，而是跟着旁译的配色走。
+// Application chrome wraps the Fluent palette and the persisted color identity.
 global Theme {
-    in-out property <color> accent: #2FB8CC;
-    in-out property <color> on-accent: #FFFFFF;
-    // 浅色下强调色上放白字，对比度不够，所以只在浅色时压深一点；深色用原色加深色字。
-    in-out property <bool> dark: false;
-    out property <color> fill: dark ? accent : accent.darker(0.22);
-    out property <color> muted: Palette.foreground.with-alpha(0.66);
-    out property <color> hairline: Palette.foreground.with-alpha(0.09);
+    out property <color> fill: PangyiTheme.custom ? PangyiTheme.accent-fill : PangyiTheme.legacy-fill;
+    out property <color> on-accent: PangyiTheme.custom ? PangyiTheme.on-accent : PangyiTheme.legacy-on-fill;
+    out property <color> muted: PangyiTheme.custom ? PangyiTheme.secondary : Palette.foreground.with-alpha(PangyiTheme.legacy-muted-alpha);
+    out property <color> hairline: PangyiTheme.custom ? PangyiTheme.border : Palette.foreground.with-alpha(PangyiTheme.legacy-hairline-alpha);
+    out property <color> focus: PangyiTheme.custom ? PangyiTheme.focus : PangyiTheme.legacy-focus;
+    out property <color> nav-selected: PangyiTheme.custom ? PangyiTheme.selected : Palette.foreground.with-alpha(PangyiTheme.legacy-nav-selected-alpha);
+    out property <color> nav-hover: PangyiTheme.forced ? PangyiTheme.system-bg : PangyiTheme.custom ? PangyiTheme.selected : Palette.foreground.with-alpha(PangyiTheme.legacy-hover-alpha);
+    out property <color> nav-indicator: PangyiTheme.forced ? PangyiTheme.system-highlight-text : PangyiTheme.custom ? PangyiTheme.brand : fill;
+    out property <color> card-border: PangyiTheme.custom ? PangyiTheme.border : Palette.foreground.with-alpha(PangyiTheme.legacy-card-alpha);
+    out property <color> switch-border: PangyiTheme.custom ? PangyiTheme.control-border : Palette.foreground.with-alpha(PangyiTheme.legacy-track-alpha);
+    out property <color> switch-thumb: PangyiTheme.custom ? PangyiTheme.text : Palette.foreground.with-alpha(PangyiTheme.legacy-thumb-alpha);
+    out property <color> segment-bg: PangyiTheme.custom ? PangyiTheme.surface : Palette.foreground.with-alpha(PangyiTheme.legacy-hover-alpha);
+    out property <color> link: PangyiTheme.custom ? PangyiTheme.accent-text : Palette.foreground;
 }
 
 component NavItem inherits Rectangle {
@@ -255,6 +262,22 @@ component NavItem inherits Rectangle {
     height: 40px;
     border-radius: 6px;
     background: transparent;
+    forward-focus: nav-focus;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+    border-width: nav-focus.has-focus ? 2px : 0px;
+    border-color: PangyiTheme.forced && root.active ? PangyiTheme.system-highlight-text : Theme.focus;
+
+    nav-focus := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
 
     hit := TouchArea {
         width: 100%;
@@ -267,10 +290,10 @@ component NavItem inherits Rectangle {
 
     states [
         active when root.active: {
-            background: Palette.foreground.with-alpha(0.08);
+            background: Theme.nav-selected;
         }
         hover when !root.active && hit.has-hover: {
-            background: Palette.foreground.with-alpha(0.05);
+            background: Theme.nav-hover;
         }
     ]
 
@@ -281,19 +304,20 @@ component NavItem inherits Rectangle {
         width: 3px;
         height: root.active ? 16px : 0px;
         border-radius: 1.5px;
-        background: Theme.fill;
+        background: Theme.nav-indicator;
         animate height { duration: 120ms; }
     }
 
     Text {
         x: 16px;
         text: root.label;
+        accessible-role: none;
         font-family: "Microsoft YaHei UI";
         font-size: 14px;
         font-weight: root.active ? 600 : 400;
         vertical-alignment: center;
         height: 100%;
-        color: Palette.foreground;
+        color: PangyiTheme.forced && root.active ? PangyiTheme.system-highlight-text : Palette.foreground;
     }
 }
 
@@ -338,7 +362,7 @@ component Card inherits VerticalLayout {
         background: Palette.control-background;
         border-radius: 8px;
         border-width: 1px;
-        border-color: Palette.foreground.with-alpha(0.14);
+        border-color: Theme.card-border;
 
         VerticalLayout {
             padding-top: 4px;
@@ -469,13 +493,13 @@ component UndoLink inherits FocusScope {
     }
     Rectangle {
         border-radius: 3px;
-        border-width: root.has-focus ? 1px : 0px;
-        border-color: Theme.fill;
+        border-width: root.has-focus ? 2px : 0px;
+        border-color: Theme.focus;
     }
     caption := Text {
         text: "撤销";
         font-size: 12px;
-        color: Palette.foreground;
+        color: Theme.link;
         horizontal-alignment: center;
         vertical-alignment: center;
         accessible-role: none;
@@ -485,7 +509,7 @@ component UndoLink inherits FocusScope {
         y: root.height / 2 + 7px;
         width: root.width - 12px;
         height: 1px;
-        background: Palette.foreground;
+        background: Theme.link;
     }
     TouchArea {
         mouse-cursor: pointer;
@@ -501,6 +525,20 @@ component Toggle inherits Rectangle {
     height: 24px;
     horizontal-stretch: 0;
     vertical-stretch: 0;
+    forward-focus: switch-focus;
+    border-width: switch-focus.has-focus ? 2px : 0px;
+    border-color: Theme.focus;
+    border-radius: 4px;
+    switch-focus := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.checked = !root.checked;
+                root.toggled();
+                return accept;
+            }
+            reject
+        }
+    }
     accessible-role: switch;
     accessible-checked: root.checked;
     accessible-label: root.checked ? "开" : "关";
@@ -529,7 +567,7 @@ component Toggle inherits Rectangle {
         border-radius: 8px;
         background: root.checked ? Theme.fill : transparent;
         border-width: 1px;
-        border-color: root.checked ? Theme.fill : Palette.foreground.with-alpha(0.6);
+        border-color: root.checked && !PangyiTheme.forced ? Theme.fill : Theme.switch-border;
 
         Rectangle {
             width: hit.pressed ? 14px : 10px;
@@ -537,7 +575,7 @@ component Toggle inherits Rectangle {
             border-radius: 5px;
             y: (parent.height - self.height) / 2 - 1px;
             x: root.checked ? parent.width - self.width - 4px : 3px;
-            background: root.checked ? Theme.on-accent : Palette.foreground.with-alpha(0.72);
+            background: root.checked ? Theme.on-accent : Theme.switch-thumb;
             animate x { duration: 120ms; easing: ease-out; }
         }
     }
@@ -562,9 +600,9 @@ component Segmented inherits Rectangle {
     min-width: 180px;
     height: 32px;
     border-radius: 6px;
-    background: Palette.foreground.with-alpha(0.05);
+    background: Theme.segment-bg;
     border-width: 1px;
-    border-color: Palette.border;
+    border-color: PangyiTheme.control-border;
 
     HorizontalLayout {
         padding: 2px;
@@ -574,6 +612,24 @@ component Segmented inherits Rectangle {
             horizontal-stretch: 1;
             border-radius: 4px;
             background: root.current == index ? Theme.fill : transparent;
+            accessible-role: button;
+            accessible-label: label;
+            accessible-checkable: true;
+            accessible-checked: root.current == index;
+            accessible-action-default => { root.selected(index); }
+            forward-focus: segment-focus;
+            border-width: segment-focus.has-focus ? 2px : 0px;
+            border-color: root.current == index ? Theme.on-accent : Theme.focus;
+
+            segment-focus := FocusScope {
+                key-pressed(event) => {
+                    if event.text == Key.Return || event.text == " " {
+                        root.selected(index);
+                        return accept;
+                    }
+                    reject
+                }
+            }
 
             TouchArea {
                 width: 100%;
@@ -586,6 +642,7 @@ component Segmented inherits Rectangle {
 
             Text {
                 text: label;
+                accessible-role: none;
                 font-family: "Microsoft YaHei UI";
                 font-size: 13px;
                 font-weight: root.current == index ? 600 : 400;
@@ -872,23 +929,22 @@ export component MainWindow inherits Window {
     in-out property <int> trmode: 0;
     in-out property <bool> updater-on: true;
     in property <bool> mascot-dark: false;
-    in property <color> on-accent: #FFFFFF;
 
-    in property <color> pv-card: #FFFFFF;
-    in property <color> pv-border: #E3E6EA;
-    in property <color> pv-text: #1D1D1F;
-    in property <color> pv-faint: #6B6B70;
-    in property <color> pv-fill: #DDF2F6;
-    in property <color> pv-bar-text: #17606C;
+    in property <color> pv-card: PangyiTheme.white;
+    in property <color> pv-border: PangyiTheme.preview-border;
+    in property <color> pv-text: PangyiTheme.preview-text;
+    in property <color> pv-faint: PangyiTheme.preview-secondary;
+    in property <color> pv-fill: PangyiTheme.preview-fill;
+    in property <color> pv-bar-text: PangyiTheme.preview-accent;
     in property <length> pv-text-px: 16px;
     in property <length> pv-anno-px: 12px;
     in property <length> pv-index-px: 11px;
     in property <bool> pv-horizontal: false;
-    in property <color> dot0: #2FB8CC;
-    in property <color> dot1: #D46A9C;
-    in property <color> dot2: #E09640;
-    in property <color> dot3: #9A70D8;
-    in property <color> dot4: #3EB060;
+    in property <color> dot0: PangyiTheme.legacy-logo;
+    in property <color> dot1: PangyiTheme.preview-pink;
+    in property <color> dot2: PangyiTheme.preview-orange;
+    in property <color> dot3: PangyiTheme.legacy-purple;
+    in property <color> dot4: PangyiTheme.preview-green;
 
     in property <string> stat-phrases: "还没有";
     in property <string> stat-dict: "还没有";
@@ -949,6 +1005,8 @@ export component MainWindow inherits Window {
     callback layout-selected(int);
     callback theme-selected(int);
     callback accent-selected(int);
+    callback ui-theme-selected(int);
+    in-out property <int> ui-theme-index: 0;
     callback trmode-selected(int);
     callback open-phrases();
     callback open-user-dict();
@@ -960,42 +1018,7 @@ export component MainWindow inherits Window {
     callback updater-toggled(bool);
     callback request-close();
 
-    // 配色、深浅变化时，把当前强调色同步给所有控件。
-    function sync-accent() {
-        Theme.accent = root.accent-index == 1 ? root.dot1 : root.accent-index == 2 ? root.dot2 : root.accent-index == 3 ? root.dot3 : root.accent-index == 4 ? root.dot4 : root.dot0;
-        Theme.on-accent = root.on-accent;
-        Theme.dark = root.mascot-dark;
-    }
-
-    init => {
-        keys.focus();
-        root.sync-accent();
-    }
-
-    changed accent-index => {
-        root.sync-accent();
-    }
-    changed mascot-dark => {
-        root.sync-accent();
-    }
-    changed on-accent => {
-        root.sync-accent();
-    }
-    changed dot0 => {
-        root.sync-accent();
-    }
-    changed dot1 => {
-        root.sync-accent();
-    }
-    changed dot2 => {
-        root.sync-accent();
-    }
-    changed dot3 => {
-        root.sync-accent();
-    }
-    changed dot4 => {
-        root.sync-accent();
-    }
+    init => { keys.focus(); }
 
     keys := FocusScope {
         key-pressed(event) => {
@@ -1258,15 +1281,32 @@ export component MainWindow inherits Window {
 
                             CandPreview {
                                 horizontal: root.pv-horizontal;
-                                card: root.pv-card;
-                                frame: root.pv-border;
-                                text: root.pv-text;
-                                faint: root.pv-faint;
-                                fill: root.pv-fill;
-                                bar-text: root.pv-bar-text;
+                                card: PangyiTheme.forced ? PangyiTheme.system-bg : root.pv-card;
+                                frame: PangyiTheme.forced ? PangyiTheme.system-text : root.pv-border;
+                                text: PangyiTheme.forced ? PangyiTheme.system-text : root.pv-text;
+                                faint: PangyiTheme.forced ? PangyiTheme.system-text : root.pv-faint;
+                                fill: PangyiTheme.forced ? PangyiTheme.system-highlight : root.pv-fill;
+                                bar-text: PangyiTheme.forced ? PangyiTheme.system-highlight-text : root.pv-bar-text;
                                 text-px: root.pv-text-px;
                                 anno-px: root.pv-anno-px;
                                 index-px: root.pv-index-px;
+                            }
+                        }
+
+                        Card {
+                            title: "设置窗口";
+
+                            Row {
+                                label: "主题色";
+                                desc: "明暗随系统设置";
+                                divider: false;
+
+                                ComboBox {
+                                    model: ["旁译橙（默认）", "经典紫"];
+                                    current-index <=> root.ui-theme-index;
+                                    accessible-label: "主题色";
+                                    selected => { root.ui-theme-selected(self.current-index); }
+                                }
                             }
                         }
 
@@ -1303,7 +1343,7 @@ export component MainWindow inherits Window {
 
                             Row {
                                 label: "配色";
-                                desc: "候选窗和本窗口的强调色";
+                                desc: "候选窗和输入法状态提示的强调色";
                                 divider: false;
 
                                 HorizontalLayout {
@@ -1522,6 +1562,7 @@ export component MainWindow inherits Window {
                                     }
                                     if root.lex-editing: Button {
                                         text: "删除词条";
+                                        danger: true;
                                         clicked => { root.lex-delete(); }
                                     }
                                 }
@@ -1561,6 +1602,7 @@ export component MainWindow inherits Window {
                                 }
                                 if root.lex-bulk-open: Button {
                                     text: "删除已选 " + root.lex-selected-count + " 条";
+                                        danger: true;
                                     enabled: root.lex-selected-count > 0;
                                     clicked => { root.lex-delete-selected(); }
                                 }
@@ -1597,9 +1639,9 @@ export component MainWindow inherits Window {
                                         if pack.has-focus: Rectangle {
                                             width: parent.width;
                                             height: parent.height;
-                                            border-width: 1px;
+                                            border-width: root.lex-keyboard-focus ? 2px : 1px;
                                             border-radius: 3px;
-                                            border-color: Palette.foreground.with-alpha(root.lex-keyboard-focus ? 0.7 : 0.1);
+                                            border-color: root.lex-keyboard-focus ? Theme.focus : Theme.card-border;
                                         }
                                     }
                                     Button {
@@ -1723,6 +1765,7 @@ export component MainWindow inherits Window {
                                                 }
                                                 Button {
                                                     text: "忽略";
+                                        danger: true;
                                                     accessible-label: "忽略 " + word.head + "，" + word.usage;
                                                     clicked => { root.learned-ignore(word.head); }
                                                 }
@@ -2005,7 +2048,7 @@ export component MainWindow inherits Window {
                         font-size: 12px;
                         overflow: elide;
                         vertical-alignment: center;
-                        color: Palette.foreground;
+                        color: root.shown-status.starts-with("无法撤销") ? PangyiTheme.danger : Palette.foreground;
                         accessible-role: text;
                         accessible-label: self.text;
                         accessible-live-region: polite;

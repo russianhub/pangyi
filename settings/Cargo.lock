@@ -3077,6 +3077,7 @@ dependencies = [
 name = "pangyi-settings"
 version = "4.22.0"
 dependencies = [
+ "i-slint-compiler",
  "miniz_oxide 0.9.1",
  "serde",
  "serde_json",
