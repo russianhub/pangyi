@@ -1,8 +1,8 @@
+<img src="assets/brand/icon-128.png" alt="旁译图标" width="72" height="72">
+
 # 旁译 Pangyi
 
-### 敲拼音，看俄语。把查词融入每一次输入。
-
-![旁译 v4.18.0：中文输入、俄语释义、本机运行；画面为功能示意](docs/hero-v4.18.0.jpg)
+敲中文拼音，在 Windows 输入法的候选窗里看俄语释义。
 
 **面向俄语学习者的 Windows 系统输入法。** 输入熟悉的中文拼音，在候选窗里查看对应的俄语释义；有重音的数据会显示重音。写作、聊天、记单词，都从一次输入开始。
 
@@ -132,7 +132,7 @@ cd ime
 cargo build --release                    # 64 位 pangyi_ime.dll（cdylib）
 # 32 位 DLL：需要 tools/llvm-mingw，并把 build/x86-stub.c 编成 build/x86-stub.o
 # 再链进 i686-pc-windows-gnu（做法与 CI 相同，见下一节）
-# 安装包 exe：先编更新程序和设置程序，连同两个 DLL、pangyi.ico 放进 ime/payload/，再编 setup
+# 安装包 exe：先编更新程序和设置程序，连同两个 DLL 放进 ime/payload/，再编 setup
 cargo build --release --manifest-path updater/Cargo.toml    # updater/target/release/pangyi-updater.exe
 cargo build --release --manifest-path settings/Cargo.toml   # settings/target/release/pangyi-settings.exe
 cargo build --release --bin setup                          # ime/target/release/setup.exe
@@ -140,7 +140,7 @@ cargo build --release --bin setup                          # ime/target/release/
 
 `setup.exe` 用 `include_bytes!` 把 `ime/payload/pangyi-settings.exe` 嵌进去，安装时写到 `C:\Program Files\Pangyi\pangyi-settings.exe`。所以要先编出设置程序，再编安装包。
 
-词库 `ime/src/dict.tsv` 以 `include_str!` 直接编进二进制，没有任何运行时数据文件依赖。`ime/payload/`（DLL、图标、更新程序和设置程序）在 `.gitignore` 里，需要在打安装包之前自己放进去。图标可以用 `python tools/make_ico.py ime/build/icon ime/payload/pangyi.ico` 从 `ime/build/icon/icon-*.png` 生成。
+词库 `ime/src/dict.tsv` 以 `include_str!` 直接编进二进制，没有任何运行时数据文件依赖。`ime/payload/`（DLL、更新程序和设置程序）在 `.gitignore` 里，需要在打安装包之前自己放进去。品牌图标由构建直接读取 `assets/brand/pangyi.ico`，修改和导出方法见[品牌素材说明](assets/brand/README.md)。
 
 ## 持续集成与发布
 
@@ -151,14 +151,14 @@ cargo build --release --bin setup                          # ime/target/release/
 - 64 位：`cargo build --release --lib`。运行器默认是 MSVC 工具链，和本机 rustup 默认宿主上的 `cargo build --release` 一致，产物是 `pangyi_ime.dll`。
 - 32 位：下载 [llvm-mingw 20261020](https://github.com/mstorsjo/llvm-mingw/releases/tag/20261020) 的 msvcrt、x86_64 压缩包，核对 SHA256 后解到 `tools/llvm-mingw`（该目录已 gitignore）。用其中的 `i686-w64-mingw32-gcc` 把 `ime/build/x86-stub.c` 编成 `x86-stub.o`，再以 `i686-pc-windows-gnu`、`-C link-self-contained=no`、`+crt-static` 链出 32 位 DLL。
 - `cargo test --locked`（`ime` 这个包，含各个 bin 的编译），以及 `cargo test --locked --manifest-path updater/Cargo.toml`。`dict.tsv`、`lm.tsv` 直接在 Git 里，不是 Git LFS；checkout 用默认设置即可。
-- 用 `tools/make_ico.py` 从 `ime/build/icon/icon-*.png` 生成 `pangyi.ico`，把两个 DLL 放进 `ime/payload/`。64 位 `pangyi-settings.exe` 先编出来，复制进 `ime/payload/`，再 `cargo build --release --bin setup`。CI 会在日志里打印 `pangyi-settings.exe` 和 `setup.exe` 的字节数。这一步只在 CI 里验证，不上传文件。
+- 两个 DLL 从品牌目录嵌入图标，再复制到 `ime/payload/`。64 位 `pangyi-settings.exe` 先编出来，复制进 `ime/payload/`，再 `cargo build --release --bin setup`。CI 会在日志里打印 `pangyi-settings.exe` 和 `setup.exe` 的字节数。这一步只在 CI 里验证，不上传文件。
 
 32 位链接在工具链目录里补两样东西，不改仓库里的源文件，也不提交生成的对象：
 
 - `x86-stub.o` 提供 `__register_frame_info` 这一组空实现。`i686-pc-windows-gnu` 的 `rsbegin.o` / `rsend.o` 会引用它们，llvm-mingw 的 libunwind 没有这些符号。
 - rustc 还会传 `-lgcc`、`-lgcc_eh`。llvm-mingw 没有这两个文件名，脚本把一个占位对象做成 `libgcc.a`，并把静态 `libunwind.a` 复制为 `libgcc_eh.a`。帧注册符号仍然来自 stub。`+crt-static` 用来把 unwind 静态链进去，安装包不依赖 `libunwind.dll`。
 
-只编 DLL、旁边还没有 `ime/payload/pangyi.ico` 时，`build.rs` 会警告「payload/pangyi.ico 不存在，跳过资源编译」然后继续。这是预期行为。图标和 DLL 都不要提交。
+Windows 构建用 windres 编译图标资源。CI 会检查两种 DLL、设置程序、更新程序和安装器的内嵌图标。生成的 DLL 和安装包留在构建目录。
 
 Cargo 注册表和 `ime/target` 走 Actions 缓存；llvm-mingw 另有一份缓存。
 

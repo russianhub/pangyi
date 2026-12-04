@@ -14,6 +14,7 @@ $dst   = 'C:\Program Files\Pangyi'
 $dll64 = 'pangyi_ime-0.1.15.dll'
 $dll32 = 'pangyi_ime-0.1.15-x86.dll'
 $ico   = 'pangyi.ico'
+$brand = Join-Path $PSScriptRoot '..\assets\brand\pangyi.ico'
 $clsid = '{B4E8F2A1-7C3D-4E5F-9A21-8D6C4B3E1F07}'
 $prof  = '{5A7C9E12-3D4B-4F8A-B6E1-2C9D7A5E8F34}'
 $cats  = @(
@@ -29,8 +30,8 @@ W ('管理员: ' + ([Security.Principal.WindowsPrincipal][Security.Principal.Win
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 Copy-Item (Join-Path $src $dll64) (Join-Path $dst $dll64) -Force
 Copy-Item (Join-Path $src $dll32) (Join-Path $dst $dll32) -Force
-Copy-Item (Join-Path $src $ico)   (Join-Path $dst $ico)   -Force
-Copy-Item (Join-Path $src $ico)   'C:\ProgramData\Pangyi\pangyi.ico' -Force
+Copy-Item $brand   (Join-Path $dst $ico)   -Force
+Copy-Item $brand   'C:\ProgramData\Pangyi\pangyi.ico' -Force
 W ('已安装 64 位: ' + (Join-Path $dst $dll64))
 W ('已安装 32 位: ' + (Join-Path $dst $dll32))
 
@@ -62,7 +63,7 @@ foreach ($c in $cats) {
 $lp = "$tip\LanguageProfile\0x00000804\$prof"
 New-Item -Force -Path $lp | Out-Null
 Set-ItemProperty -Path $lp -Name 'Description' -Value '旁译'
-Set-ItemProperty -Path $lp -Name 'IconFile' -Value 'C:\ProgramData\Pangyi\pangyi.ico'
+Set-ItemProperty -Path $lp -Name 'IconFile' -Value (Join-Path $dst $ico)
 Set-ItemProperty -Path $lp -Name 'IconIndex' -Value 0 -Type DWord
 W '已注册 TSF 文本服务 + 语言配置'
 

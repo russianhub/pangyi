@@ -68,7 +68,7 @@ NOTICE 的分发要求：再分发这些数据的衍生表时，保留 `NOTICE.m
 | `tools/fetch_corpus.py` | 中文维基 API | `data/raw/corpus.txt`。**两个训练脚本都不读这个文件** |
 | `tools/_dl_more.ps1` | 网络 | 写到脚本里的绝对路径（一台 Windows 用户目录下的 `data\raw`），只下 zhwikibooks 和 zhwikiversity 的 latest dump。不写仓库里的 `data/raw`，也不下中文维基主库 |
 | `ime` 里的 `gen_abbr` | 编译进库的 `dict.tsv` | 调用者指定的路径，文档写的是 `src/abbr-keys.tsv` |
-| `tools/make_ico.py` | `ime/build/icon/icon-*.png` | `ime/payload/pangyi.ico`（gitignore）。跟词典无关 |
+| `tools/export_brand_icons.py` | `assets/brand/icon.svg` | 品牌 ICO、PNG 和预览图 |
 | `tools/coverage.py`、`tools/_list_missing.py`、`tools/demo.py`、`tools/proto.py` | 原始数据或 `zh-ru.tsv` | 覆盖率脚本只打印；`_list_missing.py` 会写 `data/raw/_missing.txt`。都不产生发布用的词典 |
 
 `emoji.tsv` 没有对应的生成脚本。文件头写了约束（全拼或缩写、不用 ZWJ、不带 VS16）。怎么扩表：**未知**，目前就是手改这份 TSV。
@@ -152,7 +152,7 @@ cargo run --release --bin gen_abbr -- src/abbr-keys.tsv
 | `ime/src/gloss_override.rs` | `include_str!("../../data/gloss-overrides.tsv")` |
 | `ime/src/emoji.rs` | `include_str!("emoji.tsv")` |
 
-`ime/build.rs` **不**嵌这些表。它只在 `ime/payload/pangyi.ico` 存在时，用 windres 把图标和版本信息资源链进 `setup` 这个可执行文件。缺图标时它警告一声然后继续，DLL 照样能编。
+`ime/build.rs` **不**嵌这些表。Windows 下用 windres 把品牌图标和版本信息链入安装程序和两种架构的 DLL。
 
 改完 TSV 之后重新编库，新字符串才会进 DLL：
 

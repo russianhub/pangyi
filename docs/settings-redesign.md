@@ -326,7 +326,7 @@ emoji=0
 | 腮红 | `#F5A8B8` | `#B56A7C` |
 | 套娃红 / 暗红 / 肤色 / 金 | `#D94F4F` / `#A93A3A` / `#FFE3C9` / `#FFD34D` | 与浅色相同 |
 
-不要把新的位图放进仓库。小图标用现有 `ime/build/icon/` 的图生成的 `pangyi.ico` 那一套；熊猫和套娃用 Slint 的圆和矩形画，和现在的 GDI 一样没有图片资源。
+品牌图标统一由 `assets/brand/icon.svg` 导出。设置窗口侧栏使用 SVG，窗口图标使用导出的 PNG，Windows EXE 嵌入多尺寸 ICO。熊猫和套娃继续使用 Slint 绘制。
 
 ### 7.3 字号和排版
 

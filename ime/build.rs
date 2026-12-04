@@ -4,35 +4,11 @@
 //! - VERSIONINFO 让「属性 → 详细信息」显示中文名与版本号。
 //! - windres 来自 tools/llvm-mingw/bin（x86_64 / i686 各一个），没找到就退回 PATH 上的 windres。
 
-use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::path::PathBuf;
+use windows_icon::path_for_resource;
 
-/// 目标三元组 → windres 可执行文件名
-fn windres_name(target: &str) -> &'static str {
-    if target.starts_with("i686") || target.starts_with("i586") {
-        "i686-w64-mingw32-windres.exe"
-    } else if target.starts_with("aarch64") {
-        "aarch64-w64-mingw32-windres.exe"
-    } else {
-        "x86_64-w64-mingw32-windres.exe"
-    }
-}
-
-fn find_windres(manifest: &Path, target: &str) -> PathBuf {
-    let mut cands: Vec<PathBuf> = Vec::new();
-    if let Some(root) = manifest.parent() {
-        let bin = root.join("tools").join("llvm-mingw").join("bin");
-        cands.push(bin.join(windres_name(target)));
-        cands.push(bin.join("llvm-windres.exe"));
-        cands.push(bin.join("windres.exe"));
-    }
-    for c in &cands {
-        if c.is_file() {
-            return c.clone();
-        }
-    }
-    PathBuf::from("windres")
-}
+#[path = "../shared/windows_icon.rs"]
+mod windows_icon;
 
 /// "4.0.1" → (4, 0, 1)
 fn parse_ver(v: &str) -> (u64, u64, u64) {
@@ -47,20 +23,19 @@ fn parse_ver(v: &str) -> (u64, u64, u64) {
     )
 }
 
-fn quote(p: &Path) -> String {
-    p.to_string_lossy().replace('\\', "/")
-}
-
 fn main() {
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-    let ico = manifest.join("payload").join("pangyi.ico");
-    println!("cargo:rerun-if-changed=payload/pangyi.ico");
+    let root = manifest.parent().unwrap();
+    let brand = root.join("assets/brand");
+    let ico = brand.join("pangyi.ico");
+    for name in ["pangyi.ico", "tray-dark.ico", "tray-light.ico"] {
+        println!("cargo:rerun-if-changed={}", brand.join(name).display());
+    }
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=payload/pangyi_ime.dll");
     println!("cargo:rerun-if-changed=payload/pangyi_ime-x86.dll");
 
-    if !ico.is_file() {
-        println!("cargo:warning=payload/pangyi.ico 不存在，跳过资源编译");
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
 
@@ -102,39 +77,31 @@ fn main() {
          \x20       VALUE \"Translation\", 0x804, 1200\n\
          \x20   END\n\
          END\n",
-        ico = quote(&ico)
+        ico = path_for_resource(&ico)
     );
 
-    let rc_path = out_dir.join("pangyi.rc");
-    if std::fs::write(&rc_path, rc_src.as_bytes()).is_err() {
-        println!("cargo:warning=写 pangyi.rc 失败，跳过资源编译");
-        return;
+    match windows_icon::compile(manifest.parent().unwrap(), &target, &out_dir, &rc_src) {
+        Ok(object) => {
+            let resource = path_for_resource(&object);
+            println!("cargo:rustc-link-arg-bin=setup={resource}");
+            println!("cargo:rustc-link-arg-cdylib={resource}");
+        }
+        Err(error) => println!("cargo:warning=未能编译 Windows 图标资源：{error}"),
     }
-
-    let obj = out_dir.join("pangyi_res.o");
-    let windres = find_windres(&manifest, &target);
-    let status = Command::new(&windres)
-        .arg("--codepage=65001")
-        .arg("-O")
-        .arg("coff")
-        .arg("-i")
-        .arg(&rc_path)
-        .arg("-o")
-        .arg(&obj)
-        .status();
-
-    match status {
-        Ok(s) if s.success() && obj.is_file() => {
-            // 只贴到 setup 这个 bin 上（桌面上的「旁译.exe」就是它），DLL 不带资源
-            println!("cargo:rustc-link-arg-bin=setup={}", quote(&obj));
-        }
-        other => {
-            println!(
-                "cargo:warning=windres 资源编译失败({:?})，exe 将使用默认图标",
-                other
-            );
-        }
+    let companion = out_dir.join("companion");
+    let tray_rc = format!(
+        "1 ICON \"{}\"\n2 ICON \"{}\"\n3 ICON \"{}\"\n",
+        path_for_resource(&ico),
+        path_for_resource(&brand.join("tray-dark.ico")),
+        path_for_resource(&brand.join("tray-light.ico")),
+    );
+    match std::fs::create_dir_all(&companion)
+        .and_then(|_| windows_icon::compile(root, &target, &companion, &tray_rc))
+    {
+        Ok(object) => println!(
+            "cargo:rustc-link-arg-bin=app={}",
+            path_for_resource(&object)
+        ),
+        Err(error) => println!("cargo:warning=未能编译伴随程序的图标资源：{error}"),
     }
 }
-
-
