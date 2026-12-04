@@ -34,6 +34,23 @@ pub fn parse_point(text: &str) -> Option<(i32, i32)> {
     Some((x.parse().ok()?, y.parse().ok()?))
 }
 
+/// A focused control may live on a different thread from its TSF service.
+/// Choose a single live turtle window in the foreground process.
+pub fn display_thread(
+    foreground_is_local: bool,
+    foreground_thread: u32,
+    focus_thread: u32,
+    windows: &std::collections::BTreeSet<u32>,
+) -> Option<u32> {
+    if !foreground_is_local {
+        return None;
+    }
+    [focus_thread, foreground_thread]
+        .into_iter()
+        .find(|thread| windows.contains(thread))
+        .or_else(|| windows.first().copied())
+}
+
 const FRAME_COUNT: usize = 37;
 const FRAME_BYTES: usize = (WIDTH * HEIGHT * 4) as usize;
 const SPRITES: &[u8] = include_bytes!("sprites/turtle.bgra.zlib");
@@ -83,6 +100,16 @@ pub fn draw(pixels: &mut [u32], width: i32, height: i32, stretch: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cross_thread_controls_use_one_turtle_in_the_foreground_process() {
+        let hosts = [8, 12].into_iter().collect();
+        assert_eq!(display_thread(true, 8, 12, &hosts), Some(12));
+        assert_eq!(display_thread(true, 8, 15, &hosts), Some(8));
+        assert_eq!(display_thread(true, 19, 15, &hosts), Some(8));
+        assert_eq!(display_thread(false, 8, 12, &hosts), None);
+        assert_eq!(display_thread(true, 8, 12, &Default::default()), None);
+    }
 
     #[test]
     fn composition_length_animates_both_ways_and_caps() {
