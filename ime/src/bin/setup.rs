@@ -12,7 +12,7 @@ use std::ffi::c_void;
 use std::path::Path;
 use windows::core::{PCWSTR, GUID};
 use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, WPARAM};
-use windows::Win32::UI::Shell::{ShellExecuteW, SHChangeNotify, SHCNE_UPDATEITEM, SHCNF_PATHW};
+use windows::Win32::UI::Shell::{ShellExecuteW, SHChangeNotify, SHCNE_ASSOCCHANGED, SHCNE_UPDATEITEM, SHCNF_IDLIST, SHCNF_PATHW};
 
 #[path = "setup/auth.rs"]
 mod auth;
@@ -127,7 +127,7 @@ fn reg_set(root: HKEY, sub: &str, name: &str, value: &str) {
             return;
         }
         let name_w = wide(name);
-        let val: Vec<u16> = value.encode_utf16().collect();
+        let val = wide(value);
         let bytes = std::slice::from_raw_parts(val.as_ptr() as *const u8, val.len() * 2);
         let _ = RegSetValueExW(h, PCWSTR(name_w.as_ptr()), 0, REG_SZ, Some(bytes));
         let _ = RegCloseKey(h);
@@ -399,6 +399,13 @@ fn install() {
     }
     let ico = dir.join(ICO_NAME);
     let _ = std::fs::write(&ico, ICO);
+    // Text Services can cache an icon by path across upgrades. Give the
+    // profile its own versioned path and keep earlier paths usable until uninstall.
+    let profile_ico = dir.join(plan::profile_icon_name(env!("CARGO_PKG_VERSION")));
+    let profile_ico = match std::fs::write(&profile_ico, ICO) {
+        Ok(()) => profile_ico,
+        Err(_) => ico.clone(),
+    };
     // 示例里没有地址和密钥。真正的 account.toml 若已存在，不要覆盖。
     let _ = std::fs::write(dir.join(ACCOUNT_EXAMPLE_NAME), ACCOUNT_EXAMPLE);
     // 更新提醒程序：登录时可能正跑着（检查只有几十秒，锁窗口很小），
@@ -464,8 +471,11 @@ fn install() {
     }
     let lp = format!("{tip}\\LanguageProfile\\0x00000804\\{PROFILE_STR}");
     reg_set(HKEY_LOCAL_MACHINE, &lp, "Description", "旁译");
-    reg_set(HKEY_LOCAL_MACHINE, &lp, "IconFile", &icos);
+    reg_set(HKEY_LOCAL_MACHINE, &lp, "IconFile", &profile_ico.to_string_lossy());
     reg_set_dword(HKEY_LOCAL_MACHINE, &lp, "IconIndex", 0);
+    // Drop legacy icon overrides without touching the user's enabled profiles.
+    reg_del_value(HKEY_CURRENT_USER, &lp, "IconFile");
+    reg_del_value(HKEY_CURRENT_USER, &lp, "IconIndex");
 
     // 卸载入口（设置 → 应用）
     let un = format!("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Pangyi");
@@ -487,6 +497,8 @@ fn install() {
 
     place_single_app();
     notify_icon_changed(Path::new(&icos));
+    notify_icon_changed(&profile_ico);
+    unsafe { SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, None, None); }
     notify_icon_changed(Path::new(&plan::start_menu_target()));
     notify_icon_changed(Path::new(plan::START_MENU_LINK));
     notify_icon_changed(&app_path);
@@ -515,6 +527,13 @@ fn uninstall() {
     }
     for f in plan::uninstall_install_dir_files() {
         let _ = std::fs::remove_file(dir.join(f));
+    }
+    if let Ok(entries) = std::fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            if plan::is_profile_icon_name(&entry.file_name().to_string_lossy()) {
+                remove_or_schedule(&entry.path());
+            }
+        }
     }
     let _ = std::fs::remove_dir(dir);
     msg("旁译 已卸载", "旁译已卸载。注销或重启后，输入法列表里就不会再有它了。");

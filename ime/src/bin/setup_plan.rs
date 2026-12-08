@@ -150,6 +150,21 @@ pub fn is_stale_user_file(name: &str) -> bool {
         || legacy_desktop_names().iter().any(|keep| *keep == name)
 }
 
+const PROFILE_ICON_PREFIX: &str = "pangyi-input-v";
+
+pub fn profile_icon_name(version: &str) -> String {
+    format!("{PROFILE_ICON_PREFIX}{version}.ico")
+}
+
+pub fn is_profile_icon_name(name: &str) -> bool {
+    name.strip_prefix(PROFILE_ICON_PREFIX)
+        .and_then(|tail| tail.strip_suffix(".ico"))
+        .is_some_and(|version| {
+            version.starts_with(|c: char| c.is_ascii_digit())
+                && version.bytes().all(|c| c.is_ascii_alphanumeric() || b".-+".contains(&c))
+        })
+}
+
 pub fn uninstall_install_dir_files() -> &'static [&'static str] {
     &[
         DLL64_NAME,
@@ -467,5 +482,19 @@ dependencies = [\n";
         assert!(src.contains("r\"C:\\Program Files\\Pangyi\\pangyi.exe\""));
         assert!(src.contains("pub const ACCOUNT_ARG: &str = \"--account\""));
         assert!(!src.contains("pangyi-settings.exe --account"));
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn profile_icons_have_distinct_upgrade_paths_and_narrow_cleanup() {
+    let first = profile_icon_name("4.22.1");
+    let next = profile_icon_name("4.22.2");
+    assert_ne!(first, next);
+    assert!(is_profile_icon_name(&first));
+    assert!(is_profile_icon_name(&next));
+    assert!(is_profile_icon_name(&profile_icon_name("4.23.0-rc.1")));
+    for file in [ICO_NAME, "pangyi-input-v.ico", "pangyi-input-v1.txt", "pangyi-input-v1/a.ico"] {
+        assert!(!is_profile_icon_name(file), "{file}");
     }
 }
