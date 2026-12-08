@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "pangyi_account"
-version = "4.22.0"
+version = "4.22.1"
 dependencies = [
  "getrandom",
  "serde_json",
@@ -62,7 +62,7 @@ dependencies = [
 
 [[package]]
 name = "pangyi_ime"
-version = "4.22.0"
+version = "4.22.1"
 dependencies = [
  "miniz_oxide",
  "pangyi_account",
