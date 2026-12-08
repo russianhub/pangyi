@@ -1062,8 +1062,7 @@ unsafe fn init() {
     BG = CreateSolidBrush(palette(accent(), dark(crate::cand::is_dark())).canvas);
     let hinst = windows::Win32::System::LibraryLoader::GetModuleHandleW(None).unwrap();
     let cls: Vec<u16> = "PangyiSettings\0".encode_utf16().collect();
-    // 标题栏 / 任务栏 / Alt-Tab 用 exe 里编号 1 的图标资源（就是桌面上那个「中Я」）。
-    // 独立设置程序 settings_app.exe 里没有这个资源，LoadImageW 会失败 → hIcon=0，退回系统默认图标。
+    // 旧 GDI 设置窗口与安装程序共用编号 1 的品牌图标资源。
     let big = LoadImageW(hinst, PCWSTR(1 as *const u16), IMAGE_ICON, 0, 0,
         LR_DEFAULTSIZE | LR_SHARED).map(|h| HICON(h.0)).unwrap_or_default();
     let (smx, smy) = (GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));

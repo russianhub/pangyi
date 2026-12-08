@@ -151,6 +151,35 @@ unsafe fn show_cands() {
     pangyi_ime::cand::show_at(x, y);
 }
 
+unsafe fn tray_icon() -> HICON {
+    use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_DWORD};
+
+    let mut light = 1u32;
+    let mut bytes = std::mem::size_of::<u32>() as u32;
+    let _ = RegGetValueW(
+        HKEY_CURRENT_USER,
+        w!("Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"),
+        w!("SystemUsesLightTheme"),
+        RRF_RT_REG_DWORD,
+        None,
+        Some((&mut light as *mut u32).cast()),
+        Some(&mut bytes),
+    );
+    let id = if light == 0 { 3 } else { 2 };
+    let module = GetModuleHandleW(None).unwrap_or_default();
+    LoadImageW(
+        module,
+        PCWSTR(id as *const u16),
+        IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON),
+        GetSystemMetrics(SM_CYSMICON),
+        LR_SHARED,
+    )
+    .map(|handle| HICON(handle.0))
+    .or_else(|_| LoadIconW(HINSTANCE(module.0), PCWSTR(1usize as *const u16)))
+    .unwrap_or_default()
+}
+
 unsafe fn tray_add(hwnd: HWND, first: bool) {
     let mut nid = NOTIFYICONDATAW::default();
     nid.cbSize = std::mem::size_of::<NOTIFYICONDATAW>() as u32;
@@ -158,7 +187,7 @@ unsafe fn tray_add(hwnd: HWND, first: bool) {
     nid.uID = TRAY_ID;
     nid.uCallbackMessage = WM_TRAY;
     nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
-    nid.hIcon = LoadIconW(None, IDI_APPLICATION).unwrap_or_default();
+    nid.hIcon = tray_icon();
     let tip: Vec<u16> = "旁译 · 中俄输入（跟随系统输入法显示俄语）".encode_utf16().collect();
     let n = tip.len().min(nid.szTip.len());
     nid.szTip[..n].copy_from_slice(&tip[..n]);
@@ -406,6 +435,10 @@ unsafe extern "system" fn cand_proc(h: HWND, msg: u32, w: WPARAM, l: LPARAM) -> 
             if l.0 as u32 == WM_RBUTTONUP {
                 tray_menu(h);
             }
+            LRESULT(0)
+        }
+        WM_SETTINGCHANGE | WM_THEMECHANGED | WM_DPICHANGED => {
+            tray_add(h, false);
             LRESULT(0)
         }
         WM_TIMER => {

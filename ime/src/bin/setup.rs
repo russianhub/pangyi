@@ -12,7 +12,7 @@ use std::ffi::c_void;
 use std::path::Path;
 use windows::core::{PCWSTR, GUID};
 use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, WPARAM};
-use windows::Win32::UI::Shell::ShellExecuteW;
+use windows::Win32::UI::Shell::{ShellExecuteW, SHChangeNotify, SHCNE_UPDATEITEM, SHCNF_PATHW};
 
 #[path = "setup/auth.rs"]
 mod auth;
@@ -28,7 +28,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 // 本仓库按免版税协议使用 Slint，更新程序也只下载并运行这一个安装包。
 const DLL64: &[u8] = include_bytes!("../../payload/pangyi_ime.dll");
 const DLL32: &[u8] = include_bytes!("../../payload/pangyi_ime-x86.dll");
-const ICO: &[u8] = include_bytes!("../../payload/pangyi.ico");
+const ICO: &[u8] = include_bytes!("../../../assets/brand/pangyi.ico");
 const UPDATER: &[u8] = include_bytes!("../../payload/pangyi-updater.exe");
 const SETTINGS_EXE: &[u8] = include_bytes!("../../payload/pangyi-settings.exe");
 const ACCOUNT_EXAMPLE: &[u8] = include_bytes!("../../../account/account.toml.example");
@@ -244,6 +244,13 @@ unsafe fn make_shortcut(lnk: &str, target: &str, workdir: &str) {
     let _ = cmd.status();
 }
 
+fn notify_icon_changed(path: &Path) {
+    let path = wide(&path.to_string_lossy());
+    unsafe {
+        SHChangeNotify(SHCNE_UPDATEITEM, SHCNF_PATHW, Some(path.as_ptr().cast()), None);
+    }
+}
+
 unsafe fn shortcuts() {
     // 开始菜单只留【一个】入口，直接打开设置程序。
     // 旧的「旁译 设置.lnk」不再创建。账号和卸载仍走 pangyi.exe 的参数。
@@ -375,7 +382,10 @@ fn place_single_app() {
         // 只在【用户桌面】放那个唯一的软件；公共桌面不放（避免出现两份）
         if i == 0 {
             if let Some(m) = me.as_ref() {
-                let _ = std::fs::copy(m, d.join(DESKTOP_APP));
+                let desktop_icon = d.join(DESKTOP_APP);
+                if std::fs::copy(m, &desktop_icon).is_ok() {
+                    notify_icon_changed(&desktop_icon);
+                }
             }
         }
     }
@@ -476,6 +486,10 @@ fn install() {
     reg_del_tree(HKEY_CURRENT_USER, &format!("Software\\Classes\\WOW6432Node\\CLSID\\{CLSID_STR}"));
 
     place_single_app();
+    notify_icon_changed(Path::new(&icos));
+    notify_icon_changed(Path::new(&plan::start_menu_target()));
+    notify_icon_changed(Path::new(plan::START_MENU_LINK));
+    notify_icon_changed(&app_path);
 
     msg(
         "旁译 安装完成",
