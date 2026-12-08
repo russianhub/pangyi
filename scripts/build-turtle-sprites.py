@@ -94,6 +94,25 @@ def refine(warped, amount, segment):
     ]
 
 
+def blend_aligned(first, second, amount):
+    """Interpolate one silhouette instead of displaying two translucent outlines."""
+    def distance(sprite):
+        mask = np.uint8(sprite[:, :, 3] >= 128)
+        return cv2.distanceTransform(mask, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
+
+    mixed = (1 - amount) * first + amount * second
+    shape = (1 - amount) * distance(first) + amount * distance(second)
+    alpha = np.clip(0.5 + shape / 2.0, 0.0, 1.0)
+    # A warped contour can cover a new pixel with no source color at that
+    # position. Retain the original premultiplied pixel there.
+    old_alpha = mixed[:, :, 3]
+    valid = old_alpha >= 16
+    alpha = np.where(valid, alpha, old_alpha / 255.0)
+    mixed[:, :, :3] *= np.divide(alpha * 255.0, old_alpha, out=np.ones_like(alpha), where=valid)[..., None]
+    mixed[:, :, 3] = alpha * 255.0
+    return mixed
+
+
 def frame(sprites, landmarks, position):
     middle = 5 / 12
     segment, amount = ((0, position / middle) if position < middle
@@ -110,7 +129,7 @@ def frame(sprites, landmarks, position):
             for pose, original in zip(sprites[segment:segment + 2], (a, b))
         ]
         aligned = refine(warped, amount, segment)
-        mixed = (1 - amount) * aligned[0] + amount * aligned[1]
+        mixed = blend_aligned(*aligned, amount)
     # Keep the unobstructed shell and front foot anchored to the idle reference.
     y, x = np.mgrid[:SOURCE_HEIGHT, :SOURCE_WIDTH]
     shell = np.clip((128 - x) / 18, 0, 1)

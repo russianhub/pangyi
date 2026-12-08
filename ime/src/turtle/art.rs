@@ -126,6 +126,33 @@ mod tests {
     }
 
     #[test]
+    fn head_outline_stays_sharp_around_the_third_letter() {
+        let mut pixels = vec![0; (WIDTH * HEIGHT) as usize];
+        let third_letter_frame = (target(3) * (FRAME_COUNT - 1) as f32).round() as usize;
+        for frame in third_letter_frame - 3..=third_letter_frame + 3 {
+            draw(
+                &mut pixels,
+                WIDTH,
+                HEIGHT,
+                frame as f32 / (FRAME_COUNT - 1) as f32,
+            );
+            // The head and neck should have an antialiased boundary, but
+            // two overlapping silhouettes create a wide translucent band.
+            let soft_pixels = pixels
+                .chunks_exact(WIDTH as usize)
+                .skip(18)
+                .take(97)
+                .flat_map(|row| row[100..].iter())
+                .filter(|&&pixel| (16..=224).contains(&(pixel >> 24)))
+                .count();
+            assert!(
+                soft_pixels <= 180,
+                "frame {frame}: {soft_pixels} translucent pixels"
+            );
+        }
+    }
+
+    #[test]
     fn lower_neck_changes_smoothly_between_input_poses() {
         let atlas = miniz_oxide::inflate::decompress_to_vec_zlib_with_limit(
             SPRITES,
