@@ -4,11 +4,12 @@
 [package]
 name = "pangyi-updater"
 # 必须与输入法版本号一致：发版时由 release workflow 按标签同步（见仓库 README）。
-version = "4.22.2"
+version = "4.22.3"
 edition = "2021"
 
 [dependencies]
-ureq = { version = "2", default-features = false, features = ["json", "native-tls"] }
+ureq = { version = "2", default-features = false, features = ["json", "native-tls", "proxy-from-env"] }
+native-tls = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
