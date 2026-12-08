@@ -178,16 +178,20 @@ fn run(manual: bool, cfg: &mut Config) -> Result<(), String> {
 
 // ---------- 网络与校验 ----------
 
-fn agent(read_secs: u64) -> ureq::Agent {
-    ureq::AgentBuilder::new()
+fn agent(read_secs: u64) -> Result<ureq::Agent, String> {
+    // ureq's native-tls feature makes the connector available but does not
+    // configure it automatically when the default rustls feature is disabled.
+    let connector = native_tls::TlsConnector::new().map_err(e2s)?;
+    Ok(ureq::AgentBuilder::new()
+        .tls_connector(std::sync::Arc::new(connector))
         .timeout_connect(Duration::from_secs(10))
         .timeout_read(Duration::from_secs(read_secs))
         .user_agent(&format!("pangyi-updater/{CURRENT_VERSION}"))
-        .build()
+        .build())
 }
 
 fn fetch_manifest() -> Result<Manifest, String> {
-    agent(30)
+    agent(30)?
         .get(MANIFEST_URL)
         .call()
         .map_err(e2s)?
@@ -252,7 +256,7 @@ fn installer_size_ok(size: u64) -> bool {
 }
 
 fn try_download(url: &str, path: &PathBuf, m: &Manifest) -> Result<(), String> {
-    let resp = agent(60).get(url).call().map_err(e2s)?;
+    let resp = agent(60)?.get(url).call().map_err(e2s)?;
     let mut reader = resp.into_reader().take(MAX_INSTALLER_BYTES + 1);
     let mut file = fs::File::create(path).map_err(e2s)?;
     let mut hasher = Sha256::new();
@@ -390,6 +394,13 @@ mod tests {
     /// 确定性测试种子，不是生产私钥，也不能用来签线上清单。
     const TEST_SECRET: [u8; 32] = [7u8; 32];
     const SHA_HEX: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+    #[test]
+    #[ignore = "requires access to the production HTTPS update feed"]
+    fn production_update_feed_is_reachable_over_https() {
+        let manifest = fetch_manifest().expect("fetch the production update manifest over HTTPS");
+        verify_manifest(&manifest).expect("verify the production update manifest");
+    }
 
     fn b64() -> base64::engine::GeneralPurpose {
         base64::engine::general_purpose::STANDARD

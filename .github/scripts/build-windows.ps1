@@ -176,6 +176,10 @@ Write-Host "updater tests"
 # 依赖以 updater/Cargo.lock 为准。发版工作流在调用本脚本前会把 Cargo.toml
 # 和 lock 里的根包版本一起改成标签；这里不再 cargo update。
 cargo test --locked --manifest-path updater/Cargo.toml
+if ($env:GITHUB_ACTIONS -eq "true") {
+    Write-Host "updater production HTTPS and signature check"
+    cargo test --locked --manifest-path updater/Cargo.toml production_update_feed_is_reachable_over_https -- --ignored
+}
 
 # 品牌 ICO 已提交，DLL 与 EXE 从同一文件编译 Windows 图标资源。
 Write-Host "building x64 DLL"
