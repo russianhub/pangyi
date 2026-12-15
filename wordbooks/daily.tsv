@@ -1,0 +1,328 @@
+# name: 日常生活
+# category: 生活场景
+# description: 饮食、衣着、健康和家里的一天。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
+# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
+# 列：简体<TAB>拼音<TAB>俄语
+看	kan	смотреть
+工作	gongzuo	работать
+做	zuo	делать
+听	yin	улы́бка
+家	jia	дом
+门	men	дверь
+吃	chi	есть
+米	mi	очищенный или шелушеный нешлифованный рис
+手	shou	рука
+头	tou	голова
+心	xin	сердце
+水	shui	вода
+书	shu	книга
+运动	yundong	движение
+医院	yiyuan	больница
+鱼	yu	рыба
+今天	jintian	сегодня
+红	gong	красный
+面	mian	лицо
+学习	xuexi	учиться
+白	bai	белый
+热	re	горячий
+穿	chuan	надевать
+黑	hei	чёрный
+风	feng	ветер
+眼睛	yanjing	глаз
+黄	huang	жёлтый
+脸	lian	лицо (передняя часть головы)
+买	mai	покупать
+茶	cha	чай
+喝	he	пить
+背	bei	спина
+酒	jiu	вино
+刀	dao	меч
+病	bing	болезнь
+家庭	jiating	семья́
+菜	cai	овощ
+药	yao	лекарство
+电话	dianhua	телефон
+身体	shenti	биол
+血	xie	кровь
+肉	rou	мясо
+嘴	zui	рот
+脚	jiao	хватать за ногу
+云	yun	облако
+饭	fan	еда
+音乐	yinyue	музыка
+健康	jiankang	здоро́вье
+晚上	wanshang	вечер
+油	you	название древней реки
+检查	jiancha	контролировать
+包	bao	упаковать
+医生	yisheng	врач
+腿	tui	нога
+衣服	yifu	оде́жда
+太阳	taiyang	Солнце
+度	du	сдать
+电影	dianying	фильм
+电视	dianshi	телевидение
+手机	shouji	мобильный телефон
+昨天	zuotian	вчера
+雨	yu	дождь
+盐	yan	соль
+雪	xue	снег
+玩	wan	играть
+疾病	jibing	боле́знь
+汤	shang	суп
+酸	suan	кислый
+蛋	dan	яйцо
+休息	xiuxi	отдыха́ть
+鸡	ji	курица
+脱	tuo	снимать
+痛	tong	боль
+钟	zhong	часы
+糖	tang	сахар
+灯	deng	лампа
+电脑	diannao	компью́тер
+医药	yiyao	лекарство
+手术	shoushu	операция
+明天	mingtian	завтра
+床	chuang	кровать
+洗	xi	мыть
+房子	fangzi	дом
+碗	wan	пиала
+颜色	yanse	цвет
+头发	toufa	во́лосы
+鱼类	yulei	рыбы (класс)
+累	lei	уставать
+气温	qiwen	температура
+味道	weidao	вкус
+好吃	haochi	вкусный
+皮肤	pifu	кожа
+牙	ya	зуб
+蓝	lan	синий
+天气	tianqi	погода
+保险	baoxian	страхо́вка
+房间	fangjian	ко́мната
+大夫	dafu	врач (разговорное)
+土司	tusi	наре́занный хлеб
+耳朵	erduo	ухо
+蔬菜	shucai	о́вощ
+患	huan	страдать болезнью
+床上	chuangshang	на кровати
+桌子	zhuozi	стол (предмет мебели)
+甜	tian	сладкий
+血液	xueye	кровь
+鲜血	xianxue	кровь
+饿	e	голодный
+屋里	wuli	в комнате
+干净	ganjing	чи́стить
+疼	teng	больно
+鼻子	bizi	нос
+疾	ji	болезнь
+肚子	duzi	рубе́ц
+睡觉	shuijiao	спать
+窗	chuang	окно
+淡水鱼	danshuiyu	пресноводная рыба
+饱	bao	сытый
+鞋	xie	обувь
+水果	shuiguo	фрукт
+椅子	yizi	стул
+茶叶	chaye	чай
+咖啡	kafei	ко́фе
+叉	cha	вилка
+症	zheng	болезнь
+心脏	xinzang	сердце
+药材	yaocai	лекарство
+饭店	fandian	ресторан
+咳嗽	kesou	кашель
+早上	zaoshang	утром
+一间	yijian	одна комната
+亏损	kuisun	болезни
+睡眠	shuimian	спать
+帽子	maozi	головно́й убо́р
+病情	bingqing	болезни
+厨房	chufang	кухня
+游泳	youyong	плыть
+脏	zang	грязно
+衣衫	yishan	оде́жда
+面包	mianbao	хлеб
+面条	miantiao	вермишель
+果实	guoshi	фрукт
+打发	dafa	вино
+晚饭	wanfan	у́жин
+筷子	kuaizi	па́лочка для еды́
+走路	zoulu	хождение
+牛奶	niunai	коро́вье молоко́
+流血	liuxue	идёт кровь
+钥匙	yaoshi	ключ
+甘蔗	ganzhe	са́харный тростни́к
+衣襟	yijin	одежды
+护士	hushi	фе́льдшер
+啤酒	pijiu	пиво
+餐厅	canting	рестора́н
+裤子	kuzi	брю́ки
+残疾	canji	болезнь
+外科	waike	хирурги́я
+食堂	shitang	ресторан
+周末	zhoumo	суббо́та и воскресе́нье
+衣裳	yishang	оде́жда
+医师	yishi	врач
+渔民	yumin	рыба́к
+病因	bingyin	болезни
+感冒	ganmao	просту́да
+雨水	yushui	дождева́я вода́
+餐馆	canguan	ресторан
+酒家	jiujia	ресторан
+药师	yaoshi	апте́карша
+起床	qichuang	вставать с постели
+香蕉	xiangjiao	бана́н
+引领	yinling	дождаться
+心脏病	xinzangbing	болезнь сердца
+过敏	guomin	аллергия
+渴	ke	жажда
+药店	yaodian	аптека
+土豆	tudou	карто́фель
+午饭	wufan	ленч
+下雨	xiayu	дождь
+不快	bukuai	болезнь
+食盐	shiyan	столова́я соль
+葡萄酒	putaojiu	вино
+奶粉	naifen	сухое молоко́
+心跳	xintiao	бие́ние се́рдца
+杯子	beizi	Чаша
+盘子	panzi	блю́до
+蚯蚓	qiuyin	дождево́й че́рвь
+心肠	xinchang	сердце
+米饭	mifan	рис
+北风	beifeng	се́верный ве́тер
+饺子	jiaozi	клёцка
+早餐	zaocan	за́втрак
+体温	tiwen	температу́ра тело
+巧克力	qiaokeli	шокола́д
+苍蝇	cangying	ко́мнатная му́ха
+早饭	zaofan	за́втрак
+风云	fengyun	погода
+老将	laojiang	ветеран
+裙子	qunzi	грани́ца
+雨季	yuji	дождь
+衬衫	chenshan	соро́чка
+处方	chufang	рецепт
+蔗糖	zhetang	сахаро́за
+衣着	yizhuo	оде́жда
+钓鱼	diaoyu	рыбу
+蛋糕	dangao	торт
+衣物	yiwu	одежда
+患病	huanbing	болезни
+袜子	wazi	носки
+游戏机	youxiji	игрова́я консо́ль
+红糖	hongtang	кори́чневый са́хар
+转机	zhuanji	болезни
+老兵	laobing	ветера́н
+茶树	chashu	чай
+大使馆	dashiguan	посольство
+饴糖	yitang	сахар
+妇科	fuke	болезням
+午餐	wucan	ленч
+药房	yaofang	диспансе́р
+太医	taiyi	врач
+药方	yaofang	врача
+白酒	baijiu	бе́лое вино́
+饭馆	fanguan	ресторан
+垂危	chuiwei	болезни
+血糖	xuetang	сахар в крови
+抚慰	fuwei	соболезновать
+渔人	yuren	рыба́к
+冠心病	guanxinbing	ишеми́ческая боле́знь се́рдца
+胸襟	xiongjin	сердце
+乳汁	ruzhi	молоко
+撒哈拉	sahala	Саха́ра
+屠刀	tudao	мясника
+黄瓜	huanggua	огуре́ц
+风寒	fenghan	ветер
+果汁	guozhi	фрукто́вый сок
+西医	xiyi	врач
+西红柿	xihongshi	помидор
+雄风	xiongfeng	ветер
+酒食	jiushi	вино
+名医	mingyi	врач
+外用	waiyong	лекарстве
+病症	bingzheng	болезнь
+糖类	tanglei	сахар
+医术	yishu	врачевания
+罗盘	luopan	буссо́ль
+肉食	roushi	мя́со
+菜单	caidan	меню́
+阵风	zhenfeng	ветер
+救护车	jiuhuche	ско́рая по́мощь
+血肉横飞	xuerouhengfei	кровь
+奶子	naizi	молоко
+跑步	paobu	бе́гать
+常温	changwen	ко́мнатная температу́ра
+神经病	shenjingbing	болезни
+黑沉沉	heichenchen	погоде
+着装	zhuozhuang	оде́жда
+风吹日晒	fengchuirishai	ветер
+浴室	yushi	ва́нная ко́мната
+病害	binghai	болезнь
+卫生间	weishengjian	ва́нная ко́мната
+等一个	dengyige	подожду́ (в ко́мментах)
+蹲一个	dunyige	подожду́
+顺口	shunkou	вкусным
+预约	yuyue	договор
+绿茶	lvcha	зелёный ча́й
+血水	xueshui	кровь
+兽医	shouyi	ветеринар
+口罩	kouzhao	хирурги́ческая ма́ска
+旧部	jiubu	ветераны
+美酒	meijiu	вино
+鱼肉	yurou	ры́ба
+海盐	haiyan	морска́я соль
+皮肤病	pifubing	болезни
+室温	shiwen	ко́мнатная температу́ра
+沾染	zhanran	болезнью
+红茶	hongcha	чёрный чай
+休息室	xiuxishi	комната
+床铺	chuangpu	кровать
+馆子	guanzi	ресторан
+有救	youjiu	болезни
+豆浆	doujiang	со́евое молоко́
+烟雨	yanyu	дождь
+病原	bingyuan	болезни
+酸雨	suanyu	кисло́тный дождь
+木鱼	muyu	деревянная рыба
+细雨	xiyu	дождь
+阴雨	yinyu	дождливо
+阴风	yinfeng	ветер
+医学家	yixuejia	врач
+雨衣	yuyi	дождевик
+吃香	chixiang	вкусно
+手术室	shoushushi	комната
+雨声	yusheng	дождя
+黄酒	huangjiu	жёлтое вино́
+食客	shike	ваго́н-рестора́н
+勺子	shaozi	ло́жечка
+咖啡因	kafeiyin	кофеи́н
+病灶	bingzao	болезни
+药片	yaopian	лепёшка
+床位	chuangwei	больнице
+酒饭	jiufan	вино
+奶茶	naicha	чай с молоко́м
+橘子	juzi	мандари́н
+空位	kongwei	ко́мната
+方寸	fangcun	сердце
+母乳	muru	грудно́е молоко́
+等不及	dengbuji	дождаться
+神经性	shenjingxing	болезни
+屠夫	tufu	мясни́к
+飞鱼	feiyu	лету́чая ры́ба
+不加冰	bujiabing	без льда
+不加辣	bujiala	без острого перца
+今日特餐	jinritecan	блюдо дня
+分开结账	fenkaijiezhang	оплатить раздельно
+含乳制品	hanruzhipin	содержит молочные продукты
+对坚果过敏	duijianguoguomin	аллергия на орехи
+打包带走	dabaodaizou	упаковать с собой
+无糖饮料	wutangyinliao	напиток без сахара
+素食菜品	sushicaipin	вегетарианское блюдо
+请给我菜单	qinggeiwocaidan	пожалуйста принесите меню
+请给我账单	qinggeiwozhangdan	пожалуйста принесите счёт
+餐厅订位	cantingdingwei	забронировать столик

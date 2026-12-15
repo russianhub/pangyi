@@ -2,9 +2,8 @@
 # category: 生活场景
 # description: 超市、价格和每天要买的东西。
 # license: CC-BY-SA-4.0
-# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
-# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
-# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
+# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
 # 列：简体<TAB>拼音<TAB>俄语
 超市	chaoshi	магази́н
 商店	shangdian	магази́н
@@ -36,3 +35,98 @@
 打折	dazhe	ски́дка
 付款	fukuan	платёж
 找零	zhaoling	сда́ча
+大	da	большо́й | кру́пный | ста́рший
+新	xin	новый
+小	xiao	маленький
+分	fen	часть
+元	yuan	юань (денежная единица Китая)
+市场	shichang	ры́нок
+书	shu	книга
+钱	qian	деньги
+亿元	yiyuan	сто миллионов юаней
+花	hua	цветок
+买	mai	покупать
+多少	duoshao	ско́лький
+商品	shangpin	товар
+酒	jiu	вино
+菜	cai	овощ
+质量	zhiliang	ма́сса
+卖	mai	продавать
+万元	wanyuan	десять тысяч юаней
+退	tui	отступить назад
+块	kuai	кусок
+旧	jiu	старый
+换	huan	менять
+商业	shangye	торговля
+克	ke	грамм
+贸易	maoyi	торговля
+油	you	название древней реки
+包	bao	упаковать
+购买	goumai	покупать
+纸	zhi	бумага
+试	shi	экзамен
+公斤	gongjin	кило́
+角	jiao	англ
+笔	bi	кисть
+卡	ka	остана́вливаться
+中原	zhongyuan	Чжунъюань (Срединная равнина)
+袁世凯	yuanshikai	Юань Шикай
+朱元璋	zhuyuanzhang	Чжу Юаньчжан
+精品	jingpin	элитный товар
+外贸	waimao	вне́шняя торго́вля
+买卖	maimai	торговля
+瓶	ping	бутыль
+工商	gongshang	промышленность и торговля
+顾客	guke	покупатель
+元大都	yuandadu	Даду (столица Юань)
+商城	shangcheng	универса́льный магази́н
+营业	yingye	вести́ дела́
+消费品	xiaofeipin	потреби́тельские това́ры
+礼物	liwu	дар
+物价	wujia	товара
+帽子	maozi	головно́й убо́р
+衣衫	yishan	оде́жда
+斤	jin	ка́тти
+衣襟	yijin	одежды
+对外贸易	duiwaimaoyi	внешняя торговля
+衣裳	yishang	оде́жда
+关门	guanmen	ворота
+盒子	hezi	коробка
+商标	shangbiao	това́рный знак
+颐和园	yiheyuan	Ихэюань
+信用卡	xinyongka	креди́тка
+衣着	yizhuo	оде́жда
+衣物	yiwu	одежда
+书店	shudian	кни́жный магази́н
+万户	wanhu	Юань
+低廉	dilian	дешевизна
+生活资料	shenghuoziliao	потреби́тельские това́ры
+发票	fapiao	счёт
+选购	xuangou	покупа́ть
+舍人	sheren	Юань
+买方	maifang	покупа́тель
+先师	xianshi	Юань
+权衡	quanheng	Цюань-хэн
+四合院	siheyuan	сыхэюа́нь
+荷包	hebao	кошелёк
+消费资料	xiaofeiziliao	потреби́тельские това́ры
+着装	zhuozhuang	оде́жда
+专卖店	zhuanmaidian	магазин
+绥远	suiyuan	Суйюань
+连锁店	liansuodian	магази́н сети́
+交钱	jiaoqian	раскоше́ливаться
+钱包	qianbao	кошелёк
+售货员	shouhuoyuan	продавец
+找钱	zhaoqian	сдача
+不加冰	bujiabing	без льда
+不加辣	bujiala	без острого перца
+今日特餐	jinritecan	блюдо дня
+分开结账	fenkaijiezhang	оплатить раздельно
+含乳制品	hanruzhipin	содержит молочные продукты
+对坚果过敏	duijianguoguomin	аллергия на орехи
+打包带走	dabaodaizou	упаковать с собой
+无糖饮料	wutangyinliao	напиток без сахара
+素食菜品	sushicaipin	вегетарианское блюдо
+请给我菜单	qinggeiwocaidan	пожалуйста принесите меню
+请给我账单	qinggeiwozhangdan	пожалуйста принесите счёт
+餐厅订位	cantingdingwei	забронировать столик

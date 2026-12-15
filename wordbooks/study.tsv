@@ -2,9 +2,8 @@
 # category: 留学办事
 # description: 学校、宿舍和到了以后要办的手续。
 # license: CC-BY-SA-4.0
-# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
-# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
-# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
+# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
 # 列：简体<TAB>拼音<TAB>俄语
 大学	daxue	университе́т
 学生	xuesheng	студе́нт
@@ -32,3 +31,89 @@
 考试	kaoshi	экзамен
 毕业	biye	оканчивать учебное заведение
 留学	liuxue	уче́ба за грани́цей
+问题	wenti	вопро́с
+历史	lishi	исто́рия
+学院	xueyuan	академия
+书	shu	книга
+学校	xuexiao	школа
+回答	huida	ответ
+电话	dianhua	телефон
+网络	wangluo	сеть
+中学	zhongxue	сре́дняя шко́ла
+语言	yuyan	язык
+考生	kaosheng	экзаменуемый
+文学	wenxue	литерату́ра
+教师	jiaoshi	учитель
+证明	zhengming	доказывать
+数学	shuxue	математика
+一中	yizhong	средняя школа №1
+化学	huaxue	хи́мия
+高中	gaozhong	старшая школа
+校名	xiaoming	название школы
+办公室	bangongshi	бюро́
+大学生	daxuesheng	студент высшего учебного заведения
+校长	xiaozhang	дире́ктор
+纸	zhi	бумага
+高考	gaokao	вступительные экзамены в вуз
+电脑	diannao	компью́тер
+地址	dizhi	адрес
+小学	xiaoxue	нача́льная шко́ла
+笔	bi	кисть
+课	ke	урок (классное или аудиторное занятие)
+物理	wuli	физика
+学位	xuewei	дипло́м
+实验室	shiyanshi	лаборато́рия
+照片	zhaopian	фотогра́фия
+文库	wenku	библиотека
+教训	jiaoxun	урок
+考研	kaoyan	сдавать экзамен в аспирантуру
+北京大学	beijingdaxue	Пекинский университет
+翻译	fanyi	перевести́
+论文	lunwen	статья́
+复习	fuxi	пересмо́тр
+中文	zhongwen	китайский язык (письменный) семантика
+北大	beida	Бэйда (Пекинский университет)
+教材	jiaocai	учебные материалы
+学派	xuepai	нау́чная шко́ла
+帮主	bangzhu	глава банды или школы
+高级中学	gaojizhongxue	старшая средняя школа
+身材	shencai	комплекция
+商城	shangcheng	универса́льный магази́н
+收藏	shoucang	коллекционировать
+各校	gexiao	все школы
+在校	zaixiao	в школе
+分数	fenshu	дробь
+练习	lianxi	пра́ктика
+数学家	shuxuejia	матема́тик
+汇集	huiji	коллекциони́ровать
+演讲	yanjiang	лекция
+语法	yufa	грамма́тика
+导师	daoshi	дава́ть уро́ки
+假期	jiaqi	время
+笔记	biji	заметки
+学子	xuezi	студе́нт
+幼儿园	youeryuan	де́тский са́дик
+上岸	shangan	вы́плыть (сдать экза́мен/устро́иться)
+学期	xueqi	те́рмин
+考官	kaoguan	экзамена́тор
+考公	kaogong	сдава́ть экза́мен на госслу́жбу
+土耳其人	tuerqiren	ту́рок
+筋骨	jingu	компле́кция
+字典	zidian	словарь
+班级	banji	класс
+本子	benzi	тетрадь
+收藏家	shoucangjia	коллекционер
+躯干	qugan	комплекция
+学年	xuenian	уче́бный год
+表格	biaoge	бланк
+程序员	chengxuyuan	программа́тор
+俄语	eyu	ру́сский язы́к
+黑板	heiban	доска́
+校方	xiaofang	школа
+联考	liankao	вступи́тельный экза́мен
+烟头	yantou	оку́рок
+听课	tingke	лекции
+集邮	jiyou	коллекциони́рование марка
+大生	dasheng	студентка
+文法	wenfa	грамма́тика
+粉笔	fenbi	мел

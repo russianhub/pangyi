@@ -2,9 +2,8 @@
 # category: 基础等级
 # description: 看法、计划和学习工作里更抽象的词。
 # license: CC-BY-SA-4.0
-# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
-# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
-# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
+# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
 # 列：简体<TAB>拼音<TAB>俄语
 意见	yijian	мне́ние
 同意	tongyi	согла́сие
@@ -63,3 +62,535 @@
 继续	jixu	продолжать
 开始	kaishi	начинать
 完成	wancheng	завершать
+好吃	haochi	вкусный
+省内	shengnei	в пределах провинции
+流动	liudong	течь
+一招	yizhao	один приём
+成都	chengdu	Чэнду
+暂时	zanshi	временно
+皮肤	pifu	кожа
+一层	yiceng	один слой
+县长	xianzhang	глава уезда
+执政	zhizheng	находиться у власти
+对付	duifu	справляться
+江湖	jianghu	цзянху
+姐姐	jiejie	старшая сестра
+出身	chushen	происхождение
+冲突	chongtu	конфликт
+骑兵	qibing	кавалерия
+黄石	huangshi	Хуанши
+政协	zhengxie	Народный политический консультативный совет
+读者	duzhe	читатель
+工艺	gongyi	технология
+污染	wuran	загрязнение
+身份	shenfen	идентичность
+声明	shengming	заявление
+纪念	jinian	память
+这话	zhehua	эти слова
+现有	xianyou	имеющийся ныне
+养殖	yangzhi	культивирование
+海外	haiwai	заграница
+地震	dizhen	землетрясение
+四年	sinian	четыре года
+探索	tansuo	поиск
+富有	fuyou	богатый
+函数	hanshu	функция
+主力	zhuli	главные силы
+即将	jijiang	вскоре
+学会	xuehui	научиться
+要素	yaosu	элемент
+俄国	eguo	Россия
+呼吸	huxi	дыхание
+供应	gongying	снабжать
+建有	jianyou	сооружён
+组合	zuhe	комбинация
+爱情	aiqing	любовь
+自主	zizhu	самостоятельный
+江西	jiangxi	провинция Цзянси
+热带	redai	тропический
+禁止	jinzhi	запрещать
+近代	jindai	новое время
+表决	biaojue	голосование
+友好	youhao	дружественный
+可见	kejian	видно
+两只	liangzhi	две (штуки)
+做好	zuohao	хорошо сделать
+想法	xiangfa	мысль
+大叫	dajiao	громко кричать
+连接	lianjie	соединять
+收费	shoufei	взимать плату
+截止	jiezhi	истекать
+详细	xiangxi	детальный
+前往	qianwang	направляться
+优质	youzhi	высококачественный
+开国	kaiguo	основать государство
+怀疑	huaiyi	сомнение
+影片	yingpian	фильм
+不如	buru	хуже чем
+快乐	kuaile	радостный
+手指	shouzhi	палец
+构造	gouzao	структура
+一回	yihui	один раз
+不让	burang	не позволять
+说完	shuowan	договорить
+顺治	shunzhi	Шуньчжи (девиз правления)
+职位	zhiwei	должность
+随时	suishi	в любое время
+之内	zhinei	в пределах
+正门	zhengmen	главный вход
+指标	zhibiao	показатель
+留在	liuzai	остаться в
+更好	genghao	лучше
+县市	xianshi	уезды и города
+辐射	fushe	радиация
+光绪	guangxu	Гуансюй (девиз правления)
+中华	zhonghua	китайский
+景点	jingdian	достопримечательность
+谈话	tanhua	разговор
+乾隆	qianlong	Цяньлун (девиз правления)
+当前	dangqian	текущий
+最低	zuidi	самый низкий
+合适	heshi	подходящий
+此人	ciren	этот человек
+分裂	fenlie	делить
+两天	liangtian	два дня
+生气	shengqi	сердиться
+将士	jiangshi	офицеры и солдаты
+出售	chushou	продавать
+忘记	wangji	забывать
+曹操	caocao	Цао Цао
+出入	churu	входить и выходить
+教主	jiaozhu	глава религиозной секты
+一遍	yibian	один раз
+像是	xiangshi	похоже на
+迎接	yingjie	встречать
+尊重	zunzhong	уважение
+腐败	fubai	гнилой
+鼓励	guli	поощрять
+搜索	sousuo	поиск
+随州	suizhou	Суйчжоу
+差别	chabie	разница
+外资	waizi	иностранный капитал
+简直	jianzhi	прямо-таки
+始建	shijian	быть основанным в
+慈禧	cixi	Цыси
+被迫	beipo	быть вынужденным
+读书	dushu	читать
+各省	gesheng	все провинции
+生成	shengcheng	образовывать
+一处	yichu	одно место
+荷兰	helan	Нидерланды
+洛阳	luoyang	Лоян
+二年	ernian	два года
+城乡	chengxiang	город и деревня
+沉默	chenmo	молчание
+诏书	zhaoshu	императорский указ
+一顿	yidun	один приём пищи
+接待	jiedai	принимать гостей
+鄂西	exi	Западная Хубэй
+竟是	jingshi	оказывается даже
+一身	yishen	всё тело
+有利	youli	выгодный
+嘉靖	jiajing	Цзяцзин (девиз правления)
+他人	taren	другой
+混合	hunhe	смешанный
+障碍	zhangai	препятствие
+桌上	zhuoshang	на столе
+一日	yiri	один день
+大厅	dating	зал
+故意	guyi	нарочно
+下岗	xiagang	быть уволенным при сокращении
+唐代	tangdai	эпоха Тан
+城里	chengli	в городе
+代替	daiti	заменять
+五一	wuyi	Первое мая
+历代	lidai	все династии
+两条	liangtiao	две (штуки)
+般的	bande	подобный
+常用	changyong	часто используемый
+不见	bujian	не видеть
+询问	xunwen	спрашивать
+球队	qiudui	спортивная команда
+转过	zhuanguo	повернуть
+思维	siwei	думать
+好处	haochu	польза
+思考	sikao	обдумывание
+教训	jiaoxun	урок
+大夫	dafu	врач (разговорное)
+展示	zhanshi	демонстрировать
+武林	wulin	мир боевых искусств
+千步	qianbu	тысяча шагов
+指着	zhizhe	указывать на
+郧阳	yunyang	Юньян
+青岛	qingdao	Циндао
+见面	jianmian	встречаться
+节目	jiemu	программа
+懂得	dongde	понимать
+水中	shuizhong	в воде
+福建	fujian	провинция Фуцзянь
+一门	yimen	один учебный предмет
+体内	tinei	внутри тела
+彼此	bici	друг друга
+局长	juzhang	начальник управления
+城门	chengmen	городские ворота
+荆门	jingmen	Цзинмынь
+请求	qingqiu	просить
+城内	chengnei	в черте города
+上下	shangxia	верх и низ
+名叫	mingjiao	по имени
+耳朵	erduo	ухо
+水面	shuimian	поверхность воды
+人力	renli	рабочая сила
+开辟	kaipi	открывать
+口径	koujing	калибр
+凡是	fanshi	всякий
+车程	checheng	расстояние в пути
+防空	fangkong	противовоздушная оборона
+走上	zoushang	вступить на путь
+京城	jingcheng	столица
+一代	yidai	целое поколение
+国土	guotu	территория страны
+孝感	xiaogan	Сяогань
+低于	diyu	ниже чем
+考研	kaoyan	сдавать экзамен в аспирантуру
+阿哥	age	старший брат (обращение)
+内心	neixin	внутренний мир
+繁荣	fanrong	преуспевание
+下令	xialing	отдать приказ
+会上	huishang	на совещании
+权威	quanwei	власть
+进士	jinshi	цзиньши (учёная степень)
+长剑	changjian	длинный меч
+特定	teding	определённый
+围绕	weirao	окружать
+麻烦	mafan	хлопоты
+床上	chuangshang	на кровати
+航海	hanghai	мореплавание
+随便	suibian	как угодно
+线路	xianlu	линия
+桌子	zhuozi	стол (предмет мебели)
+收购	shougou	скупать
+河道	hedao	русло реки
+意志	yizhi	воля
+一群	yiqun	группа
+瞧瞧	qiaoqiao	взглянуть
+正要	zhengyao	как раз собираться
+不下	buxia	не меньше
+舞蹈	wudao	танец
+岩石	yanshi	горная порода
+职司	zhisi	обязанности
+不住	buzhu	непрерывно
+并未	bingwei	вовсе не
+沿革	yange	история развития
+进展	jinzhan	продвижение
+创建	chuangjian	создавать
+巩固	gonggu	укреплять
+形状	xingzhuang	форма
+所长	suozhang	начальник
+祭祀	jisi	жертвоприношение
+东汉	donghan	Восточная Хань
+汉口	hankou	Ханькоу
+评为	pingwei	быть оценённым как
+基层	jiceng	низовое звено
+业绩	yeji	результаты
+信任	xinren	доверие
+玻璃	boli	стекло
+场合	changhe	случай
+遵守	zunshou	соблюдать
+满脸	manlian	всё лицо
+参观	canguan	посещать выставку
+确保	quebao	обеспечивать
+市委	shiwei	городской комитет КПК
+南路	nanlu	южная дорога
+血液	xueye	кровь
+精品	jingpin	элитный товар
+城墙	chengqiang	городская стена
+水力	shuili	водная энергия
+平静	pingjing	спокойный
+州长	zhouzhang	губернатор
+不良	buliang	плохой
+手上	shoushang	в руках
+日月	riyue	солнце и луна
+边缘	bianyuan	край
+深度	shendu	глубина
+城中	chengzhong	в городе
+屋里	wuli	в комнате
+眼下	yanxia	сейчас
+宋代	songdai	эпоха Сун
+观看	guankan	смотреть
+却说	queshuo	однако
+推行	tuixing	проводить
+漂亮	piaoliang	красивый
+通往	tongwang	вести к
+那位	nawei	тот господин
+家族	jiazu	род
+帝王	diwang	император
+法制	fazhi	законность
+一副	yifu	одна пара
+一头	yitou	один конец
+元素	yuansu	необходимая составная часть
+法庭	fating	суд
+山脉	shanmai	горный хребет
+聚集	juji	собираться
+炮弹	paodan	пушечное ядро
+省直	shengzhi	подчинённый провинции
+回国	huiguo	вернуться на родину
+抬头	taitou	поднять голову
+沿岸	yanan	побережье
+摆脱	baituo	освободиться от
+两名	liangming	двое человек
+送到	songdao	доставить в
+宫中	gongzhong	во дворце
+绘画	huihua	живопись
+心头	xintou	на душе
+不满	buman	недовольство
+亲兵	qinbing	личная охрана
+江夏	jiangxia	Цзянся (район Уханя)
+协助	xiezhu	помогать
+东湖	donghu	озеро Дунху
+哈哈	haha	ха-ха
+安徽	anhui	провинция Аньхой
+省委	shengwei	провинциальный комитет КПК
+恩施	enshi	Эньши
+通用	tongyong	общеупотребительный
+五个	wuge	пять
+工匠	gongjiang	ремесленник
+当作	dangzuo	считать чем-либо
+渠道	qudao	канал
+我军	wojun	наша армия
+古墓	gumu	древняя гробница
+中外	zhongwai	Китай и заграница
+名城	mingcheng	известный город
+议事	yishi	обсуждать дела
+老者	laozhe	старик
+封锁	fengsuo	блокада
+可用	keyong	доступный
+买卖	maimai	торговля
+尽快	jinkuai	как можно скорее
+选拔	xuanba	отбирать
+重复	chongfu	повторение
+回过	huiguo	возвращаться (многократно)
+欣赏	xinshang	любоваться
+名单	mingdan	список имён
+财务	caiwu	финансы предприятия
+内外	neiwai	внутри и снаружи
+脖子	bozi	шея
+公子	gongzi	молодой господин
+递增	dizeng	постепенно возрастать
+伤害	shanghai	рана
+杀人	sharen	убийство
+民众	minzhong	массы
+鼻子	bizi	нос
+危害	weihai	вредить
+上游	shangyou	верхнее течение
+过于	guoyu	слишком
+军民	junmin	армия и народ
+时机	shiji	момент
+球员	qiuyuan	игрок
+情景	qingjing	картина
+工部	gongbu	Министерство работ
+物体	wuti	объект
+后果	houguo	последствие
+健全	jianquan	оздоровлять
+封闭	fengbi	закрытый
+胡同	hutong	переулок
+犯人	fanren	преступник
+背上	beishang	на спине
+中文	zhongwen	китайский язык (письменный) семантика
+刘备	liubei	Лю Бэй
+火山	huoshan	вулкан
+提议	tiyi	предлагать
+添加	tianjia	добавлять
+全党	quandang	вся партия
+信用	xinyong	доверие
+家中	jiazhong	дома
+施行	shixing	осуществлять
+地主	dizhu	землевладелец
+饮食	yinshi	еда и питьё
+大将	dajiang	старший генерал
+边境	bianjing	граница
+几种	jizhong	несколько видов
+罢了	bale	довольно
+自成	zicheng	складываться сам собой
+辖区	xiaqu	подведомственная территория
+各人	geren	каждый человек
+广西	guangxi	Гуанси
+半晌	banshang	долгое время
+不顾	bugu	не считаясь с
+波斯	bosi	Персия
+精华	jinghua	суть
+占据	zhanju	занимать
+年初	nianchu	начало года
+标语	biaoyu	слоган
+善于	shanyu	уметь
+必定	biding	непременно
+景区	jingqu	туристическая зона
+脱离	tuoli	отрываться от
+文献	wenxian	документы
+师兄	shixiong	старший соученик
+无限	wuxian	бесконечность
+眼里	yanli	в глазах
+体验	tiyan	испытать
+八戒	bajie	Бацзе (Чжу Бацзе)
+工商	gongshang	промышленность и торговля
+城外	chengwai	за городом
+直径	zhijing	диаметр
+奋斗	fendou	бороться
+区长	quzhang	глава района
+教练	jiaolian	тренер
+万历	wanli	Ваньли (девиз правления)
+古城	gucheng	древний город
+一夜	yiye	целая ночь
+依赖	yilai	зависеть от
+艰难	jiannan	трудный
+上前	shangqian	подойти
+动员	dongyuan	мобилизация
+派遣	paiqian	посылать
+直至	zhizhi	вплоть до
+党委	dangwei	партийный комитет
+大体	dati	в основном
+适才	shicai	только что
+不难	bunan	нетрудно
+南湖	nanhu	озеро Наньху
+小型	xiaoxing	малый
+江汉	jianghan	Цзянхань
+严肃	yansu	серьёзный
+当代	dangdai	современность
+提起	tiqi	упоминать
+公平	gongping	справедливый
+袭击	xiji	набег
+院士	yuanshi	академик
+小人	xiaoren	низкий человек
+父子	fuzi	отец и сын
+产卵	chanluan	откладывать икру
+网友	wangyou	интернет-пользователь
+六年	liunian	шесть лет
+西汉	xihan	Западная Хань
+两代	liangdai	два поколения
+海峡	haixia	пролив
+思路	silu	ход мыслей
+打听	dating	расспрашивать
+弟弟	didi	младший брат
+怎地	zendi	каким образом
+十大	shida	десять крупнейших
+口中	kouzhong	во рту
+岛屿	daoyu	остров
+煤炭	meitan	уголь
+南阳	nanyang	Наньян
+身旁	shenpang	рядом
+大幅	dafu	значительно
+单行	danxing	односторонний
+鄂州	ezhou	Эчжоу
+包围	baowei	окружать
+咸宁	xianning	Сяньнин
+激素	jisu	гормон
+联邦	lianbang	содружество
+收集	shouji	сбор
+清晰	qingxi	чёткий
+客运	keyun	пассажирские перевозки
+规矩	guiju	правило
+紧密	jinmi	тесный
+去世	qushi	умереть
+检验	jianyan	контроль
+杀死	shasi	убивать
+现行	xianxing	действующий ныне
+冬季	dongji	зима
+北大	beida	Бэйда (Пекинский университет)
+建制	jianzhi	организационная структура
+和谐	hexie	гармония
+匆匆	congcong	поспешно
+记忆	jiyi	память
+鱼种	yuzhong	порода рыб
+安陆	anlu	Аньлу
+白雪	baixue	Белоснежка
+讲究	jiangjiu	уделять внимание
+团子	tuanzi	колобок
+援助	yuanzhu	помощь
+脚下	jiaoxia	под ногами
+一律	yilv	одинаковый
+暗中	anzhong	тайно
+注入	zhuru	вливать
+深受	shenshou	глубоко подвергаться
+墙上	qiangshang	на стене
+长城	changcheng	Великая стена
+北纬	beiwei	северная широта
+登上	dengshang	подняться на
+内力	neili	внутренняя сила (ци)
+誉为	yuwei	славиться как
+丐帮	gaibang	Союз нищих
+旅客	lvke	пассажир
+凭借	pingjie	опираясь на
+对面	duimian	напротив
+一刀	yidao	один удар ножом
+家伙	jiahuo	тип
+百年	bainian	сто лет
+华山	huashan	гора Хуашань
+越是	yueshi	тем более
+西晋	xijin	Западная Цзинь
+山上	shanshang	на горе
+物品	wupin	предмет
+各族	gezu	все народности
+悄悄	qiaoqiao	тихо
+一体	yiti	единое целое
+祖先	zuxian	предок
+文武	wenwu	гражданское и военное
+据悉	juxi	по сообщениям
+大殿	dadian	главный зал
+每当	meidang	всякий раз
+防治	fangzhi	профилактика и лечение
+鲜明	xianming	яркий
+付出	fuchu	отдавать
+省会	shenghui	административный центр провинции
+精美	jingmei	изящный
+难度	nandu	трудность
+高温	gaowen	высокая температура
+涌现	yongxian	появляться во множестве
+缓慢	huanman	медленный
+眼中	yanzhong	в глазах
+鲁迅	luxun	Лу Синь
+水利	shuili	водное хозяйство
+重伤	zhongshang	тяжёлое ранение
+前去	qianqu	отправиться
+山水	shanshui	горы и воды
+提问	tiwen	задавать вопрос
+流量	liuliang	тра́фик
+满族	manzu	маньчжур
+这项	zhexiang	этот проект
+地貌	dimao	рельеф
+金殿	jindian	золотой зал
+三天	santian	три дня
+浑身	hunshen	всё тело
+知名	zhiming	известный
+想想	xiangxiang	подумать
+登基	dengji	взойти на престол
+纳入	naru	включать в
+本市	benshi	данный город
+一向	yixiang	всегда
+沈阳	shenyang	Шэньян
+勉强	mianqiang	с трудом
+次年	cinian	на следующий год
+不妨	bufang	почему бы не
+航班	hangban	авиарейс
+这份	zhefen	этот документ
+进城	jincheng	поехать в город
+一本	yiben	одна книга
+开口	kaikou	заговорить
+设在	shezai	располагаться в
+一杯	yibei	одна чашка
+岛上	daoshang	на острове
+一幅	yifu	одно полотно
+全境	quanjing	вся территория
+学历	xueli	уровень образования
+得意	deyi	довольный собой
+交接文档	jiaojiewendang	документ для передачи дел
+休假申请	xiujiashenqing	заявление на отпуск
+会议纪要	huiyijiyao	протокол совещания
+修改意见	xiugaiyijian	предложения по правкам
+共享屏幕	gongxiangpingmu	показать экран
+截止日期	jiezhiriqi	крайний срок
+报销单	baoxiaodan	отчёт о расходах
+日程安排	richenganpai	расписание
+视频会议	shipinhuiyi	видеоконференция
+请查收附件	qingchashoufujian	проверьте вложение
+请确认收件	qingquerenshoujian	подтвердите получение
+项目进度	xiangmujindu	ход проекта

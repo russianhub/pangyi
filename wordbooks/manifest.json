@@ -10,14 +10,34 @@
   ],
   "books": [
     {
+      "id": "intro",
+      "title": "俄语入门",
+      "category": "基础等级",
+      "description": "问候、家庭和每天开口会用到的词。",
+      "cover_label": "入门",
+      "motif": 0,
+      "file": "intro.tsv",
+      "count": 488
+    },
+    {
+      "id": "talk",
+      "title": "基础会话",
+      "category": "基础等级",
+      "description": "请求、问答和把一句话讲完。",
+      "cover_label": "会话",
+      "motif": 1,
+      "file": "talk.tsv",
+      "count": 472
+    },
+    {
       "id": "a1",
       "title": "基础俄语 A1",
       "category": "基础等级",
       "description": "问候、人称和每天都会用到的词。",
       "cover_label": "A1",
       "motif": 0,
-      "count": 65,
-      "file": "a1.tsv"
+      "file": "a1.tsv",
+      "count": 598
     },
     {
       "id": "a2",
@@ -26,8 +46,8 @@
       "description": "天气、出行、购物和把句子连起来的词。",
       "cover_label": "A2",
       "motif": 1,
-      "count": 60,
-      "file": "a2.tsv"
+      "file": "a2.tsv",
+      "count": 577
     },
     {
       "id": "b1",
@@ -36,18 +56,28 @@
       "description": "看法、计划和学习工作里更抽象的词。",
       "cover_label": "B1",
       "motif": 2,
-      "count": 57,
-      "file": "b1.tsv"
+      "file": "b1.tsv",
+      "count": 589
     },
     {
-      "id": "exam",
-      "title": "对外俄语等级考试",
-      "category": "等级考试",
-      "description": "按考试里常见的办事和语言话题整理，不是官方大纲。",
-      "cover_label": "考试",
+      "id": "daily",
+      "title": "日常生活",
+      "category": "生活场景",
+      "description": "饮食、衣着、健康和家里的一天。",
+      "cover_label": "日常",
+      "motif": 5,
+      "file": "daily.tsv",
+      "count": 321
+    },
+    {
+      "id": "culture",
+      "title": "俄罗斯社会与文化",
+      "category": "基础等级",
+      "description": "节日、艺术、习俗和社会生活里的词。",
+      "cover_label": "文化",
       "motif": 3,
-      "count": 43,
-      "file": "exam.tsv"
+      "file": "culture.tsv",
+      "count": 162
     },
     {
       "id": "traffic",
@@ -56,8 +86,8 @@
       "description": "机场、车站和路上会用到的词。",
       "cover_label": "交通",
       "motif": 4,
-      "count": 35,
-      "file": "traffic.tsv"
+      "file": "traffic.tsv",
+      "count": 178
     },
     {
       "id": "shopping",
@@ -66,8 +96,8 @@
       "description": "超市、价格和每天要买的东西。",
       "cover_label": "购物",
       "motif": 5,
-      "count": 30,
-      "file": "shopping.tsv"
+      "file": "shopping.tsv",
+      "count": 125
     },
     {
       "id": "rent",
@@ -76,8 +106,8 @@
       "description": "看房、签约和屋子里的东西。",
       "cover_label": "租房",
       "motif": 6,
-      "count": 23,
-      "file": "rent.tsv"
+      "file": "rent.tsv",
+      "count": 89
     },
     {
       "id": "study",
@@ -86,8 +116,18 @@
       "description": "学校、宿舍和到了以后要办的手续。",
       "cover_label": "留学",
       "motif": 7,
-      "count": 26,
-      "file": "study.tsv"
+      "file": "study.tsv",
+      "count": 112
+    },
+    {
+      "id": "exam",
+      "title": "对外俄语等级考试",
+      "category": "等级考试",
+      "description": "按考试里常见的办事和语言话题整理，不是官方大纲。",
+      "cover_label": "考试",
+      "motif": 3,
+      "file": "exam.tsv",
+      "count": 418
     },
     {
       "id": "numbers",
@@ -96,8 +136,8 @@
       "description": "数字、星期和一天里的时间。",
       "cover_label": "时间",
       "motif": 8,
-      "count": 41,
-      "file": "numbers.tsv"
+      "file": "numbers.tsv",
+      "count": 102
     }
   ]
 }
