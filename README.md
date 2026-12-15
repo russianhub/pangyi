@@ -6,7 +6,7 @@
 
 **面向俄语学习者的 Windows 系统输入法。** 输入熟悉的中文拼音，在候选窗里查看对应的俄语释义；有重音的数据会显示重音。写作、聊天、记单词，都从一次输入开始。
 
-**[↓ 下载 v4.22.3 Windows 安装包](https://github.com/russianhub/pangyi/releases/download/v4.22.3/pangyi-v4.22.3.exe)** · [更新说明](docs/releases/v4.22.3.md) · [反馈问题](https://github.com/russianhub/pangyi/issues)
+**[↓ 下载 v4.23.0 Windows 安装包](https://github.com/russianhub/pangyi/releases/download/v4.23.0/pangyi-v4.23.0.exe)** · [更新说明](docs/releases/v4.23.0.md) · [反馈问题](https://github.com/russianhub/pangyi/issues)
 
 免费开源 · 本机运行 · 无广告 · 输入法本体离线，词书下载在设置程序里
 
@@ -23,6 +23,12 @@
 | 临时输入英文 | 单独轻按一下 `Shift`，看到中/英模式切换提示后继续输入 |
 
 旁译接入 Windows 输入法系统（TSF），安装后按 `Win + 空格` 切换使用，无需每次启动独立查词程序。可在记事本、Word、浏览器、聊天软件等支持系统输入法的应用中使用；具体兼容情况欢迎反馈。
+
+## v4.23.0：词书书架
+
+设置程序新增「词书」。可以搜索、按分类浏览、下载和移除。下载在设置程序里完成；输入法只读取已经下载到本机的词书，输入法 DLL 不联网。
+
+[查看 v4.23.0 更新说明](docs/releases/v4.23.0.md)
 
 ## v4.22.3：修复检查更新
 
@@ -68,7 +74,7 @@
 
 ## 三步开始
 
-1. 下载并运行上方 `pangyi-v4.22.3.exe` 安装包。该版本未签名；若出现 SmartScreen 提示，先确认下载来源与 [Release 中的 SHA256](https://github.com/russianhub/pangyi/releases/tag/v4.22.3)，再决定是否继续运行。
+1. 下载并运行上方 `pangyi-v4.23.0.exe` 安装包。该版本未签名；若出现 SmartScreen 提示，先确认下载来源与 [Release 中的 SHA256](https://github.com/russianhub/pangyi/releases/tag/v4.23.0)，再决定是否继续运行。
 2. 首次安装后，按安装提示注销并重新登录（也可重启电脑）；升级后，保存工作并完全退出、重新打开使用旁译的应用，让它加载新版输入法。
 3. 按 `Win + 空格` 选择「旁译」，输入 `pengyou` 或 `kaifa` 开始使用。双击桌面「旁译」打开设置。
 

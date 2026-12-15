@@ -3092,7 +3092,7 @@ dependencies = [
 
 [[package]]
 name = "pangyi-settings"
-version = "4.22.3"
+version = "4.23.0"
 dependencies = [
  "image",
  "miniz_oxide 0.9.1",
