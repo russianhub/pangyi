@@ -1,7 +1,7 @@
 // 旁译设置窗口。控件用 Fluent；候选预览用旁译自己的色，不把整窗染成强调色。
 // 默认字体用微软雅黑 UI，版本号用 Segoe UI Variable。中文不依赖软件渲染器的西文回落。
 import { AboutSlint, Button, CheckBox, ComboBox, LineEdit, ListView, Palette, ScrollView, TextEdit } from "std-widgets.slint";
-import { ShelfBook, ShelfPair, ShelfTheme, ShelfView } from "shelf.slint";
+import { ShelfBook, ShelfTheme, ShelfView } from "shelf.slint";
 
 export struct LexChoice {
     label: string,
@@ -951,10 +951,11 @@ export component MainWindow inherits Window {
     in property <bool> shelf-show-featured: false;
     in property <ShelfBook> shelf-featured;
     in property <[ShelfBook]> shelf-mine;
-    in property <[ShelfPair]> shelf-level;
-    in property <[ShelfPair]> shelf-life;
-    in property <[ShelfPair]> shelf-tail;
-    in property <[ShelfPair]> shelf-browse;
+    in property <[ShelfBook]> shelf-level;
+    in property <[ShelfBook]> shelf-life;
+    in property <[ShelfBook]> shelf-tail;
+    in property <[ShelfBook]> shelf-browse;
+    in property <int> shelf-columns: 4;
     callback shelf-changed();
     callback shelf-toggle(string);
 
@@ -1836,10 +1837,11 @@ export component MainWindow inherits Window {
                         show-featured: root.shelf-show-featured;
                         featured: root.shelf-featured;
                         mine-books: root.shelf-mine;
-                        level-rows: root.shelf-level;
-                        life-rows: root.shelf-life;
-                        tail-rows: root.shelf-tail;
-                        browse-rows: root.shelf-browse;
+                        level-books: root.shelf-level;
+                        life-books: root.shelf-life;
+                        tail-books: root.shelf-tail;
+                        browse-books: root.shelf-browse;
+                        columns: root.shelf-columns;
                         changed => {
                             root.shelf-changed();
                         }

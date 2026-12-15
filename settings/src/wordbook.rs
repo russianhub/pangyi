@@ -172,7 +172,7 @@ pub fn shelf_cards(dir: &Path, tab: i32, query: &str) -> Vec<ShelfCard> {
             card.slot = index as i32;
             continue;
         }
-        // 首页横幅单独放「俄语入门」。其余按组从 0 编号，方便排成两列。
+        // 首页横幅单独放「俄语入门」。其余按组从 0 编号。
         if card.id == "intro" {
             card.slot = -1;
         } else if card.category == "基础等级" {
@@ -197,22 +197,29 @@ fn haystack(book: &ManifestBook) -> String {
     .to_lowercase()
 }
 
-/// 首页按组排成两列。分类和搜索仍用一份列表，单数时右格空着。
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct CardPair {
-    pub left: ShelfCard,
-    pub right: Option<ShelfCard>,
-}
-
+/// 首页按组铺开。列数由窗口宽度决定，这里只分组，不预先配对。
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ShelfSections {
     pub home: bool,
     pub featured: Option<ShelfCard>,
     pub mine: Vec<ShelfCard>,
-    pub level: Vec<CardPair>,
-    pub life: Vec<CardPair>,
-    pub tail: Vec<CardPair>,
-    pub browse: Vec<CardPair>,
+    pub level: Vec<ShelfCard>,
+    pub life: Vec<ShelfCard>,
+    pub tail: Vec<ShelfCard>,
+    pub browse: Vec<ShelfCard>,
+}
+
+/// 内容区大约是窗口宽度减去侧栏 216、分隔线 1 和左右页边 64。
+/// 够宽就加列，列数停在 3 到 5。
+pub fn shelf_column_count(window_logical_px: f32) -> i32 {
+    let content = window_logical_px - 281.0;
+    if content >= 960.0 {
+        5
+    } else if content >= 720.0 {
+        4
+    } else {
+        3
+    }
 }
 
 pub fn shelf_sections(dir: &Path, tab: i32, query: &str) -> ShelfSections {
@@ -226,7 +233,7 @@ pub fn shelf_sections(dir: &Path, tab: i32, query: &str) -> ShelfSections {
             level: Vec::new(),
             life: Vec::new(),
             tail: Vec::new(),
-            browse: pair_cards(&cards),
+            browse: cards,
         };
     }
     let featured = cards.iter().find(|card| card.id == "intro").cloned();
@@ -254,21 +261,11 @@ pub fn shelf_sections(dir: &Path, tab: i32, query: &str) -> ShelfSections {
         home: true,
         featured,
         mine,
-        level: pair_cards(&level),
-        life: pair_cards(&life),
-        tail: pair_cards(&tail),
+        level,
+        life,
+        tail,
         browse: Vec::new(),
     }
-}
-
-fn pair_cards(cards: &[ShelfCard]) -> Vec<CardPair> {
-    cards
-        .chunks(2)
-        .map(|chunk| CardPair {
-            left: chunk[0].clone(),
-            right: chunk.get(1).cloned(),
-        })
-        .collect()
 }
 
 pub fn added_count(dir: &Path) -> usize {
@@ -460,42 +457,27 @@ mod tests {
         );
         assert!(home.mine.is_empty());
         assert!(home.browse.is_empty());
-        let level = pair_ids(&home.level);
-        assert!(!level.iter().any(|id| *id == "intro"));
-        assert!(level.iter().any(|id| *id == "a1"));
-        assert!(level.iter().any(|id| *id == "advance"));
-        assert!(home.level.last().is_some_and(|pair| pair.right.is_none()));
-        let life = pair_ids(&home.life);
-        assert!(life.len() >= 3);
-        assert!(home
-            .life
-            .iter()
-            .all(|pair| pair.left.category == "生活场景"));
-        let tail = pair_ids(&home.tail);
-        assert!(tail.iter().any(|id| *id == "study"));
-        assert!(tail.iter().any(|id| *id == "culture"));
-        assert!(!tail.iter().any(|id| *id == "traffic"));
+        let level: Vec<_> = home.level.iter().map(|card| card.id.as_str()).collect();
+        assert!(!level.contains(&"intro"));
+        assert!(level.contains(&"a1"));
+        assert_eq!(level.last().copied(), Some("advance"));
+        assert!(level.len() >= 5);
+        assert!(home.life.len() >= 3);
+        assert!(home.life.iter().all(|card| card.category == "生活场景"));
+        assert!(home.tail.iter().any(|card| card.id == "study"));
+        assert!(home.tail.iter().any(|card| card.id == "culture"));
+        assert!(!home.tail.iter().any(|card| card.id == "traffic"));
 
         let scene = shelf_sections(&dir, 2, "");
         assert!(!scene.home);
         assert!(scene.featured.is_none());
         assert!(scene.level.is_empty());
-        let browse = pair_ids(&scene.browse);
-        assert!(browse.len() >= 3);
-        assert!(scene
-            .browse
-            .iter()
-            .all(|pair| pair.left.category == "生活场景"));
-    }
-
-    fn pair_ids(pairs: &[CardPair]) -> Vec<&str> {
-        pairs
-            .iter()
-            .flat_map(|pair| {
-                std::iter::once(pair.left.id.as_str())
-                    .chain(pair.right.as_ref().map(|card| card.id.as_str()))
-            })
-            .collect()
+        assert!(scene.browse.len() >= 3);
+        assert!(scene.browse.iter().all(|card| card.category == "生活场景"));
+        assert_eq!(shelf_column_count(1080.0), 4);
+        assert_eq!(shelf_column_count(1400.0), 5);
+        assert_eq!(shelf_column_count(900.0), 3);
+        assert_eq!(shelf_column_count(760.0), 3);
     }
 
     #[test]

@@ -51,6 +51,8 @@ fn run() -> Result<(), slint::PlatformError> {
     let ui = MainWindow::new()?;
     let dir = data_dir();
     let focus_dir = dir.clone();
+    let shelf_dir = dir.clone();
+    let last_cols = std::rc::Rc::new(std::cell::Cell::new(-1i32));
     let weak = ui.as_weak();
     ui.window().on_winit_window_event(move |_, event| {
         if let Some(ui) = weak.upgrade() {
@@ -63,6 +65,13 @@ fn run() -> Result<(), slint::PlatformError> {
                 }
                 WindowEvent::Focused(true) if ui.get_page() == 3 => {
                     lexicon_ui::refresh_external(&ui, &focus_dir);
+                }
+                WindowEvent::Resized(_) => {
+                    let cols = shelf_columns(&ui);
+                    if cols != last_cols.get() {
+                        last_cols.set(cols);
+                        push_shelf(&ui, &shelf_dir);
+                    }
                 }
                 _ => {}
             }
@@ -451,16 +460,26 @@ fn push_shelf(ui: &MainWindow, dir: &Path) {
             .map(shelf_book)
             .unwrap_or_else(blank_book),
     );
-    ui.set_shelf_books(slint::ModelRc::new(slint::VecModel::from(
+    ui.set_shelf_columns(shelf_columns(ui));
+    ui.set_shelf_books(book_model(&cards));
+    ui.set_shelf_mine(book_model(&sections.mine));
+    ui.set_shelf_level(book_model(&sections.level));
+    ui.set_shelf_life(book_model(&sections.life));
+    ui.set_shelf_tail(book_model(&sections.tail));
+    ui.set_shelf_browse(book_model(&sections.browse));
+}
+
+fn shelf_columns(ui: &MainWindow) -> i32 {
+    let logical = ui.window().size().to_logical(ui.window().scale_factor());
+    // 窗口还没显示时宽度是 0。设置窗口的默认宽度是 900。
+    let width = if logical.width < 200.0 { 900.0 } else { logical.width };
+    pangyi_settings::shelf_column_count(width)
+}
+
+fn book_model(cards: &[pangyi_settings::ShelfCard]) -> slint::ModelRc<ShelfBook> {
+    slint::ModelRc::new(slint::VecModel::from(
         cards.iter().map(shelf_book).collect::<Vec<_>>(),
-    )));
-    ui.set_shelf_mine(slint::ModelRc::new(slint::VecModel::from(
-        sections.mine.iter().map(shelf_book).collect::<Vec<_>>(),
-    )));
-    ui.set_shelf_level(shelf_rows(&sections.level));
-    ui.set_shelf_life(shelf_rows(&sections.life));
-    ui.set_shelf_tail(shelf_rows(&sections.tail));
-    ui.set_shelf_browse(shelf_rows(&sections.browse));
+    ))
 }
 
 fn shelf_book(card: &pangyi_settings::ShelfCard) -> ShelfBook {
@@ -497,18 +516,6 @@ fn blank_book() -> ShelfBook {
         tag_bg: slint::Color::from_rgb_u8(0, 0, 0),
         tag_fg: slint::Color::from_rgb_u8(0, 0, 0),
     }
-}
-
-fn shelf_rows(rows: &[pangyi_settings::CardPair]) -> slint::ModelRc<ShelfPair> {
-    let items = rows
-        .iter()
-        .map(|row| ShelfPair {
-            left: shelf_book(&row.left),
-            right: shelf_book(row.right.as_ref().unwrap_or(&row.left)),
-            has_right: row.right.is_some(),
-        })
-        .collect::<Vec<_>>();
-    slint::ModelRc::new(slint::VecModel::from(items))
 }
 
 fn rgb(value: (u8, u8, u8)) -> slint::Color {

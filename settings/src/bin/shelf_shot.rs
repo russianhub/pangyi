@@ -4,7 +4,8 @@
 use std::path::{Path, PathBuf};
 
 use pangyi_settings::{
-    added_count, added_label, install_downloaded, shelf_cards, shelf_sections, CardPair, ShelfCard,
+    added_count, added_label, install_downloaded, shelf_cards, shelf_column_count, shelf_sections,
+    ShelfCard,
 };
 use slint::{ComponentHandle, ModelRc, VecModel};
 
@@ -22,7 +23,7 @@ fn main() {
     light(&ui);
     ui.set_page(4);
     ui.window()
-        .set_size(slint::LogicalSize::new(1080.0, 3400.0));
+        .set_size(slint::LogicalSize::new(1080.0, 2300.0));
     ui.show().expect("打开窗口");
 
     // 窗口显示之后才有 OpenGL 画布。在事件循环里等第一帧，再连续截四张。
@@ -106,16 +107,15 @@ fn frame(ui: &MainWindow, dir: &Path, tab: i32, query: &str) {
             .map(shelf_book)
             .unwrap_or_else(blank_book),
     );
-    ui.set_shelf_books(ModelRc::new(VecModel::from(
-        cards.iter().map(shelf_book).collect::<Vec<_>>(),
-    )));
-    ui.set_shelf_mine(ModelRc::new(VecModel::from(
-        sections.mine.iter().map(shelf_book).collect::<Vec<_>>(),
-    )));
-    ui.set_shelf_level(shelf_rows(&sections.level));
-    ui.set_shelf_life(shelf_rows(&sections.life));
-    ui.set_shelf_tail(shelf_rows(&sections.tail));
-    ui.set_shelf_browse(shelf_rows(&sections.browse));
+    let logical = ui.window().size().to_logical(ui.window().scale_factor());
+    let width = if logical.width < 200.0 { 1080.0 } else { logical.width };
+    ui.set_shelf_columns(shelf_column_count(width));
+    ui.set_shelf_books(book_model(&cards));
+    ui.set_shelf_mine(book_model(&sections.mine));
+    ui.set_shelf_level(book_model(&sections.level));
+    ui.set_shelf_life(book_model(&sections.life));
+    ui.set_shelf_tail(book_model(&sections.tail));
+    ui.set_shelf_browse(book_model(&sections.browse));
 }
 
 fn shelf_book(card: &ShelfCard) -> ShelfBook {
@@ -140,6 +140,10 @@ fn shelf_book(card: &ShelfCard) -> ShelfBook {
     }
 }
 
+fn book_model(cards: &[ShelfCard]) -> ModelRc<ShelfBook> {
+    ModelRc::new(VecModel::from(cards.iter().map(shelf_book).collect::<Vec<_>>()))
+}
+
 fn blank_book() -> ShelfBook {
     ShelfBook {
         id: "".into(),
@@ -156,18 +160,6 @@ fn blank_book() -> ShelfBook {
         tag_bg: slint::Color::from_rgb_u8(0, 0, 0),
         tag_fg: slint::Color::from_rgb_u8(0, 0, 0),
     }
-}
-
-fn shelf_rows(rows: &[CardPair]) -> ModelRc<ShelfPair> {
-    let items = rows
-        .iter()
-        .map(|row| ShelfPair {
-            left: shelf_book(&row.left),
-            right: shelf_book(row.right.as_ref().unwrap_or(&row.left)),
-            has_right: row.right.is_some(),
-        })
-        .collect::<Vec<_>>();
-    ModelRc::new(VecModel::from(items))
 }
 
 fn save(ui: &MainWindow, path: &Path) -> Result<(), String> {

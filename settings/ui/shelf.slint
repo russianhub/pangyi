@@ -455,15 +455,16 @@ component ShelfCard inherits Rectangle {
             HorizontalLayout {
                 spacing: 8px;
                 alignment: start;
-                Text {
-                    text: book.title;
-                    font-family: "Microsoft YaHei UI";
-                    font-size: 16px;
-                    font-weight: 600;
-                    color: Palette.foreground;
-                    vertical-alignment: center;
-                    overflow: elide;
-                }
+        Text {
+            text: book.title;
+            font-family: "Microsoft YaHei UI";
+            font-size: 16px;
+            font-weight: 600;
+            color: Palette.foreground;
+            vertical-alignment: center;
+            wrap: word-wrap;
+            width: 100%;
+        }
                 if book.added: Rectangle {
                     vertical-stretch: 0;
                     horizontal-stretch: 0;
@@ -522,8 +523,10 @@ component ShelfCard inherits Rectangle {
                 font-size: 13px;
                 color: Palette.foreground.with-alpha(0.62);
                 font-family: "Microsoft YaHei UI";
-                wrap: no-wrap;
+                wrap: word-wrap;
                 overflow: elide;
+                width: 100%;
+                max-height: 40px;
             }
         }
 
@@ -587,8 +590,10 @@ component ShelfTile inherits Rectangle {
 
     VerticalLayout {
         padding: 14px;
-        spacing: 10px;
+        spacing: 8px;
         alignment: start;
+        width: parent.width;
+        height: parent.height;
 
         HorizontalLayout {
             alignment: center;
@@ -596,7 +601,7 @@ component ShelfTile inherits Rectangle {
                 vertical-stretch: 0;
                 horizontal-stretch: 0;
                 width: 84px;
-                height: 118px;
+                height: 104px;
                 top: book.cover-top;
                 bottom: book.cover-bottom;
                 label: book.cover-label;
@@ -610,7 +615,11 @@ component ShelfTile inherits Rectangle {
             font-size: 15px;
             font-weight: 600;
             color: Palette.foreground;
+            wrap: word-wrap;
             overflow: elide;
+            vertical-alignment: top;
+            width: 100%;
+            height: 44px;
         }
 
         HorizontalLayout {
@@ -651,7 +660,14 @@ component ShelfTile inherits Rectangle {
             font-family: "Microsoft YaHei UI";
             wrap: word-wrap;
             overflow: elide;
-            height: 34px;
+            vertical-alignment: top;
+            width: 100%;
+            height: 36px;
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+            min-height: 0px;
         }
 
         ShelfButton {
@@ -806,41 +822,30 @@ component MineCard inherits Rectangle {
     }
 }
 
-export struct ShelfPair {
-    left: ShelfBook,
-    right: ShelfBook,
-    has-right: bool,
-}
-
-component PairGrid inherits VerticalLayout {
-    in property <[ShelfPair]> rows;
+component ShelfGrid inherits Rectangle {
+    in property <[ShelfBook]> books;
+    // 由窗口宽度算好，3 到 5。格子再按自己的实际宽度均分。
+    in property <int> columns: 4;
     callback toggle(string);
-    spacing: 14px;
-    alignment: start;
+    horizontal-stretch: 1;
     vertical-stretch: 0;
 
-    for row in root.rows: HorizontalLayout {
-        spacing: 14px;
-        horizontal-stretch: 1;
-        vertical-stretch: 0;
-        alignment: start;
+    property <length> gap: 14px;
+    property <int> cols: root.columns < 3 ? 3 : root.columns > 5 ? 5 : root.columns;
+    property <length> cell-w: root.width > root.gap * (root.cols - 1) ? (root.width - root.gap * (root.cols - 1)) / root.cols : 0px;
+    property <length> cell-h: 328px;
+    property <int> row-count: root.books.length == 0 ? 0 : Math.floor((root.books.length - 1) * 1.0 / root.cols) + 1;
 
-        ShelfTile {
-            book: row.left;
-            horizontal-stretch: 1;
-            toggle(id) => {
-                root.toggle(id);
-            }
-        }
-        if row.has-right: ShelfTile {
-            book: row.right;
-            horizontal-stretch: 1;
-            toggle(id) => {
-                root.toggle(id);
-            }
-        }
-        if !row.has-right: Rectangle {
-            horizontal-stretch: 1;
+    height: root.row-count == 0 ? 0px : root.row-count * root.cell-h + (root.row-count - 1) * root.gap;
+
+    for book[index] in root.books: ShelfTile {
+        x: Math.mod(index, root.cols) * (root.cell-w + root.gap);
+        y: Math.floor(index * 1.0 / root.cols) * (root.cell-h + root.gap);
+        width: root.cell-w;
+        height: root.cell-h;
+        book: book;
+        toggle(id) => {
+            root.toggle(id);
         }
     }
 }
@@ -855,10 +860,11 @@ export component ShelfView inherits VerticalLayout {
     in property <bool> show-featured: false;
     in property <ShelfBook> featured;
     in property <[ShelfBook]> mine-books;
-    in property <[ShelfPair]> level-rows;
-    in property <[ShelfPair]> life-rows;
-    in property <[ShelfPair]> tail-rows;
-    in property <[ShelfPair]> browse-rows;
+    in property <[ShelfBook]> level-books;
+    in property <[ShelfBook]> life-books;
+    in property <[ShelfBook]> tail-books;
+    in property <[ShelfBook]> browse-books;
+    in property <int> columns: 4;
     callback changed();
     callback toggle(string);
     spacing: 16px;
@@ -1032,6 +1038,7 @@ export component ShelfView inherits VerticalLayout {
     if root.home: VerticalLayout {
         spacing: 28px;
         alignment: start;
+        horizontal-stretch: 1;
 
         if root.show-featured: HeroBanner {
             book: root.featured;
@@ -1062,12 +1069,14 @@ export component ShelfView inherits VerticalLayout {
         VerticalLayout {
             spacing: 12px;
             alignment: start;
+            horizontal-stretch: 1;
             SectionHead {
                 title: "基础等级";
                 hint: "开口、会话，再到稍抽象的词";
             }
-            PairGrid {
-                rows: root.level-rows;
+            ShelfGrid {
+                books: root.level-books;
+                columns: root.columns;
                 toggle(id) => {
                     root.toggle(id);
                 }
@@ -1077,12 +1086,14 @@ export component ShelfView inherits VerticalLayout {
         VerticalLayout {
             spacing: 12px;
             alignment: start;
+            horizontal-stretch: 1;
             SectionHead {
                 title: "生活场景";
                 hint: "吃饭、出门、买东西、住下来";
             }
-            PairGrid {
-                rows: root.life-rows;
+            ShelfGrid {
+                books: root.life-books;
+                columns: root.columns;
                 toggle(id) => {
                     root.toggle(id);
                 }
@@ -1092,12 +1103,14 @@ export component ShelfView inherits VerticalLayout {
         VerticalLayout {
             spacing: 12px;
             alignment: start;
+            horizontal-stretch: 1;
             SectionHead {
                 title: "办事与文化";
                 hint: "学校、考试、时间和社会";
             }
-            PairGrid {
-                rows: root.tail-rows;
+            ShelfGrid {
+                books: root.tail-books;
+                columns: root.columns;
                 toggle(id) => {
                     root.toggle(id);
                 }
@@ -1112,8 +1125,9 @@ export component ShelfView inherits VerticalLayout {
         }
     }
 
-    if !root.home && root.books.length > 1: PairGrid {
-        rows: root.browse-rows;
+    if !root.home && root.books.length > 1: ShelfGrid {
+        books: root.browse-books;
+        columns: root.columns;
         toggle(id) => {
             root.toggle(id);
         }
