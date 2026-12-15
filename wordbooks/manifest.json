@@ -14,11 +14,11 @@
       "id": "intro",
       "title": "俄语入门",
       "category": "基础等级",
-      "description": "问候、家庭和每天开口会用到的词。",
+      "description": "开口、发音和每天会用到的词。",
       "cover_label": "入门",
       "motif": 0,
       "file": "intro.tsv",
-      "count": 111
+      "count": 120
     },
     {
       "id": "talk",
@@ -59,6 +59,16 @@
       "motif": 2,
       "file": "b1.tsv",
       "count": 240
+    },
+    {
+      "id": "advance",
+      "title": "进阶表达",
+      "category": "基础等级",
+      "description": "议论、抽象概念和更后面才会用到的词。",
+      "cover_label": "进阶",
+      "motif": 2,
+      "file": "advance.tsv",
+      "count": 161
     },
     {
       "id": "daily",
