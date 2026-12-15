@@ -57,7 +57,7 @@ License: MIT
 俄语优先用 `data/gloss-overrides.tsv` 里的原创释义，否则取词典里的义项。文件头标成 orig 的行、以及 `dictionaries/` 里项目自写的短语，是旁译项目原创。
 整份词书按 CC BY-SA 4.0 再分发：保留本文件，并以相同方式共享。封面是程序绘制的，不单独构成词典数据。
 
-这些文件不编进输入法 DLL。设置程序从配置的地址下载词书，写到本机的 `%LOCALAPPDATA%\Pangyi\wordbooks\`。输入法只读这份本机文件和已启用列表。`wordbooks/download.txt` 里的地址是占位，不是密钥。
+这些文件不编进输入法 DLL。设置程序从 `wordbooks/download.txt` 的地址下载词书（合并到 main 之后是本仓库里的 raw 文件），写到本机的 `%LOCALAPPDATA%\Pangyi\wordbooks\`。输入法只读这份本机文件和已启用列表。这个文件里没有密钥。以后若改到 download.eyuxq.com，只改那一行地址。
 
 ## 分发要求
 CC BY-SA 要求：署名 + 以相同方式共享。若本项目再分发上述数据的衍生表，

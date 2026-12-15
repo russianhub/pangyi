@@ -8,10 +8,10 @@
 
 根地址读两处，本机文件优先：
 
-1. `%LOCALAPPDATA%\Pangyi\wordbook-source.txt`：一行 https 根地址。给维护者换成正式地址，或在需要时放访问参数。不要把这份文件提交进仓库，不要把密钥写进 `wordbooks/download.txt`。
-2. `wordbooks/download.txt`：随仓库发布的占位。现在是 `https://wordbooks.example.invalid/pangyi/v1`。主机是 `example.invalid` 时，设置程序直接说明地址还是占位，不发起连接。
+1. `%LOCALAPPDATA%\Pangyi\wordbook-source.txt`：可选。一行 https 根地址，用来临时改下载位置。不要把这份文件提交进仓库，不要写密钥。
+2. `wordbooks/download.txt`：仓库里的根地址，现在是 `https://raw.githubusercontent.com/russianhub/pangyi/main/wordbooks`。设置程序请求 `{根地址}/{id}.tsv`。这一行合并进 main 之后才能下到文件。以后若改到 `download.eyuxq.com`，只改这一行。
 
-正式地址配好之后，设置程序请求 `{根地址}/{id}.tsv`，校验三列格式，再写到本机。还没有可以下载的服务器。维护者需要提供：一个 https 根地址，以及按下面文件名放好的 tsv。如果地址需要密钥，只放在本机的 `wordbook-source.txt`。
+点「下载」只在设置程序里用 HTTP 取回文件并写到本机。不打开浏览器，不把网址交给系统。服务器若返回重定向，只在这次请求内部跟随仍然是 https 的地址。取回的如果是网页而不是词书正文，设置程序报错，不会把它存成词书。失败提示显示在设置窗口里。主机是 `example.invalid` 的地址不会发起连接。
 
 ## 本机
 

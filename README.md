@@ -127,7 +127,7 @@
 
 设置里的「词书」列出可以下载的俄语词书。下载由设置程序完成，不在输入法 DLL 里。下载并启用之后，候选窗优先显示这本书里的俄语释义；你在用户词库里自己写的俄语仍然优先。词书按等级和场景整理，例如基础 A1 / A2 / B1、交通、购物、租房、留学办事、等级考试、数字与时间。
 
-词书正文不编进输入法 DLL。下载后写到 `%LOCALAPPDATA%\Pangyi\wordbooks\`，已启用的 id 写在旁边的 `wordbooks-enabled.txt`。输入法只读这些本机文件。还没下载的词书不会进候选窗。正式下载地址还没有：`wordbooks/download.txt` 是占位，不会发起连接。本机地址写在 `%LOCALAPPDATA%\Pangyi\wordbook-source.txt`，不要把密钥提交进仓库。格式见 [wordbooks/README.md](wordbooks/README.md)。
+词书正文不编进输入法 DLL。设置里点下载后，程序在内部用 HTTP 取回文件，写到 `%LOCALAPPDATA%\Pangyi\wordbooks\`，已启用的 id 写在旁边的 `wordbooks-enabled.txt`。输入法只读这些本机文件。还没下载的词书不会进候选窗。下载根地址在 `wordbooks/download.txt`，指向本仓库 main 上的词书文件，合并进 main 之后才能下到。以后若改到 `download.eyuxq.com`，只改那一行。格式见 [wordbooks/README.md](wordbooks/README.md)。
 
 和具体教材同名的词表（例如大学俄语东方、人教版）还没有做，需要授权后才能整理。
 

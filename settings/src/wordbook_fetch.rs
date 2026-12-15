@@ -1,7 +1,11 @@
-//! 词书下载。只在设置程序里使用，输入法 DLL 不链接这里。
+//! 词书下载。只在设置程序里用 HTTP 取回正文，再交给书架写到本机。
+//! 输入法 DLL 不链接这里。不打开浏览器，也不把网址交给系统。
 //!
-//! 根地址先读本机 `wordbook-source.txt`，没有再读随程序发布的
-//! `wordbooks/download.txt`。占位主机 `example.invalid` 直接返回说明，不发起连接。
+//! 根地址先读本机 `wordbook-source.txt`，没有再读 `wordbooks/download.txt`。
+//! 仓库里的地址指向 main 上的词书文件，合并进 main 之后才能下载。
+//! 这次请求内部可以跟随仍然是 https 的重定向。转到别的协议就停止。
+//! 取回的如果是网页，报错，不把正文交出去。
+//! 占位主机 `example.invalid` 直接返回说明，不发起连接。
 
 use std::fs;
 use std::io::Read;
@@ -43,10 +47,19 @@ pub(crate) fn http_get(url: &str) -> Result<Vec<u8>, String> {
         Err(ureq::Error::Status(code, _)) => {
             return Err(format!("词书下载失败（HTTP {code}）"));
         }
+        Err(ureq::Error::Transport(err))
+            if err.kind() == ureq::ErrorKind::InsecureRequestHttpsOnly =>
+        {
+            return Err("词书下载被转到了非 https 地址，已在程序内停止".to_string());
+        }
         Err(ureq::Error::Transport(_)) => {
             return Err(format!("没能从 {host} 下载词书"));
         }
     };
+    if !response.get_url().starts_with("https://") {
+        return Err("词书下载被转到了非 https 地址，已在程序内停止".to_string());
+    }
+    let content_type = response.header("content-type").map(str::to_string);
     let mut buf = Vec::new();
     response
         .into_reader()
@@ -56,7 +69,37 @@ pub(crate) fn http_get(url: &str) -> Result<Vec<u8>, String> {
     if buf.len() > MAX_BOOK_BYTES {
         return Err("词书太大".to_string());
     }
+    reject_page(content_type.as_deref(), &buf)?;
     Ok(buf)
+}
+
+/// 书架在写入前再查一次。测试里的假下载不经过 `http_get`，也要拦住网页。
+pub(crate) fn book_text_from_download(body: &[u8]) -> Result<String, String> {
+    reject_page(None, body)?;
+    String::from_utf8(body.to_vec()).map_err(|_| "下载的词书不是 UTF-8".to_string())
+}
+
+fn reject_page(content_type: Option<&str>, body: &[u8]) -> Result<(), String> {
+    if let Some(kind) = content_type {
+        let kind = kind.split(';').next().unwrap_or(kind).trim();
+        if kind.eq_ignore_ascii_case("text/html")
+            || kind.eq_ignore_ascii_case("application/xhtml+xml")
+        {
+            return Err("下载到的是网页，不是词书".to_string());
+        }
+    }
+    let sample = &body[..body.len().min(512)];
+    let text = String::from_utf8_lossy(sample);
+    let trimmed = text.trim_start_matches('\u{feff}').trim_start();
+    let head = trimmed.get(..32).unwrap_or(trimmed).to_ascii_lowercase();
+    if head.starts_with("<!doctype html")
+        || head.starts_with("<html")
+        || head.starts_with("<head")
+        || head.starts_with("<body")
+    {
+        return Err("下载到的是网页，不是词书".to_string());
+    }
+    Ok(())
 }
 
 fn resolve_base(dir: &Path) -> String {
@@ -135,7 +178,10 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("pangyi-src-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
-        assert!(is_placeholder(&download_url(&dir, "a1").unwrap()));
+        assert_eq!(
+            download_url(&dir, "a1").unwrap(),
+            "https://raw.githubusercontent.com/russianhub/pangyi/main/wordbooks/a1.tsv"
+        );
         fs::write(
             dir.join(SOURCE_FILE),
             "# 本地\nhttps://files.example.com/pangyi\n",
@@ -146,5 +192,17 @@ mod tests {
             "https://files.example.com/pangyi/traffic.tsv"
         );
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn html_page_is_not_a_wordbook() {
+        assert!(reject_page(
+            Some("text/html; charset=utf-8"),
+            b"\xe4\xbd\xa0\xe5\xa5\xbd"
+        )
+        .is_err());
+        assert!(reject_page(None, b"<!DOCTYPE html><html></html>").is_err());
+        assert!(book_text_from_download(b"<html><body>x</body></html>").is_err());
+        assert!(reject_page(Some("text/plain"), "你好\tnihao\tпривет\n".as_bytes()).is_ok());
     }
 }

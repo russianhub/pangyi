@@ -466,7 +466,7 @@ C:\Program Files\Pangyi\pangyi.exe --account
 
 - 不加 Skia、Qt、wgpu、软件渲染器。
 - 不把 `pangyi_ime` 或 `pangyi_account` 加进来。
-- 词书下载是设置程序里唯一的 HTTP 客户端，实现放在 `settings/src/wordbook_fetch.rs`。输入法 DLL 仍然不联网。下载根地址用 `wordbooks/download.txt` 占位，本机用 `wordbook-source.txt` 覆盖，仓库里不放密钥。
+- 词书下载是设置程序里唯一的 HTTP 客户端，实现放在 `settings/src/wordbook_fetch.rs`。下载在程序内完成，不打开浏览器。根地址是 `wordbooks/download.txt` 里的一行，指向本仓库 main 上的词书文件；以后若改到 download.eyuxq.com，只改那一行。输入法 DLL 仍然不联网。仓库里不放密钥。
 - `windows` crate 仅在步骤 2 发现 Slint 覆盖不了「用动词 open 打开文件」或「启动别的 exe」时才考虑，并且 feature 里不要 `WinHttp`。能用 `std::process::Command` 的就不用新依赖。
 
 传递依赖的许可在步骤 2 生成 lockfile 后核对。预期是 MIT / Apache-2.0 这一类。若锁文件里出现另一份 copyleft，并且不能靠 feature 去掉，步骤 2 停下来报告，不合并。

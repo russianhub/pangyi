@@ -176,7 +176,8 @@ pub fn added_count(dir: &Path) -> usize {
         .count()
 }
 
-/// 下载在 `wordbook_fetch`。占位地址不会连接；已在本机的词书只启用，不再下载。
+/// 下载在 `wordbook_fetch`，只在这个程序里用 HTTP 取文件。
+/// 占位地址不会连接；已在本机的词书只启用，不再下载。
 pub fn shelf_toggle(dir: &Path, id: &str) -> Result<ShelfChange, String> {
     toggle_with(dir, id, crate::wordbook_fetch::http_get)
 }
@@ -215,7 +216,7 @@ fn toggle_with(
             return Err(crate::wordbook_fetch::PLACEHOLDER_HINT.to_string());
         }
         let bytes = fetch(&url)?;
-        let text = String::from_utf8(bytes).map_err(|_| "下载的词书不是 UTF-8".to_string())?;
+        let text = crate::wordbook_fetch::book_text_from_download(&bytes)?;
         return install_downloaded(dir, id, &text);
     }
     enable(dir, &book.title, id)
@@ -381,6 +382,11 @@ mod tests {
     #[test]
     fn placeholder_does_not_download_or_enable() {
         let dir = tmp();
+        fs::write(
+            dir.join("wordbook-source.txt"),
+            "https://wordbooks.example.invalid/pangyi/v1\n",
+        )
+        .unwrap();
         let err = toggle_with(&dir, "a1", |_| panic!("占位地址不应下载")).unwrap_err();
         assert!(err.contains("占位"));
         assert!(!books_dir(&dir).join("a1.tsv").exists());
@@ -388,6 +394,12 @@ mod tests {
         source(&dir);
         let bad = toggle_with(&dir, "a1", |_| Ok("不是词书\n".as_bytes().to_vec())).unwrap_err();
         assert!(bad.contains("格式"));
+        let page = toggle_with(&dir, "a1", |_| {
+            Ok(b"<!DOCTYPE html><html><body>not a book</body></html>".to_vec())
+        })
+        .unwrap_err();
+        assert!(page.contains("网页"));
+        assert!(!books_dir(&dir).join("a1.tsv").exists());
         assert!(read_enabled(&dir).is_empty());
         fs::create_dir_all(books_dir(&dir)).unwrap();
         fs::write(books_dir(&dir).join("a1.tsv"), ROW).unwrap();
