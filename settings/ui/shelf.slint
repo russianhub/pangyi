@@ -690,6 +690,14 @@ export component ShelfView inherits VerticalLayout {
                 root.changed();
             }
         }
+        ShelfTab {
+            label: "社会文化";
+            selected: root.tab == 6;
+            clicked => {
+                root.tab = 6;
+                root.changed();
+            }
+        }
     }
 
     if !root.empty: VerticalLayout {

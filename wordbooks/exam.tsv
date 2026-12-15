@@ -3,41 +3,28 @@
 # description: 按考试里常见的办事和语言话题整理，不是官方大纲。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
-# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
+# 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
-护照	huzhao	па́спорт
-签证	qianzheng	ви́за
-申请	shenqing	заявле́ние
 表格	biaoge	бланк
 签名	qianming	по́дпись
 照片	zhaopian	фотогра́фия
 出生	chusheng	рожде́ние
 国籍	guoji	гражда́нство
-地址	dizhi	адрес
 职业	zhiye	профе́ссия
 目的	mudi	цель
 入境	rujing	въезд
 出境	chujing	вые́зд
-海关	haiguan	таможня
-行李	xingli	багаж
-机场	jichang	аэропо́рт
 酒店	jiudian	гости́ница
 预约	yuyue	за́пись
 取消	quxiao	отмени́ть
 确认	queren	подтверди́ть
 支付	zhifu	плати́ть
-现金	xianjin	нали́чные
-收据	shouju	чек
 警察	jingcha	поли́ция
-大使馆	dashiguan	посольство
-翻译	fanyi	перевести́
 理解	lijie	понима́ние
 阅读	yuedu	читать
 听力	tingli	ауди́рование
 写作	xiezuo	писать
 口语	kouyu	разговорный язык
-语法	yufa	грамма́тика
-词汇	cihui	ле́ксика
 题目	timu	зада́ние
 答案	daan	отве́т
 分数	fenshu	балл
@@ -45,381 +32,82 @@
 报名	baoming	запи́сывать
 考场	kaochang	аудито́рия
 身份证	shenfenzheng	ли́чное удостовере́ние
-姓名	xingming	имя и фамилия
 性别	xingbie	пол
 年龄	nianling	во́зраст
-说	shuo	говорить
-等	deng	ждать
-对	dui	правильный
-来	lai	приходить
-大	da	большо́й | кру́пный | ста́рший
-给	gei	дать | для
-去	qu	идти
-让	rang	позволять
-出	chu	выходить
-可以	keyi	можно
-很	hen	о́чень
-看	kan	смотреть
-工作	gongzuo	работать
-新	xin	новый
-想	xiang	думать
-小	xiao	маленький
-问题	wenti	вопро́с
-帮	bang	помогать
-做	zuo	делать
-不是	bushi	не явля́ться | нет
-听	yin	улы́бка
-叫	jiao	звать
-知道	zhidao	знать
-家	jia	дом
-门	men	дверь
-如果	ruguo	если
-吃	chi	есть
-因为	yinwei	потому что
-请	qing	просить
-米	mi	очищенный или шелушеный нешлифованный рис
-分	fen	часть
-历史	lishi	исто́рия
-问	wen	спрашивать
-话	hua	речь
-可能	keneng	возможность
-学生	xuesheng	студе́нт
-认为	renwei	считать
-所以	suoyi	поэ́тому | потому́
-学院	xueyuan	академия
-元	yuan	юань (денежная единица Китая)
-手	shou	рука
-头	tou	голова
-但是	danshi	однако
-开	kai	открыва́ть | включа́ть | начина́ть | закипа́ть
-市场	shichang	ры́нок
-进	jin	входить
-一定	yiding	обязательно
-心	xin	сердце
-太	tai	слишком
-水	shui	вода
-虽然	suiran	хотя
-快	kuai	быстрый
-必须	bixu	должно
-应该	yinggai	следует
-找	zhao	искать
-大学	daxue	университе́т
-真	zhen	настоящий
-书	shu	книга
-运动	yundong	движение
-西	xi	запад
-东	dong	восток
-钱	qian	деньги
-北	bei	север
-近	jin	близко
-写	xie	писать
-学校	xuexiao	школа
-或者	huozhe	а́ли
-医院	yiyuan	больница
-然后	ranhou	затем
-鱼	yu	рыба
-觉得	juede	ду́мать
-今天	jintian	сегодня
-非常	feichang	очень
-直	zhi	прямой
-比较	bijiao	сра́внивать
-红	gong	красный
-不要	buyao	не надо
-面	mian	лицо
-别	bie	расставаться
-远	yuan	далеко
-学习	xuexi	учиться
-公里	gongli	километр
-左	zuo	левый
-花	hua	цветок
-希望	xiwang	надежда
-白	bai	белый
-价格	jiage	цена́
-热	re	горячий
-穿	chuan	надевать
-黑	hei	чёрный
-风	feng	ветер
-眼睛	yanjing	глаз
-黄	huang	жёлтый
-告诉	gaosu	сказать
-明白	mingbai	понимать
-脸	lian	лицо (передняя часть головы)
-买	mai	покупать
-茶	cha	чай
-多少	duoshao	ско́лький
-汽车	qiche	автомаши́на
-喝	he	пить
-还是	haishi	всё ещё
-背	bei	спина
-酒	jiu	вино
-右	you	правый (относится только к направлению)
-反对	fandui	возражать
-刀	dao	меч
-飞机	feiji	самолёт
-病	bing	болезнь
-介绍	jieshao	представля́ть
-认识	renshi	знать
-家庭	jiating	семья́
-回答	huida	ответ
-公路	gonglu	автодоро́га
-菜	cai	овощ
-桥	qiao	мост
-药	yao	лекарство
+正确	zhengque	правильный
+错误	cuowu	ошибка
+外语	waiyu	иностра́нный язы́к
+优秀	youxiu	выдающийся
+地址	dizhi	адрес
+现金	xianjin	нали́чные
+收据	shouju	чек
 电话	dianhua	телефон
-网络	wangluo	сеть
-中学	zhongxue	сре́дняя шко́ла
-出口	chukou	вывоз
-方向	fangxiang	направление
-小时	xiaoshi	час
-质量	zhiliang	ма́сса
-身体	shenti	биол
-船	chuan	корабль
-考试	kaoshi	экзамен
-语言	yuyan	язык
-卖	mai	продавать
-血	xie	кровь
-解释	jieshi	интерпретация
-退	tui	отступить назад
-关	guan	закрывать
-文学	wenxue	литерату́ра
-也许	yexu	может быть
-块	kuai	кусок
-肉	rou	мясо
-旧	jiu	старый
-嘴	zui	рот
-换	huan	менять
-讨论	taolun	обсуждать
-脚	jiao	хватать за ногу
-证明	zhengming	доказывать
-老师	laoshi	учитель
-云	yun	облако
-错	cuo	ошибка
-饭	fan	еда
-分钟	fenzhong	мину́та
-克	ke	грамм
-成绩	chengji	успе́х
-音乐	yinyue	музыка
-数学	shuxue	математика
-毕业	biye	оканчивать учебное заведение
-健康	jiankang	здоро́вье
-晚上	wanshang	вечер
-油	you	название древней реки
-读	du	читать
-检查	jiancha	контролировать
-化学	huaxue	хи́мия
-同意	tongyi	соглашение
-包	bao	упаковать
-医生	yisheng	врач
-腿	tui	нога
-衣服	yifu	оде́жда
-太阳	taiyang	Солнце
-度	du	сдать
-电影	dianying	фильм
-电视	dianshi	телевидение
-手机	shouji	мобильный телефон
-昨天	zuotian	вчера
-大声	dasheng	весь
-贵	gui	важность
-路线	luxian	путь
-雨	yu	дождь
-盐	yan	соль
-同学	tongxue	однока́шник
-办公室	bangongshi	бюро́
-雪	xue	снег
-玩	wan	играть
-汤	shang	суп
-懂	dong	понимать
-酸	suan	кислый
-出发	chufa	отпра́виться
-蛋	dan	яйцо
-休息	xiuxi	отдыха́ть
-校长	xiaozhang	дире́ктор
-鸡	ji	курица
-脱	tuo	снимать
-纸	zhi	бумага
-试	shi	экзамен
-痛	tong	боль
-公斤	gongjin	кило́
-钟	zhong	часы
-糖	tang	сахар
-不行	buxing	выйдет
-角	jiao	англ
-灯	deng	лампа
-电脑	diannao	компью́тер
-手术	shoushu	операция
-小学	xiaoxue	нача́льная шко́ла
-明天	mingtian	завтра
-笔	bi	кисть
-床	chuang	кровать
-洗	xi	мыть
-房子	fangzi	дом
-碗	wan	пиала
-到达	daoda	прибывать
-颜色	yanse	цвет
-头发	toufa	во́лосы
-地图	ditu	ка́рта
-卡	ka	остана́вливаться
-港口	gangkou	порт
-课	ke	урок (классное или аудиторное занятие)
-累	lei	уставать
-气温	qiwen	температура
-味道	weidao	вкус
-好吃	haochi	вкусный
-课程	kecheng	курс
-皮肤	pifu	кожа
-牙	ya	зуб
-蓝	lan	синий
-物理	wuli	физика
-慢	man	медленный
-天气	tianqi	погода
-保险	baoxian	страхо́вка
-学位	xuewei	дипло́м
-码头	matou	при́стань
-谢	xie	благодарить
-房间	fangjian	ко́мната
-轨道	guidao	орби́та
-票	piao	билет
-实验室	shiyanshi	лаборато́рия
-耳朵	erduo	ухо
-蔬菜	shucai	о́вощ
-桌子	zhuozi	стол (предмет мебели)
-甜	tian	сладкий
-超市	chaoshi	магази́н
-饿	e	голодный
-论文	lunwen	статья́
-干净	ganjing	чи́стить
-疼	teng	больно
-重复	chongfu	повторение
-瓶	ping	бутыль
 复习	fuxi	пересмо́тр
-鼻子	bizi	нос
-中文	zhongwen	китайский язык (письменный) семантика
-边境	bianjing	граница
-肚子	duzi	рубе́ц
-睡觉	shuijiao	спать
-窗	chuang	окно
-饱	bao	сытый
-鞋	xie	обувь
-图书馆	tushuguan	библиоте́ка
-作业	zuoye	деятельностью
-水果	shuiguo	фрукт
-椅子	yizi	стул
-航班	hangban	авиарейс
-火车	huoche	по́езд
-司机	siji	шофёр
-注册	zhuce	заносить
-咖啡	kafei	ко́фе
-叉	cha	вилка
-顾客	guke	покупатель
-心脏	xinzang	сердце
-咳嗽	kesou	кашель
-营业	yingye	вести́ дела́
-早上	zaoshang	утром
-隧道	suidao	тонне́ль
-窗口	chuangkou	окно
-旅行	lvxing	путеше́ствовать
-地铁	ditie	метро́
-火车站	huochezhan	вокза́л
-礼物	liwu	дар
-对不起	duibuqi	извините
-自行车	zixingche	велосипед
-帽子	maozi	головно́й убо́р
 练习	lianxi	пра́ктика
-留学	liuxue	границей
-厨房	chufang	кухня
-帮忙	bangmang	по́мощь
-游泳	youyong	плыть
-脏	zang	грязно
-座位	zuowei	вагоне
-车站	chezhan	авто́бусная остано́вка
-宿舍	sushe	обща́га
-尺寸	chicun	благопристо́йность
-商店	shangdian	магази́н
-面包	mianbao	хлеб
-面条	miantiao	вермишель
-晚饭	wanfan	у́жин
-筷子	kuaizi	па́лочка для еды́
-走路	zoulu	хождение
-导航	daohang	навигация
-牛奶	niunai	коро́вье молоко́
-请问	qingwen	вежл
-斤	jin	ка́тти
-钥匙	yaoshi	ключ
-入口	rukou	вход
-护士	hushi	фе́льдшер
-啤酒	pijiu	пиво
-乘客	chengke	пассажи́р
-餐厅	canting	рестора́н
+准备	zhunbei	подгото́вка
+成绩	chengji	оце́нка
+选择	xuanze	выбирать
+完成	wancheng	завершать
+学生	xuesheng	студе́нт
+老师	laoshi	учитель
+大学	daxue	университе́т
+课程	kecheng	курс
+作业	zuoye	дома́шнее зада́ние
+学校	xuexiao	школа
+同学	tongxue	однока́шник
 教室	jiaoshi	класс
-裤子	kuzi	брю́ки
-食堂	shitang	ресторан
-马路	malu	дорога
-周末	zhoumo	суббо́та и воскресе́нье
-步行	buxing	идти
-机票	jipiao	авиабилет
-假期	jiaqi	время
-感冒	ganmao	просту́да
-奖学金	jiangxuejin	стипе́ндия
-起床	qichuang	вставать с постели
-关门	guanmen	ворота
-香蕉	xiangjiao	бана́н
-过敏	guomin	аллергия
-笔记	biji	заметки
-渴	ke	жажда
-药店	yaodian	аптека
-土豆	tudou	карто́фель
-午饭	wufan	ленч
-盒子	hezi	коробка
-杯子	beizi	Чаша
-盘子	panzi	блю́до
-幼儿园	youeryuan	де́тский са́дик
-米饭	mifan	рис
-出租车	chuzuche	такси́
-饺子	jiaozi	клёцка
-早餐	zaocan	за́втрак
-体温	tiwen	температу́ра тело
-巧克力	qiaokeli	шокола́д
-早饭	zaofan	за́втрак
-站台	zhantai	перрон
-裙子	qunzi	грани́ца
-学期	xueqi	те́рмин
-衬衫	chenshan	соро́чка
-处方	chufang	рецепт
-信用卡	xinyongka	креди́тка
-蛋糕	dangao	торт
-袜子	wazi	носки
-转弯	zhuanwan	враща́ть
-付款	fukuan	платёж
-发票	fapiao	счёт
-午餐	wucan	ленч
-药房	yaofang	диспансе́р
-停车	tingche	выпалывать
-字典	zidian	словарь
-班级	banji	класс
-准时	zhunshi	вовремя
-本子	benzi	тетрадь
-黄瓜	huanggua	огуре́ц
-果汁	guozhi	фрукто́вый сок
-西红柿	xihongshi	помидор
-十字路口	shizilukou	перекрёсток
-菜单	caidan	меню́
-救护车	jiuhuche	ско́рая по́мощь
-跑步	paobu	бе́гать
-俄语	eyu	ру́сский язы́к
-黑板	heiban	доска́
-停车场	tingchechang	автостоя́нка
-过道	guodao	коридо́р
-口罩	kouzhao	хирурги́ческая ма́ска
-加油站	jiayouzhan	бензозапра́вочная ста́нция
-钱包	qianbao	кошелёк
-勺子	shaozi	ло́жечка
-药片	yaopian	лепёшка
-橘子	juzi	мандари́н
-粉笔	fenbi	мел
-售货员	shouhuoyuan	продавец
-公共汽车	gonggongqiche	авто́бус
-晚点	wandian	опаздывать
-堵车	duche	про́бка
-单程	dancheng	конец
-红绿灯	honglvdeng	светофо́р
-找钱	zhaoqian	сдача
+因为	yinwei	потому что
+所以	suoyi	поэ́тому
+但是	danshi	но
+如果	ruguo	если
+可以	keyi	можно
+应该	yinggai	следует
+必须	bixu	до́лжен
+想	xiang	думать
+觉得	juede	счита́ть
+知道	zhidao	знать
+明白	mingbai	понимать
+什么	shenme	что
+哪里	nali	где
+为什么	weishenme	почему́
+请	qing	пожа́луйста
+谢谢	xiexie	спаси́бо
+对不起	duibuqi	извини́те
+天气	tianqi	пого́да
+家庭	jiating	семья́
+工作	gongzuo	рабо́та
+学习	xuexi	учиться
+爱好	aihao	хобби
+健康	jiankang	здоро́вье
+城市	chengshi	го́род
+旅行	lvxing	путеше́ствовать
+重要	zhongyao	важный
+可能	keneng	возможность
+意见	yijian	мне́ние
+经验	jingyan	о́пыт
+机会	jihui	возмо́жность
+决定	jueding	реше́ние
+计划	jihua	план
+同意	tongyi	согла́сие
+反对	fandui	возражать
+文化	wenhua	культура
+历史	lishi	исто́рия
+社会	shehui	о́бщество
+环境	huanjing	среда́
+发展	fazhan	разви́тие
+大使馆	dashiguan	посольство
+考试	kaoshi	экзамен
+申请	shenqing	заявле́ние
+翻译	fanyi	перевести́
+语法	yufa	грамма́тика
+签证	qianzheng	ви́за
+词汇	cihui	ле́ксика
+护照	huzhao	па́спорт
+机场	jichang	аэропо́рт
+行李	xingli	багаж
+海关	haiguan	таможня
+时间	shijian	время
+分钟	fenzhong	мину́та
+小时	xiaoshi	час
+回答	huida	ответ
+问题	wenti	вопро́с

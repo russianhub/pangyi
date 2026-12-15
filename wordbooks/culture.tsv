@@ -1,169 +1,101 @@
 # name: 俄罗斯社会与文化
-# category: 基础等级
+# category: 社会文化
 # description: 节日、艺术、习俗和社会生活里的词。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
-# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
+# 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
-中国	zhongguo	Китай
-国家	guojia	государство
-经济	jingji	эконо́мика
-人民	renmin	на́ция
-社会	shehui	о́бщество
-美国	meiguo	Соединённые Шта́ты
-请	qing	просить
 文化	wenhua	культура
 历史	lishi	исто́рия
-世界	shijie	мир
+社会	shehui	о́бщество
+艺术	yishu	иску́сство
+音乐	yinyue	музыка
+文学	wenxue	литерату́ра
+电影	dianying	фильм
+戏剧	xiju	дра́ма
+节日	jieri	пра́здник
+传统	chuantong	тради́ция
+宗教	zongjiao	религия
+教堂	jiaotang	костёл
+芭蕾	balei	балет
+博物馆	bowuguan	музе́й
+剧院	juyuan	здание
+诗歌	shige	поэ́зия
+小说	xiaoshuo	рома́н
+画家	huajia	художник-живописец
+作家	zuojia	писатель
+语言	yuyan	язык
+民族	minzu	национа́льность
+首都	shoudu	столи́ца
+俄罗斯	eluosi	Росси́я
+中国	zhongguo	Китай
+莫斯科	mosike	Москва́
+法国	faguo	Фра́нция
+德国	deguo	Германия
+英国	yingguo	Великобрита́ния
+美国	meiguo	Соединённые Шта́ты
 日本	riben	Япо́ния
-城市	chengshi	го́род
-政治	zhengzhi	политика
+印度	yindu	Индия
+意大利	yidali	Ита́лия
+西班牙	xibanya	Испа́ния
+宪法	xianfa	конститу́ция
 法律	falv	зако́н
 政府	zhengfu	правительство
-世纪	shiji	век
-民族	minzu	национа́льность
-大学	daxue	университе́т
-农业	nongye	агрикульту́ра
-旅游	lvyou	пое́здка
-选举	xuanju	выбирать
-战争	zhanzheng	война
-英国	yingguo	Великобрита́ния
-艺术	yishu	иску́сство
-公民	gongmin	гражданин
-新闻	xinwen	изве́стия
-农村	nongcun	дере́вня
-传统	chuantong	тради́ция
-法国	faguo	Фра́нция
-茶	cha	чай
-德国	deguo	Германия
-宪法	xianfa	конститу́ция
-自由	ziyou	свобода
-古代	gudai	древность
-权利	quanli	пра́во
-语言	yuyan	язык
-广场	guangchang	площадь
-体育	tiyu	физи́ческая культу́ра
-文学	wenxue	литерату́ра
 总统	zongtong	президе́нт
+自由	ziyou	свобода
+权利	quanli	пра́во
+公民	gongmin	гражданин
+政治	zhengzhi	политика
+国家	guojia	государство
+人民	renmin	на́ция
+世界	shijie	мир
+古代	gudai	древность
+广场	guangchang	площадь
+城市	chengshi	го́род
+农村	nongcun	дере́вня
+新闻	xinwen	изве́стия
+战争	zhanzheng	война
+和平	heping	ми́рный
+经济	jingji	эконо́мика
+农业	nongye	агрикульту́ра
+婚礼	hunli	сва́дьба
+生日	shengri	день рожде́ния
+礼物	liwu	дар
+宫殿	gongdian	дворе́ц
+公园	gongyuan	парк
+纪念碑	jinianbei	па́мятник
+舞蹈	wudao	танец
+民歌	minge	наро́дная пе́сня
+绘画	huihua	живопись
+国王	guowang	царь
+诗人	shiren	поэ́т
+报纸	baozhi	газе́та
 文明	wenming	культу́ра
-音乐	yinyue	музыка
-俄罗斯	eluosi	Росси́я
-宗教	zongjiao	религия
-小说	xiaoshuo	рома́н
-河流	heliu	река
-森林	senlin	лес
-电影	dianying	фильм
+哲学	zhexue	филосо́фия
 平等	pingdeng	ра́венство
 文物	wenwu	культурные ценности
 习惯	xiguan	обычай
-意大利	yidali	Ита́лия
-哲学	zhexue	филосо́фия
-雪	xue	снег
-首都	shoudu	столи́ца
-客人	keren	гость
-作家	zuojia	писатель
-国王	guowang	царь
-博物馆	bowuguan	музе́й
 文艺	wenyi	искусство
-西班牙	xibanya	Испа́ния
-诗人	shiren	поэ́т
-报纸	baozhi	газе́та
-胡秉宸	hubingchen	Ху Бинчэнь (литературный герой)
-文化大革命	wenhuadageming	Вели́кая пролета́рская культу́рная револю́ция
-李高成	ligaocheng	Ли Гаочэн (литературный герой)
-武林	wulin	мир боевых искусств
-戏剧	xiju	дра́ма
-宫殿	gongdian	дворе́ц
-节日	jieri	пра́здник
-义务	yiwu	обяза́тельство
-舞蹈	wudao	танец
-沿革	yange	история развития
-翻译	fanyi	перевести́
-画家	huajia	художник-живописец
-绘画	huihua	живопись
-莫斯科	mosike	Москва́
 美术	meishu	изобрази́тельное иску́сство
-波兰	bolan	По́льша
-诗歌	shige	поэ́зия
-图书馆	tushuguan	библиоте́ка
-友谊	youyi	компа́ния
-湖广	huguang	Хугуан (историческая провинция)
-教堂	jiaotang	костёл
-文理学院	wenlixueyuan	колледж искусств и наук
-春节	chunjie	Праздник весны
 戏曲	xiqu	традиционная опера
-移民	yimin	иммигри́ровать
-冬天	dongtian	зима́
 乐器	yueqi	музыка́льный инструме́нт
-书法	shufa	исторических
-礼物	liwu	дар
-代表作	daibiaozuo	искусства
 礼仪	liyi	обы́чай
-谢谢	xiexie	благодари́ть
-对不起	duibuqi	извините
-生日	shengri	день рожде́ния
-哲学家	zhexuejia	философ
-婚礼	hunli	сва́дьба
-面包	mianbao	хлеб
-史学	shixue	историогра́фия
-外国人	waiguoren	инозе́мец
-文革	wenge	Вели́кая пролета́рская культу́рная револю́ция
-乌克兰	wukelan	Украи́на
-导游	daoyou	гид
-城堡	chengbao	бастион
-剧场	juchang	теа́тр
-武术	wushu	боево́е иску́сство
-新年	xinnian	Новый год
-女王	nvwang	владычица
 礼貌	limao	вежливость
-烹调	pengtiao	искусство
-采矿	caikuang	добы́ча
-民歌	minge	наро́дная пе́сня
-娴熟	xianshu	искусством
-历史学家	lishixuejia	исто́рик
-握手	woshou	рука
-艺术品	yishupin	искусства
-假日	jiari	пра́здник
-文学史	wenxueshi	история
-晶体管	jingtiguan	транзи́стор
-芭蕾	balei	балет
-猎物	liewu	добы́ча
 葬礼	zangli	по́хороны
 白夜	baiye	бе́лая ночь
-哲理	zheli	филосо́фия
-礼节	lijie	обы́чай
-纪念碑	jinianbei	па́мятник
-音乐家	yinyuejia	музыка́нт
-助长	zhuzhang	искусственно
-美术史	meishushi	искусства
-礼乐	liyue	музыка
-史学家	shixuejia	историк
-节假日	jiejiari	госуда́рственный пра́здник
-东正教	dongzhengjiao	Восто́чная Правосла́вная Це́рковь
-制胜	zhisheng	искусства
-历史学	lishixue	исто́рия
-游艺	youyi	искусство
-跌宕	diedang	музыки
-音律	yinlv	музыка
-元宵	yuanxiao	пра́здник фонаре́й
-工艺美术	gongyimeishu	искусство
-圣诞节	shengdanjie	Рождество́ Христо́во
-史家	shijia	исто́рик
-采矿业	caikuangye	добы́ча
-礼数	lishu	обы́чай
-人工智能	rengongzhineng	иску́сственный интелле́кт
-元宵节	yuanxiaojie	пра́здник фонаре́й
-国教	guojiao	государственная религия
-舞曲	wuqu	танцевальная музыка
-中秋节	zhongqiujie	пра́здник середи́ны о́сени
-音韵	yinyun	музыка
-盐业	yanye	добыча
-才艺	caiyi	искусство
-干杯	ganbei	бу́дем здоро́вы
-接吻	jiewen	поцелу́й
-艺术馆	yishuguan	искусства
-医书	yishu	литература
-畸变	jibian	дисто́рсия
-料事如神	liaoshirushen	необычайно
 伏特加	futejia	во́дка
+春节	chunjie	Праздник весны
+新年	xinnian	Новый год
+圣诞节	shengdanjie	Рождество́ Христо́во
+东正教	dongzhengjiao	Восто́чная Правосла́вная Це́рковь
+波兰	bolan	По́льша
+乌克兰	wukelan	Украи́на
+韩国	hanguo	Ю́жная Коре́я
+元宵	yuanxiao	пра́здник фонаре́й
+元宵节	yuanxiaojie	пра́здник фонаре́й
+中秋节	zhongqiujie	пра́здник середи́ны о́сени
 祝酒	zhujiu	поднять
+哲学家	zhexuejia	философ
+外国人	waiguoren	инозе́мец
+城堡	chengbao	бастион
+剧场	juchang	теа́тр

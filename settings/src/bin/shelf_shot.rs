@@ -19,7 +19,7 @@ fn main() {
     let ui = MainWindow::new().expect("界面");
     light(&ui);
     ui.set_page(4);
-    ui.window().set_size(slint::LogicalSize::new(1080.0, 1760.0));
+    ui.window().set_size(slint::LogicalSize::new(1080.0, 2200.0));
     ui.show().expect("打开窗口");
 
     // 窗口显示之后才有 OpenGL 画布。在事件循环里等第一帧，再连续截四张。

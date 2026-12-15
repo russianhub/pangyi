@@ -1,131 +1,82 @@
 # name: 基础俄语 A2
 # category: 基础等级
-# description: 天气、出行、购物和把句子连起来的词。
+# description: 描述人、事物和动作的常用词。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
-# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
+# 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
-天气	tianqi	пого́да
-雨	yu	дождь
-冷	leng	холодный
-热	re	горячий
-医院	yiyuan	больница
-医生	yisheng	врач
-药	yao	лекарство
-病	bing	болезнь
-车站	chezhan	авто́бусная остано́вка
-火车	huoche	по́езд
-飞机	feiji	самолёт
-出租车	chuzuche	такси́
-地图	ditu	ка́рта
 左边	zuobian	ле́вая сторона́
 右边	youbian	пра́вый
-超市	chaoshi	магази́н
-商店	shangdian	магази́н
-钱	qian	деньги
-便宜	pianyi	дешёвый
-贵	gui	дорого́й
-衣服	yifu	оде́жда
-鞋	xie	обувь
-红色	hongse	кра́сный
-蓝色	lanse	си́ний
-白色	baise	бе́лый цвет
-黑色	heise	чёрный
-星期	xingqi	неделя
-小时	xiaoshi	час
-分钟	fenzhong	мину́та
-起床	qichuang	вставать с постели
-睡觉	shuijiao	спать
-洗澡	xizao	купа́ние
-电话	dianhua	телефон
-手机	shouji	мобильный телефон
-帮助	bangzhu	помощь
-问题	wenti	вопро́с
-明白	mingbai	понимать
-慢	man	медленный
-快	kuai	быстрый
-一起	yiqi	вместе
-因为	yinwei	потому что
-所以	suoyi	поэ́тому
-但是	danshi	но
-可以	keyi	можно
-需要	xuyao	ну́жно
-想	xiang	думать
-觉得	juede	счита́ть
-看	kan	смотреть
-听	ting	слу́шать
-说	shuo	говорить
-读	du	читать
-写	xie	писать
-买	mai	покупать
-卖	mai	продавать
-开	kai	открыва́ть
 关	guan	закрывать
-新	xin	новый
 旧	jiu	старый
-多	duo	много
-少	shao	ма́ло
+居	ji	жить
+呈	cheng	представлять
 行为	xingwei	поведение
 结束	jieshu	заканчивать
 只见	zhijian	видно только
+算	suan	считать
+战	zhan	воевать
 人数	renshu	численность людей
-回答	huida	ответ
+家庭	jiating	семья́
+靠	kao	прислоняться
 那样	nayang	такой
 应用	yingyong	применять
-台湾	taiwan	Тайвань
 容易	rongyi	легко
 长期	changqi	длительный
 调整	tiaozheng	регулировать
-并且	bingqie	к тому же
-自由	ziyou	свобода
+并且	bingqie	и
+现	xian	появляться
+率	shuai	скорость
 拥有	yongyou	обладать
 附近	fujin	поблизости
 一天	yitian	один день
+跳	tiao	прыгать
 清楚	qingchu	ясный
-古代	gudai	древность
-三个	sange	три (штуки)
+惊	jing	пугать
+搞	gao	делать
+三个	sange	три
+冲	chong	бросаться
+网络	wangluo	сеть
 利益	liyi	преимущество
 很大	henda	очень большой
+掉	diao	падать
 不少	bushao	немало
-出口	chukou	вывоз
+立	li	стоять
+承	cheng	принимать
+收	shou	получать
 动物	dongwu	животное
 脸上	lianshang	на лице
 用于	yongyu	использоваться для
 展开	zhankai	разворачивать
 通常	tongchang	обычно
-方向	fangxiang	направление
 导弹	daodan	ракета
+供	gong	поставлять
 特色	tese	особенность
 完善	wanshan	совершенный
 地理	dili	география
 功能	gongneng	функция
 巨大	juda	огромный
+质量	zhiliang	ма́сса
+活	huo	жить
 监督	jiandu	контроль
 一年	yinian	один год
-考试	kaoshi	экзамен
 除了	chule	кроме
 从而	conger	тем самым
 努力	nuli	стараться
-二人	erren	двое (людей)
-银行	yinhang	банк
-语言	yuyan	язык
-当年	dangnian	в те годы
+二人	erren	двое
+当年	dangnian	тогда
 以下	yixia	ниже
-恢复	huifu	реставрация
 离开	likai	уходить
+恢复	huifu	реставрация
 某些	mouxie	некоторые
 万元	wanyuan	десять тысяч юаней
 经营	jingying	заниматься бизнесом
-解释	jieshi	интерпретация
 男人	nanren	мужчина
 减少	jianshao	уменьшать
-考生	kaosheng	экзаменуемый
 多种	duozhong	многообразный
-经常	jingchang	часто
 各地	gedi	повсюду
 真是	zhenshi	действительно
 心想	xinxiang	подумать про себя
-全市	quanshi	весь город
 两种	liangzhong	два вида
 一边	yibian	одна сторона
 一块	yikuai	вместе
@@ -134,18 +85,14 @@
 一片	yipian	один кусок
 数量	shuliang	количество
 属于	shuyu	принадлежать
-也许	yexu	может быть
 还要	haiyao	ещё нужно
-相信	xiangxin	верить
 投入	touru	вкладывать
 一面	yimian	одна сторона
 看着	kanzhe	смотреть на
 手中	shouzhong	в руках
 心理	xinli	психология
-女儿	nver	дочь
 图片	tupian	картинка
 促进	cujin	содействовать
-教师	jiaoshi	учитель
 较大	jiaoda	сравнительно большой
 每个	meige	каждый
 食品	shipin	пища
@@ -154,25 +101,21 @@
 西方	xifang	запад
 导致	daozhi	приводить к
 对方	duifang	другая сторона
-讨论	taolun	обсуждать
 即使	jishi	даже если
+证明	zhengming	доказывать
 制造	zhizao	изготовлять
 构成	goucheng	структура
 院长	yuanzhang	директор
-错误	cuowu	ошибка
 创作	chuangzuo	создавать
 商业	shangye	торговля
 真的	zhende	действительно
-天下	tianxia	весь мир
 贸易	maoyi	торговля
+天下	tianxia	весь мир
 不得	bude	нельзя
-例如	liru	например
 财政	caizheng	финансы
 肯定	kending	уверенно
 一件	yijian	одна вещь
-音乐	yinyue	музыка
 难道	nandao	неужели
-正确	zhengque	правильный
 以为	yiwei	думать
 复杂	fuza	сложный
 回到	huidao	вернуться к
@@ -180,9 +123,7 @@
 总是	zongshi	всегда
 弟子	dizi	ученик
 重视	zhongshi	придавать значение
-最终	zuizhong	в конечном счёте
-毕业	biye	оканчивать учебное заведение
-宗教	zongjiao	религия
+最终	zuizhong	окончательный
 她们	tamen	они
 各国	geguo	разные страны
 南北	nanbei	север и юг
@@ -190,25 +131,21 @@
 就业	jiuye	трудоустройство
 明确	mingque	ясный
 优势	youshi	превосходство
-一场	yichang	матче
-晚上	wanshang	вечер
+一场	yichang	один
 特征	tezheng	особенность
 高级	gaoji	высокого уровня
+难以	nanyi	трудно
 周围	zhouwei	вокруг
-难以	nanyi	трудно (сделать)
 本报	benbao	наша газета
-一张	yizhang	один лист (бумаги)
+一张	yizhang	один лист
 部长	buzhang	министр
 三年	sannian	три года
-蒙古	menggu	Монголия
 比如	biru	например
-程序	chengxu	программа (компьютерная)
+程序	chengxu	программа
 加上	jiashang	плюс
 父母	fumu	родители
-一中	yizhong	средняя школа №1
 适当	shidang	подходящий
 研制	yanzhi	разрабатывать и производить
-省级	shengji	провинциального уровня
 类似	leisi	похожий
 空间	kongjian	пространство
 西部	xibu	западная часть
@@ -221,17 +158,14 @@
 一家	yijia	одна семья
 一致	yizhi	единодушный
 既然	jiran	раз уж
-长安	changan	Чанъань (древняя столица)
 一步	yibu	один шаг
-宜昌	yichang	город Ичан
 观点	guandian	точка зрения
 中部	zhongbu	центральная часть
 听到	tingdao	услышать
-全球	quanqiu	весь мир
 条例	tiaoli	постановление
+全球	quanqiu	весь мир
 进步	jinbu	прогресс
 绝对	juedui	абсолютный
-优秀	youxiu	выдающийся
 审议	shenyi	рассматривать
 计算	jisuan	вычислять
 关注	guanzhu	уделять внимание
@@ -241,18 +175,13 @@
 常常	changchang	часто
 遇到	yudao	встречать
 公开	gongkai	открытый
-武昌	wuchang	Учан (район Уханя)
 强烈	qianglie	сильный
-太阳	taiyang	Солнце
-正在	zhengzai	как раз
 很快	henkuai	очень быстро
 不好	buhao	плохо
 万吨	wandun	десять тысяч тонн
 森林	senlin	лес
-闯王	chuangwang	Чуанван (Ли Цзычэн)
 千米	qianmi	километр
 破坏	pohuai	разрушать
-江南	jiangnan	Цзяннань (южнее Янцзы)
 无论	wulun	независимо от
 进去	jinqu	войти внутрь
 地上	dishang	на земле
@@ -260,27 +189,21 @@
 纺织	fangzhi	прядение и ткачество
 意识	yishi	сознание
 解放	jiefang	освобождение
-电视	dianshi	телевидение
-第三	disan	третий
 制作	zhizuo	изготавливать
 各项	gexiang	все пункты
 紧张	jinzhang	напряжение
-一把	yiba	один (о предмете с ручкой)
+一把	yiba	один
 年底	niandi	конец года
-文物	wenwu	культурные ценности
 宣传	xuanchuan	пропаганда
 日常	richang	повседневный
-一名	yiming	один (о человеке)
-高中	gaozhong	старшая школа
+一名	yiming	один
 令人	lingren	вызывать у людей
-昨天	zuotian	вчера
 生于	shengyu	родился в
 持续	chixu	продолжаться
 数字	shuzi	цифра
 似的	shide	как будто
 来看	laikan	судя по
-空中	kongzhong	в воздухе
-习惯	xiguan	обычай
+空中	kongzhong	небо
 刚刚	ganggang	только что
 手里	shouli	в руках
 任免	renmian	назначение и увольнение
@@ -295,15 +218,13 @@
 一批	yipi	партия
 多数	duoshu	большинство
 唯一	weiyi	единственный
-尚书	shangshu	министр (ист.)
-充满	chongman	полный чего-либо
+尚书	shangshu	министр
 降低	jiangdi	снижать
+充满	chongman	полный чего-либо
 慢慢	manman	медленно
-北平	beiping	Бэйпин (старое название Пекина)
 老板	laoban	хозяин
 校名	xiaoming	название школы
 山地	shandi	горная местность
-美军	meijun	армия США
 咨询	zixun	консультация
 五年	wunian	пять лет
 判断	panduan	судить
@@ -311,16 +232,12 @@
 配合	peihe	взаимодействовать
 文件	wenjian	документ
 加以	jiayi	применить
-丈夫	zhangfu	муж
-购买	goumai	покупать
 公共	gonggong	общественный
 素质	suzhi	качества
 改善	gaishan	улучшать
 一带	yidai	район
 改为	gaiwei	изменить на
 爆发	baofa	вспыхнуть
-飞行	feixing	авиация
-大明	daming	Великая Мин (династия)
 缺乏	quefa	не хватать
 成分	chengfen	состав
 伟大	weida	величие
@@ -328,8 +245,8 @@
 闭会	bihui	закрыть заседание
 几年	jinian	несколько лет
 最早	zuizao	самый ранний
-本人	benren	я сам
 面临	mianlin	стоять перед чем-либо
+本人	benren	я сам
 流通	liutong	обращаться
 交易	jiaoyi	сделка
 事物	shiwu	вещь
@@ -358,227 +275,13 @@
 主人	zhuren	владелец
 点头	diantou	кивок
 放心	fangxin	не беспокоиться
-北方	beifang	северный
 厉害	lihai	сильный
+北方	beifang	северный
 太监	taijian	евнух
 停止	tingzhi	останавливать
 强大	qiangda	мощный
-街道	jiedao	улица (уличный)
 高校	gaoxiao	вузы
+街道	jiedao	улица
 模式	moshi	модель
-性能	xingneng	свойство
 演习	yanxi	учения
-感情	ganqing	чувство
-审判	shenpan	судить
-维持	weichi	поддерживать
-太庙	taimiao	Императорский храм предков
-尚未	shangwei	ещё не
-已有	yiyou	уже имеется
-适合	shihe	подходить
-一页	yiye	одна страница
-整体	zhengti	целое
-四川	sichuan	провинция Сычуань
-门外	menwai	за дверью
-巴黎	bali	Париж
-江陵	jiangling	Цзянлин (город)
-早期	zaoqi	ранний период
-员工	yuangong	сотрудник
-成熟	chengshu	зрелый
-几句	jiju	несколько фраз
-涉及	sheji	касаться
-两年	liangnian	два года
-国防	guofang	оборона страны
-方便	fangbian	удобный
-不在	buzai	отсутствие
-突破	tupo	прорыв
-建造	jianzao	строить
-一份	yifen	одна порция
-康熙	kangxi	Канси (девиз правления)
-两位	liangwei	двое (уважительно)
-心情	xinqing	настроение
-回头	huitou	обернуться
-十年	shinian	десять лет
-县级	xianji	уездного уровня
-依然	yiran	по-прежнему
-微笑	weixiao	улыбаться
-标志	biaozhi	знак
-战士	zhanshi	воин
-十堰	shiyan	Шиянь (город)
-新型	xinxing	новый тип
-拒绝	jujue	отказывать
-合同	hetong	договор
-高考	gaokao	вступительные экзамены в вуз
-崇祯	chongzhen	Чунчжэнь (девиз правления)
-明清	mingqing	эпохи Мин и Цин
-一番	yifan	раз
-平时	pingshi	обычно
-简称	jiancheng	сокращённо называться
-公主	gongzhu	принцесса
-加速	jiasu	ускорять
-市民	shimin	горожанин
-发行	faxing	выпускать
-接近	jiejin	близость
-一生	yisheng	вся жизнь
-使得	shide	заставлять
-加快	jiakuai	ускорять
-记录	jilu	рекорд
-右手	youshou	правая рука
-客人	keren	гость
-给予	jiyu	давать
-学科	xueke	наука
-典型	dianxing	пример
-害怕	haipa	бояться
-补充	buchong	дополнительный
-运行	yunxing	курсировать
-日军	rijun	японская армия
-目光	muguang	взгляд
-食物	shiwu	пища
-动力	dongli	энергетический
-占领	zhanling	оккупировать
-防止	fangzhi	предотвратить
-作家	zuojia	писатель
-动作	dongzuo	движение
-原种	yuanzhong	исходная порода
-江苏	jiangsu	провинция Цзянсу
-死亡	siwang	смерть
-同一	tongyi	один и тот же
-观察	guancha	наблюдать
-吸引	xiyin	привлекать
-所说	suoshuo	сказанное
-手术	shoushu	операция
-道理	daoli	принцип
-相似	xiangsi	похожий
-大桥	daqiao	большой мост
-极为	jiwei	чрезвычайно
-很少	henshao	очень мало
-引用	yinyong	цитата
-关心	guanxin	заботиться
-转身	zhuanshen	повернуться
-两者	liangzhe	оба
-水产	shuichan	продукты моря
-一大	yida	огромный
-允许	yunxu	разрешать
-资产	zichan	имущество
-赶快	gankuai	быстро
-黄河	huanghe	река Хуанхэ
-春秋	chunqiu	весна и осень
-值得	zhide	стоить (того)
-真实	zhenshi	настоящий
-吩咐	fenfu	велеть
-学术	xueshu	наука
-品牌	pinpai	бренд
-交给	jiaogei	передать
-回家	huijia	возвращаться домой
-色彩	secai	цвет
-放弃	fangqi	отказаться
-此事	cishi	это дело
-万亩	wanmu	десять тысяч му
-同年	tongnian	в том же году
-打算	dasuan	намерение
-依靠	yikao	опираться
-适用	shiyong	применимый
-云南	yunnan	провинция Юньнань
-中共	zhonggong	Коммунистическая партия Китая
-个别	gebie	отдельный
-仿佛	fangfu	словно
-永乐	yongle	Юнлэ (девиз правления)
-到达	daoda	прибывать
-颜色	yanse	цвет
-三峡	sanxia	Три ущелья
-投降	touxiang	капитуляция
-第四	disi	четвёртый
-陕西	shanxi	провинция Шэньси
-访问	fangwen	посещать
-一股	yigu	один поток
-吃饭	chifan	есть
-消失	xiaoshi	исчезать
-追求	zhuiqiu	стремиться
-取消	quxiao	ликвидировать
-人均	renjun	на душу населения
-合法	hefa	легальный
-本次	benci	данный раз
-用来	yonglai	использоваться для
-风味	fengwei	вкус
-浙江	zhejiang	провинция Чжэцзян
-犯罪	fanzui	преступление
-午门	wumen	ворота Умэнь
-表达	biaoda	выражать
-家长	jiazhang	родители
-等待	dengdai	ожидание (действие)
-通信	tongxin	переписка
-仔细	zixi	внимательный
-八年	banian	восемь лет
-鱼类	yulei	рыбы (класс)
-听取	tingqu	выслушивать
-一部	yibu	одно (произведение)
-风景	fengjing	пейзаж
-将领	jiangling	генералитет
-衙门	yamen	ямэнь
-批评	piping	критиковать
-结婚	jiehun	жениться
-正义	zhengyi	справедливость
-门前	menqian	перед дверью
-前进	qianjin	продвигаться вперёд
-决策	juece	решение
-顺利	shunli	благополучно
-礼部	libu	Министерство церемоний
-秩序	zhixu	порядок
-广告	guanggao	реклама
-一路	yilu	всю дорогу
-当选	dangxuan	быть избранным
-航线	hangxian	маршрут
-一项	yixiang	один пункт
-未必	weibi	вряд ли
-黄冈	huanggang	Хуанган
-最新	zuixin	новейший
-得名	deming	получить название
-不用	buyong	не нужно
-商人	shangren	торговец
-有限	youxian	ограниченный
-中原	zhongyuan	Чжунъюань (Срединная равнина)
-大清	daqing	империя Цин
-各部	gebu	все ведомства
-味道	weidao	вкус
-想着	xiangzhe	думать о
-公安	gongan	общественная безопасность
-好吃	haochi	вкусный
-省内	shengnei	в пределах провинции
-流动	liudong	течь
-一招	yizhao	один приём
-成都	chengdu	Чэнду
-暂时	zanshi	временно
-皮肤	pifu	кожа
-一层	yiceng	один слой
-县长	xianzhang	глава уезда
-执政	zhizheng	находиться у власти
-对付	duifu	справляться
-江湖	jianghu	цзянху
-姐姐	jiejie	старшая сестра
-出身	chushen	происхождение
-冲突	chongtu	конфликт
-骑兵	qibing	кавалерия
-黄石	huangshi	Хуанши
-政协	zhengxie	Народный политический консультативный совет
-读者	duzhe	читатель
-工艺	gongyi	технология
-污染	wuran	загрязнение
-身份	shenfen	идентичность
-声明	shengming	заявление
-纪念	jinian	память
-这话	zhehua	эти слова
-现有	xianyou	имеющийся ныне
-养殖	yangzhi	культивирование
-海外	haiwai	заграница
-地震	dizhen	землетрясение
-四年	sinian	четыре года
-探索	tansuo	поиск
-富有	fuyou	богатый
-函数	hanshu	функция
-主力	zhuli	главные силы
-即将	jijiang	вскоре
-学会	xuehui	научиться
-要素	yaosu	элемент
-俄国	eguo	Россия
-呼吸	huxi	дыхание
-供应	gongying	снабжать
-建有	jianyou	сооружён
+性能	xingneng	свойство

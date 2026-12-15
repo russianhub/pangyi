@@ -3,7 +3,7 @@
 # description: 数字、星期和一天里的时间。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
-# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
+# 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
 零	ling	ноль
 一	yi	один
@@ -34,7 +34,7 @@
 晚上	wanshang	вечер
 年	nian	год
 月	yue	ме́сяц
-日	ri	день (светлое время суток)
+日	ri	день
 星期	xingqi	неделя
 现在	xianzai	сейча́с
 时间	shijian	время
@@ -46,47 +46,33 @@
 星期六	xingqiliu	суббота
 星期日	xingqiri	воскресе́нье
 点钟	dianzhong	в час
-号	hao	номер
 两	liang	два
 一些	yixie	немного
-元	yuan	юань (денежная единица Китая)
-次	ci	раз
 第一	diyi	первый
-公里	gongli	километр
 每年	meinian	ежегодно
 第二	dier	второй
-双	shuang	пара
 去年	qunian	про́шлом год
 每天	meitian	ежедневно
 第三	disan	третий
 一半	yiban	пол
-亿	yi	сто миллионов
-夏天	xiatian	ле́то
-年龄	nianling	во́зраст
-公斤	gongjin	кило́
 第四	disi	четвёртый
 上午	shangwu	у́тро
 十五	shiwu	пятнадцать
-刻	ke	четверть часа
+刻	ke	резать
 十三	shisan	трина́дцать
 夜里	yeli	ночью
-春天	chuntian	весна́
 三月	sanyue	март
 二十	ershi	двадцать
 十二	shier	двенадцать
 每月	meiyue	каждый месяц
 十八	shiba	восемнадцать
 四月	siyue	апрель
-冬天	dongtian	зима́
 二月	eryue	февраль
 十月	shiyue	октябрь
-生日	shengri	день рожде́ния
 九月	jiuyue	сентя́брь
 七月	qiyue	ию́ль
 六月	liuyue	ию́нь
 三十	sanshi	тридцать
-斤	jin	ка́тти
-秋天	qiutian	о́сень
 五十	wushi	пятьдесят
 周末	zhoumo	суббо́та и воскресе́нье
 一月	yiyue	январь

@@ -3,94 +3,85 @@
 # description: 看房、签约和屋子里的东西。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
-# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
+# 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
 房子	fangzi	дом
 房间	fangjian	ко́мната
 公寓	gongyu	кварти́ра
+住宅	zhuzhai	квартира
 房东	fangdong	арендода́тель
+房客	fangke	жилец
 房租	fangzu	аре́ндная пла́та
 押金	yajin	зало́г
 合同	hetong	договор
 钥匙	yaoshi	ключ
 家具	jiaju	ме́бель
 床	chuang	кровать
-桌子	zhuozi	стол (предмет мебели)
+桌子	zhuozi	стол
 椅子	yizi	стул
+沙发	shafa	дива́н
+衣柜	yigui	шкаф
 厨房	chufang	кухня
 卫生间	weishengjian	ва́нная
+浴室	yushi	ва́нная ко́мната
+厕所	cesuo	туале́т
+卧室	woshi	спа́льня
+阳台	yangtai	балко́н
 窗户	chuanghu	окно́
+门	men	дверь
 电梯	dianti	лифт
+楼梯	louti	лестница
 楼层	louceng	эта́ж
 地址	dizhi	адрес
 邻居	linju	сосе́д
 暖气	nuanqi	отопле́ние
 空调	kongtiao	кондиционе́р
-修理	xiuli	ремо́нт
-阳台	yangtai	балко́н
-门	men	дверь
-住	zhu	жить
-水	shui	вода
-面积	mianji	край
-理论	lilun	аргументированно
-电	dian	электричество
-楼	lou	этаж
-层	ceng	слой
-修	xiu	декорировать
-墙	qiang	забор
-坏	huai	плохой
-亮	liang	светлый
-门外	menwai	за дверью
-门口	menkou	дверно́й проём
-灯	deng	лампа
-暗	an	тёмный
-门前	menqian	перед дверью
-搬	ban	переносить
-院子	yuanzi	двор
-住房	zhufang	жильё
-门户	menhu	дверь
-床上	chuangshang	на кровати
-平方米	pingfangmi	квадратный метр
-屋里	wuli	в комнате
-干净	ganjing	чи́стить
-窗	chuang	окно
-锁	suo	замок
-花园	huayuan	парк
-一间	yijian	одна комната
-住宅	zhuzhai	квартира
-窗口	chuangkou	окно
-菜系	caixi	ку́хня
-做饭	zuofan	гото́вить
-脏	zang	грязно
-沙发	shafa	дива́н
-带上	daishang	дверь
-地板	diban	диал
-楼梯	louti	лестница
-卧室	woshi	спа́льня
-热水	reshui	Жэшуй
-装修	zhuangxiu	двери
 冰箱	bingxiang	холоди́льник
-租地	zudi	аренда
-苍蝇	cangying	ко́мнатная му́ха
-冷水	lengshui	вода
-窗子	chuangzi	окно
-应选	yingxuan	аттестованных
-煤气	meiqi	светильный газ
-柜子	guizi	комод
 洗衣机	xiyiji	стира́льная маши́на
-门缝	menfeng	двери
-佃户	dianhu	арендатор
-租佃	zudian	аренду
-租用	zuyong	арендовать
+灯	deng	лампа
+修理	xiuli	ремо́нт
+住房	zhufang	жильё
+锁	suo	замок
+柜子	guizi	комод
 天花板	tianhuaban	потоло́к
-常温	changwen	ко́мнатная температу́ра
-浴室	yushi	ва́нная ко́мната
-撒娇	sajiao	избалованность
-门子	menzi	дверь
-室温	shiwen	ко́мнатная температу́ра
-休息室	xiuxishi	комната
 床铺	chuangpu	кровать
 居所	jusuo	жильё
-手术室	shoushushi	комната
-空位	kongwei	ко́мната
-押租	yazu	аренде
+电	dian	электричество
+水	shui	вода
+楼	lou	этаж
+地板	diban	настил
+车库	cheku	гара́ж
+煤气	meiqi	светильный газ
+院子	yuanzi	двор
+枕头	zhentou	поду́шка
+床单	chuangdan	простыня́
+毛巾	maojin	полоте́нце
+书架	shujia	кни́жная по́лка
+地毯	ditan	ковёр
+台灯	taideng	лампа
+单人床	danrenchuang	кровать
+双层床	shuangcengchuang	двухъярусная крова́ть
+升降机	shengjiangji	лифт
+面巾	mianjin	полотенце
+邻人	linren	сосед
+车房	chefang	гараж
+门把手	menbashou	дверна́я ру́чка
+睡袋	shuidai	спа́льный мешо́к
+采暖	cainuan	отопление
+梯子	tizi	лестница
+桌灯	zhuodeng	лампа
+住客	zhuke	жилец
+包租	baozu	арендовать
+租用	zuyong	арендовать
+窗子	chuangzi	окно
+窗口	chuangkou	окно
+坐垫	zuodian	подушка
+邻家	linjia	сосед
+独院	duyuan	двор
+床罩	chuangzhao	кровати
+玻璃	boli	стекло
+茶几	chaji	столик
+餐桌	canzhuo	обеденный стол
+肥皂	feizao	мы́ло
+牙刷	yashua	зубна́я щётка
+牙膏	yagao	зубна́я па́ста

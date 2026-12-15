@@ -3,7 +3,7 @@
 # description: 机场、车站和路上会用到的词。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》或《走进俄罗斯》的词表、释义或课次。
-# 俄语取自 data/gloss-overrides.tsv、词典里 manual / rw / pint 等义项，以及 dictionaries/ 里的项目词表。见 NOTICE.md。
+# 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
 登机口	dengjikou	выход на посадку
 登机牌	dengjipai	посадочный талон
@@ -40,56 +40,31 @@
 自行车	zixingche	велосипед
 红绿灯	honglvdeng	светофо́р
 堵车	duche	про́бка
-快	kuai	быстрый
-西	xi	запад
+左	zuo	левый
+右	you	правый
 东	dong	восток
+西	xi	запад
+南	na	юг
 北	bei	север
 近	jin	близко
-旅游	lvyou	пое́здка
-直	zhi	прямой
 远	yuan	далеко
+直	zhi	прямой
 公里	gongli	километр
-左	zuo	левый
 铁路	tielu	дорога
-右	you	правый (относится только к направлению)
 公路	gonglu	автодоро́га
-小时	xiaoshi	час
-训练	xunlian	поезд
-分钟	fenzhong	мину́та
-航空	hangkong	авиа́ция
 道路	daolu	доро́га
 路线	luxian	путь
+航空	hangkong	авиа́ция
 飞行	feixing	авиация
-故道	gudao	дорога
 出发	chufa	отпра́виться
-地址	dizhi	адрес
 到达	daoda	прибывать
 港口	gangkou	порт
-途径	tujing	дорога
-慢	man	медленный
 码头	matou	при́стань
-轨道	guidao	орби́та
-平面	pingmian	самолёт
 列车	lieche	поезд
-初级	chuji	инстанция
-边境	bianjing	граница
-层次	cengci	инстанция
-万平方公里	wanpingfanggongli	десять тысяч квадратных километров
-警察	jingcha	поли́ция
-客运	keyun	пассажирские перевозки
 旅客	lvke	пассажир
 航班	hangban	авиарейс
-电视台	dianshitai	телевизио́нная ста́нция
-隧道	suidao	тонне́ль
-途中	tuzhong	доро́ге
-窗口	chuangkou	окно
-旅行	lvxing	путеше́ствовать
 火车站	huochezhan	вокза́л
-中路	zhonglu	дороги
-座位	zuowei	вагоне
-提取	tiqu	багаж
-拦住	lanzhu	дорогу
-水电站	shuidianzhan	гидроэлектростанция
+旅行	lvxing	путеше́ствовать
 海关	haiguan	таможня
 导航	daohang	навигация
 车牌	chepai	автомоби́льный но́мер
@@ -97,89 +72,26 @@
 马路	malu	дорога
 门票	menpiao	билет
 机票	jipiao	авиабилет
-三军	sanjun	авиация
-空运	kongyun	авиатранспорт
-观光	guanguang	пое́здка
-跨越	kuayue	велосипе́д
 民航	minhang	гражда́нская авиа́ция
-核电站	hedianzhan	а́томная электроста́нция
-巡洋舰	xunyangjian	кре́йсер
-签证	qianzheng	ви́за
-铁道部	tiedaobu	дорог
-优雅	youya	Грейс
 海港	haigang	порт
-铺设	pushe	дорогу
-大路	dalu	дорога
-上路	shanglu	дорогу
-路旁	lupang	дороги
-共享单车	gongxiangdanche	ше́ринговый велосипе́д
-半路	banlu	полдороге
-开凿	kaizao	дорогу
-去路	qulu	дорога
-全集	quanji	авто́бус
 轮胎	luntai	автомоби́льная ши́на
-转弯	zhuanwan	враща́ть
-网约车	wangyueche	такси́ по приложе́нию
-遥感	yaogan	дистанционное зондирование Земли
-电站	dianzhan	электростанция
-朝鲜战争	chaoxianzhanzheng	Коре́йская война́
-朝鲜半岛	chaoxianbandao	Коре́йский полуо́стров
-停车	tingche	выпалывать
-客流	keliu	пассажиропоток
-通勤	tongqin	ежедне́вная доро́га на рабо́ту
-彩票	caipiao	лотере́йный биле́т
-护照	huzhao	па́спорт
-路途	lutu	дорога
-准时	zhunshi	вовремя
-斩断	zhanduan	дорогу
-电厂	dianchang	электростанция
-引路	yinlu	дорогу
-车道	chedao	дороги
-修道	xiudao	дорогу
 十字路口	shizilukou	перекрёсток
-救护车	jiuhuche	ско́рая по́мощь
-活该	huogai	дорога
 停车场	tingchechang	автостоя́нка
-工作站	gongzuozhan	рабо́чая ста́нция
-顺风	shunfeng	колесом дорога
-初等	chudeng	инстанция
 公车	gongche	авто́бус
-赛车	saiche	велосипед
 巴士	bashi	авто́бус
-过道	guodao	коридо́р
-转口	zhuankou	порт
 电车	dianche	троллейбус
 环线	huanxian	кольцева́я доро́га
-周游	zhouyou	пое́здка
-发电厂	fadianchang	электростанция
-行囊	xingnang	багаж
-行装	xingzhuang	багаж
-合格证	hegezheng	паспорт
-让路	ranglu	дорогу
-架次	jiaci	самолёто-вылет
-路基	luji	дороги
 加油站	jiayouzhan	бензозапра́вочная ста́нция
-入场券	ruchangquan	билет
-载客	zaike	пассажиров
 飞机场	feijichang	аэропо́рт
 出租汽车	chuzuqiche	такси́
-岔路	chalu	дороги
-风致	fengzhi	Грейс
-坦荡	tandang	дороге
-领路	linglu	дорогу
-弯路	wanlu	дорога
-食客	shike	ваго́н-рестора́н
-渡船	duchuan	паром
-呈报	chengbao	багаже
-探路	tanlu	дорогу
-重量级	zhongliangji	спорт
 火车票	huochepiao	билет
-坡道	podao	дорога
-车辙	chezhe	дорога
-航展	hangzhan	авиацио́нное шо́у
-发电站	fadianzhan	электростанция
-摆渡	baidu	паро́м
-缆车	lanche	канатная дорога
 公共汽车	gonggongqiche	авто́бус
 晚点	wandian	опаздывать
-单程	dancheng	конец
+渡船	duchuan	паром
+摆渡	baidu	паро́м
+缆车	lanche	канатная дорога
+共享单车	gongxiangdanche	ше́ринговый велосипе́д
+网约车	wangyueche	такси́ по приложе́нию
+隧道	suidao	тонне́ль
+签证	qianzheng	ви́за
+护照	huzhao	па́спорт
