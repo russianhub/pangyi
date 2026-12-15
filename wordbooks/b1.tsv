@@ -1,10 +1,89 @@
 # name: 基础俄语 B1
 # category: 基础等级
-# description: 看法、计划和学习工作里更抽象的词。
+# description: 稍抽象但仍常用的词。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》《走进俄罗斯》或《大学俄语》的词表、释义或课次。
 # 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
+解决	jiejue	реши́ть
+影响	yingxiang	влияние
+表达	biaoda	выражать
+通信	tongxin	переписка
+等待	dengdai	ожидание
+家长	jiazhang	родители
+仔细	zixi	внимательный
+批评	piping	критиковать
+结婚	jiehun	жениться
+正义	zhengyi	справедливость
+前进	qianjin	продвигаться вперёд
+决策	juece	решение
+顺利	shunli	благополучно
+秩序	zhixu	порядок
+广告	guanggao	реклама
+暂时	zanshi	временно
+商人	shangren	торговец
+味道	weidao	вкус
+风景	fengjing	пейзаж
+读者	duzhe	читатель
+污染	wuran	загрязнение
+地震	dizhen	землетрясение
+探索	tansuo	поиск
+呼吸	huxi	дыхание
+供应	gongying	снабжать
+爱情	aiqing	любовь
+禁止	jinzhi	запрещать
+友好	youhao	дружественный
+想法	xiangfa	мысль
+详细	xiangxi	детальный
+怀疑	huaiyi	сомнение
+合适	heshi	подходящий
+尊重	zunzhong	уважение
+鼓励	guli	поощрять
+差别	chabie	разница
+好处	haochu	польза
+思考	sikao	обдумывание
+节目	jiemu	программа
+见面	jianmian	встречаться
+请求	qingqiu	просить
+懂得	dongde	понимать
+接待	jiedai	принимать гостей
+出售	chushou	продавать
+有利	youli	выгодный
+故意	guyi	нарочно
+代替	daiti	заменять
+询问	xunwen	спрашивать
+思维	siwei	думать
+教训	jiaoxun	урок
+展示	zhanshi	демонстрировать
+彼此	bici	друг друга
+内心	neixin	внутренний мир
+繁荣	fanrong	преуспевание
+面试	mianshi	интервью́
+简历	jianli	резюме́
+为了	weile	для того чтобы
+关于	guanyu	каса́тельно
+例如	liru	например
+手段	shouduan	средство
+属于	shuyu	принадлежать
+导致	daozhi	приводить к
+证明	zhengming	доказывать
+商业	shangye	торговля
+重视	zhongshi	придавать значение
+最终	zuizhong	окончательный
+优势	youshi	превосходство
+公布	gongbu	объявлять
+状况	zhuangkuang	состояние
+一致	yizhi	единодушный
+观点	guandian	точка зрения
+关注	guanzhu	уделять внимание
+意识	yishi	сознание
+无论	wulun	независимо от
+永远	yongyuan	вечность
+唯一	weiyi	единственный
+素质	suzhi	качества
+理想	lixiang	идеал
+传播	chuanbo	распространять
+模式	moshi	модель
 会议纪要	huiyijiyao	протокол совещания
 视频会议	shipinhuiyi	видеоконференция
 共享屏幕	gongxiangpingmu	показать экран
@@ -16,232 +95,3 @@
 报销单	baoxiaodan	отчёт о расходах
 日程安排	richenganpai	расписание
 交接文档	jiaojiewendang	документ для передачи дел
-计划	jihua	план
-经验	jingyan	о́пыт
-机会	jihui	возмо́жность
-解决	jiejue	реши́ть
-为了	weile	для того чтобы
-关于	guanyu	каса́тельно
-例如	liru	например
-环境	huanjing	среда́
-发展	fazhan	разви́тие
-教育	jiaoyu	образова́ние
-面试	mianshi	интервью́
-简历	jianli	резюме́
-工资	gongzi	жа́лование
-同事	tongshi	колле́га
-经理	jingli	управля́ющий
-会议	huiyi	собра́ние
-邮件	youjian	по́чта
-通知	tongzhi	оповести́ть
-责任	zeren	отве́тственность
-目标	mubiao	цель
-结果	jieguo	результа́т
-原因	yuanyin	причина
-影响	yingxiang	влияние
-表达	biaoda	выражать
-通信	tongxin	переписка
-等待	dengdai	ожидание
-家长	jiazhang	родители
-仔细	zixi	внимательный
-八年	banian	восемь лет
-鱼类	yulei	рыбы
-听取	tingqu	выслушивать
-一部	yibu	одно
-风景	fengjing	пейзаж
-将领	jiangling	генералитет
-衙门	yamen	ямэнь
-批评	piping	критиковать
-结婚	jiehun	жениться
-正义	zhengyi	справедливость
-门前	menqian	перед дверью
-前进	qianjin	продвигаться вперёд
-决策	juece	решение
-顺利	shunli	благополучно
-秩序	zhixu	порядок
-广告	guanggao	реклама
-一路	yilu	всю дорогу
-当选	dangxuan	быть избранным
-航线	hangxian	маршрут
-一项	yixiang	один пункт
-未必	weibi	вряд ли
-最新	zuixin	новейший
-得名	deming	получить название
-商人	shangren	торговец
-不用	buyong	не нужно
-有限	youxian	ограниченный
-想着	xiangzhe	думать о
-味道	weidao	вкус
-各部	gebu	все ведомства
-公安	gongan	общественная безопасность
-流动	liudong	течь
-一招	yizhao	один приём
-暂时	zanshi	временно
-一层	yiceng	один слой
-县长	xianzhang	глава уезда
-执政	zhizheng	находиться у власти
-江湖	jianghu	цзянху
-对付	duifu	справляться
-出身	chushen	происхождение
-冲突	chongtu	конфликт
-骑兵	qibing	кавалерия
-读者	duzhe	читатель
-污染	wuran	загрязнение
-工艺	gongyi	технология
-身份	shenfen	идентичность
-声明	shengming	заявление
-纪念	jinian	память
-这话	zhehua	эти слова
-现有	xianyou	имеющийся ныне
-养殖	yangzhi	культивирование
-海外	haiwai	заграница
-地震	dizhen	землетрясение
-四年	sinian	четыре года
-探索	tansuo	поиск
-富有	fuyou	богатый
-函数	hanshu	функция
-主力	zhuli	главные силы
-即将	jijiang	вскоре
-学会	xuehui	научиться
-要素	yaosu	элемент
-俄国	eguo	Россия
-呼吸	huxi	дыхание
-供应	gongying	снабжать
-建有	jianyou	сооружён
-组合	zuhe	комбинация
-爱情	aiqing	любовь
-自主	zizhu	самостоятельный
-热带	redai	тропический
-禁止	jinzhi	запрещать
-近代	jindai	новое время
-表决	biaojue	голосование
-友好	youhao	дружественный
-可见	kejian	видно
-两只	liangzhi	две
-做好	zuohao	хорошо сделать
-想法	xiangfa	мысль
-大叫	dajiao	громко кричать
-连接	lianjie	соединять
-收费	shoufei	взимать плату
-截止	jiezhi	истекать
-详细	xiangxi	детальный
-前往	qianwang	направляться
-怀疑	huaiyi	сомнение
-开国	kaiguo	основать государство
-优质	youzhi	высококачественный
-影片	yingpian	фильм
-不如	buru	хуже чем
-手指	shouzhi	палец
-快乐	kuaile	радостный
-构造	gouzao	структура
-一回	yihui	один раз
-不让	burang	не позволять
-说完	shuowan	договорить
-职位	zhiwei	должность
-随时	suishi	в любое время
-正门	zhengmen	главный вход
-之内	zhinei	в пределах
-留在	liuzai	остаться в
-指标	zhibiao	индекс
-更好	genghao	лучше
-辐射	fushe	радиация
-中华	zhonghua	китайский
-谈话	tanhua	разговор
-景点	jingdian	достопримечательность
-当前	dangqian	текущий
-最低	zuidi	самый низкий
-合适	heshi	подходящий
-此人	ciren	этот человек
-分裂	fenlie	делить
-两天	liangtian	два дня
-生气	shengqi	сердиться
-将士	jiangshi	офицеры и солдаты
-出售	chushou	продавать
-轨道	guidao	орби́та
-忘记	wangji	забывать
-出入	churu	входить и выходить
-教主	jiaozhu	глава религиозной секты
-一遍	yibian	один раз
-迎接	yingjie	встречать
-像是	xiangshi	похоже на
-尊重	zunzhong	уважение
-腐败	fubai	гнилой
-鼓励	guli	поощрять
-搜索	sousuo	поиск
-差别	chabie	разница
-外资	waizi	иностранный капитал
-简直	jianzhi	прямо-таки
-始建	shijian	быть основанным в
-被迫	beipo	быть вынужденным
-读书	dushu	читать
-生成	shengcheng	образовывать
-一处	yichu	одно место
-荷兰	helan	Нидерланды
-二年	ernian	два года
-沉默	chenmo	молчание
-诏书	zhaoshu	императорский указ
-接待	jiedai	принимать гостей
-一顿	yidun	один приём пищи
-竟是	jingshi	оказывается даже
-有利	youli	выгодный
-一身	yishen	всё тело
-他人	taren	другой
-混合	hunhe	смешанный
-障碍	zhangai	препятствие
-桌上	zhuoshang	на столе
-一日	yiri	один день
-大厅	dating	зал
-故意	guyi	нарочно
-下岗	xiagang	быть уволенным при сокращении
-城里	chengli	в городе
-代替	daiti	заменять
-历代	lidai	минувшие эпохи
-五一	wuyi	Первое мая
-般的	bande	подобный
-两条	liangtiao	две
-常用	changyong	часто используемый
-不见	bujian	не видеть
-询问	xunwen	спрашивать
-球队	qiudui	спортивная команда
-转过	zhuanguo	повернуть
-思维	siwei	думать
-好处	haochu	польза
-思考	sikao	обдумывание
-教训	jiaoxun	урок
-大夫	dafu	врач
-展示	zhanshi	демонстрировать
-千步	qianbu	тысяча шагов
-指着	zhizhe	указывать на
-见面	jianmian	встречаться
-节目	jiemu	программа
-懂得	dongde	понимать
-水中	shuizhong	в воде
-一门	yimen	один учебный предмет
-体内	tinei	внутри тела
-彼此	bici	друг друга
-局长	juzhang	начальник управления
-城门	chengmen	городские ворота
-请求	qingqiu	просить
-城内	chengnei	в черте города
-上下	shangxia	верх и низ
-名叫	mingjiao	именоваться
-水面	shuimian	поверхность воды
-人力	renli	рабочая сила
-开辟	kaipi	открывать
-口径	koujing	калибр
-凡是	fanshi	всё
-防空	fangkong	противовоздушная оборона
-车程	checheng	расстояние в пути
-走上	zoushang	вступить на путь
-国土	guotu	территория страны
-一代	yidai	целое поколение
-低于	diyu	ниже чем
-阿哥	age	старший брат
-繁荣	fanrong	преуспевание
-内心	neixin	внутренний мир
-下令	xialing	отдать приказ
-会上	huishang	на совещании
-权威	quanwei	власть
-进士	jinshi	цзиньши
-长剑	changjian	длинный меч
-特定	teding	определённый

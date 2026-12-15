@@ -1,287 +1,88 @@
 # name: 基础俄语 A2
 # category: 基础等级
-# description: 描述人、事物和动作的常用词。
+# description: 日常里再往前走一步会用到的词。
 # license: CC-BY-SA-4.0
 # 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表，也不是《走遍俄罗斯》《走进俄罗斯》或《大学俄语》的词表、释义或课次。
 # 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
 左边	zuobian	ле́вая сторона́
 右边	youbian	пра́вый
-关	guan	закрывать
-旧	jiu	старый
-居	ji	жить
-呈	cheng	представлять
-行为	xingwei	поведение
-结束	jieshu	заканчивать
-只见	zhijian	видно только
-算	suan	считать
-战	zhan	воевать
-人数	renshu	численность людей
-家庭	jiating	семья́
-靠	kao	прислоняться
-那样	nayang	такой
-应用	yingyong	применять
-容易	rongyi	легко
-长期	changqi	длительный
-调整	tiaozheng	регулировать
-并且	bingqie	и
-现	xian	появляться
-率	shuai	скорость
-拥有	yongyou	обладать
 附近	fujin	поблизости
-一天	yitian	один день
-跳	tiao	прыгать
-清楚	qingchu	ясный
-惊	jing	пугать
-搞	gao	делать
-三个	sange	три
-冲	chong	бросаться
-网络	wangluo	сеть
-利益	liyi	преимущество
-很大	henda	очень большой
-掉	diao	падать
-不少	bushao	немало
-立	li	стоять
-承	cheng	принимать
-收	shou	получать
-动物	dongwu	животное
-脸上	lianshang	на лице
-用于	yongyu	использоваться для
-展开	zhankai	разворачивать
-通常	tongchang	обычно
-导弹	daodan	ракета
-供	gong	поставлять
-特色	tese	особенность
-完善	wanshan	совершенный
-地理	dili	география
-功能	gongneng	функция
-巨大	juda	огромный
-质量	zhiliang	ма́сса
-活	huo	жить
-监督	jiandu	контроль
-一年	yinian	один год
-除了	chule	кроме
-从而	conger	тем самым
-努力	nuli	стараться
-二人	erren	двое
-当年	dangnian	тогда
-以下	yixia	ниже
-离开	likai	уходить
-恢复	huifu	реставрация
-某些	mouxie	некоторые
-万元	wanyuan	десять тысяч юаней
-经营	jingying	заниматься бизнесом
-男人	nanren	мужчина
-减少	jianshao	уменьшать
-多种	duozhong	многообразный
-各地	gedi	повсюду
-真是	zhenshi	действительно
-心想	xinxiang	подумать про себя
-两种	liangzhong	два вида
-一边	yibian	одна сторона
-一块	yikuai	вместе
-手段	shouduan	средство
-立即	liji	немедленно
-一片	yipian	один кусок
-数量	shuliang	количество
-属于	shuyu	принадлежать
-还要	haiyao	ещё нужно
-投入	touru	вкладывать
-一面	yimian	одна сторона
-看着	kanzhe	смотреть на
-手中	shouzhong	в руках
-心理	xinli	психология
-图片	tupian	картинка
-促进	cujin	содействовать
-较大	jiaoda	сравнительно большой
-每个	meige	каждый
-食品	shipin	пища
-放在	fangzai	положить
 中间	zhongjian	середина
-西方	xifang	запад
-导致	daozhi	приводить к
-对方	duifang	другая сторона
-即使	jishi	даже если
-证明	zhengming	доказывать
-制造	zhizao	изготовлять
-构成	goucheng	структура
-院长	yuanzhang	директор
-创作	chuangzuo	создавать
-商业	shangye	торговля
+后面	houmian	сзади
+前面	qianmian	впереди́
+旁边	pangbian	поблизости
+上面	shangmian	наверху
+下面	xiamian	внизу́
+里面	limian	внутри́
+外面	waimian	снару́жи
+离开	likai	уходить
+遇到	yudao	встречать
+寻找	xunzhao	искать
+停止	tingzhi	останавливать
+记得	jide	по́мнить
+忘记	wangji	забывать
+清楚	qingchu	ясный
+复杂	fuza	сложный
+正常	zhengchang	нормальный
+危险	weixian	опасность
+安全	anquan	безопасность
+年轻	nianqing	молодой
+高兴	gaoxing	ра́достный
+快乐	kuaile	радостный
+生气	shengqi	сердиться
+紧张	jinzhang	напряжение
+安静	anjing	споко́йный
+脏	zang	грязно
+除了	chule	кроме
+因此	yinci	поэтому
+后来	houlai	потом
+总是	zongshi	всегда
+常常	changchang	часто
+有时	youshi	иногда
+父母	fumu	родители
+街道	jiedao	улица
+老板	laoban	хозяин
+距离	juli	расстояние
+慢慢	manman	медленно
+放心	fangxin	не беспокоиться
+厉害	lihai	сильный
+点头	diantou	кивок
 真的	zhende	действительно
-贸易	maoyi	торговля
-天下	tianxia	весь мир
-不得	bude	нельзя
-财政	caizheng	финансы
-肯定	kending	уверенно
-一件	yijian	одна вещь
+比如	biru	например
+周围	zhouwei	вокруг
+文件	wenjian	документ
+公共	gonggong	общественный
+改善	gaishan	улучшать
+不必	bubi	не нужно
+估计	guji	оценивать
+合理	heli	разумный
+主人	zhuren	владелец
+错	cuo	ошибка
+旧	jiu	старый
+容易	rongyi	легко
+深	shen	глубокий
+急	ji	срочный
+努力	nuli	стараться
+减少	jianshao	уменьшать
+数量	shuliang	количество
+制造	zhizao	изготовлять
 难道	nandao	неужели
 以为	yiwei	думать
-复杂	fuza	сложный
-回到	huidao	вернуться к
-媒体	meiti	средства массовой информации
-总是	zongshi	всегда
-弟子	dizi	ученик
-重视	zhongshi	придавать значение
-最终	zuizhong	окончательный
-她们	tamen	они
-各国	geguo	разные страны
-南北	nanbei	север и юг
-正常	zhengchang	нормальный
-就业	jiuye	трудоустройство
-明确	mingque	ясный
-优势	youshi	превосходство
-一场	yichang	один
-特征	tezheng	особенность
-高级	gaoji	высокого уровня
-难以	nanyi	трудно
-周围	zhouwei	вокруг
-本报	benbao	наша газета
-一张	yizhang	один лист
-部长	buzhang	министр
-三年	sannian	три года
-比如	biru	например
-程序	chengxu	программа
-加上	jiashang	плюс
-父母	fumu	родители
-适当	shidang	подходящий
-研制	yanzhi	разрабатывать и производить
-类似	leisi	похожий
-空间	kongjian	пространство
-西部	xibu	западная часть
-妇女	funv	женщина
-公布	gongbu	объявлять
-检查	jiancha	контролировать
-任期	renqi	срок полномочий
-规划	guihua	планировать
-状况	zhuangkuang	состояние
-一家	yijia	одна семья
-一致	yizhi	единодушный
-既然	jiran	раз уж
-一步	yibu	один шаг
-观点	guandian	точка зрения
-中部	zhongbu	центральная часть
 听到	tingdao	услышать
-条例	tiaoli	постановление
-全球	quanqiu	весь мир
-进步	jinbu	прогресс
-绝对	juedui	абсолютный
-审议	shenyi	рассматривать
 计算	jisuan	вычислять
-关注	guanzhu	уделять внимание
-职工	zhigong	рабочие и служащие
-不肯	buken	не соглашаться
-主持	zhuchi	вести
-常常	changchang	часто
-遇到	yudao	встречать
 公开	gongkai	открытый
 强烈	qianglie	сильный
 很快	henkuai	очень быстро
 不好	buhao	плохо
-万吨	wandun	десять тысяч тонн
-森林	senlin	лес
-千米	qianmi	километр
 破坏	pohuai	разрушать
-无论	wulun	независимо от
 进去	jinqu	войти внутрь
-地上	dishang	на земле
-核心	hexin	ядро
-纺织	fangzhi	прядение и ткачество
-意识	yishi	сознание
-解放	jiefang	освобождение
-制作	zhizuo	изготавливать
-各项	gexiang	все пункты
-紧张	jinzhang	напряжение
-一把	yiba	один
-年底	niandi	конец года
-宣传	xuanchuan	пропаганда
 日常	richang	повседневный
-一名	yiming	один
-令人	lingren	вызывать у людей
-生于	shengyu	родился в
-持续	chixu	продолжаться
-数字	shuzi	цифра
-似的	shide	как будто
-来看	laikan	судя по
-空中	kongzhong	небо
 刚刚	ganggang	только что
-手里	shouli	в руках
-任免	renmian	назначение и увольнение
-距离	juli	расстояние
-永远	yongyuan	вечность
-年间	nianjian	в течение лет
-一段	yiduan	отрезок
-元年	yuannian	первый год правления
-对象	duixiang	объект
-四个	sige	четыре
 临时	linshi	временный
-一批	yipi	партия
 多数	duoshu	большинство
-唯一	weiyi	единственный
-尚书	shangshu	министр
 降低	jiangdi	снижать
-充满	chongman	полный чего-либо
-慢慢	manman	медленно
-老板	laoban	хозяин
-校名	xiaoming	название школы
-山地	shandi	горная местность
-咨询	zixun	консультация
-五年	wunian	пять лет
-判断	panduan	судить
-后面	houmian	сзади
 配合	peihe	взаимодействовать
-文件	wenjian	документ
-加以	jiayi	применить
-公共	gonggong	общественный
-素质	suzhi	качества
-改善	gaishan	улучшать
-一带	yidai	район
-改为	gaiwei	изменить на
 爆发	baofa	вспыхнуть
 缺乏	quefa	не хватать
-成分	chengfen	состав
-伟大	weida	величие
-投票	toupiao	голосование
-闭会	bihui	закрыть заседание
-几年	jinian	несколько лет
-最早	zuizao	самый ранний
-面临	mianlin	стоять перед чем-либо
-本人	benren	я сам
-流通	liutong	обращаться
-交易	jiaoyi	сделка
-事物	shiwu	вещь
-奴隶	nuli	раб
-少年	shaonian	подросток
-召集	zhaoji	созывать
-叫做	jiaozuo	называться
-作者	zuozhe	писатель
-东方	dongfang	восток
-理想	lixiang	идеал
-游行	youxing	шествие
-危险	weixian	опасность
-年均	nianjun	среднегодовой
-寻找	xunzhao	искать
-和尚	heshang	монах
-不必	bubi	не нужно
-团结	tuanjie	солидарность
-省长	shengzhang	губернатор
-威胁	weixie	угрожать
-而言	eryan	что касается
-两次	liangci	дважды
-厘米	limi	сантиметр
-估计	guji	оценивать
-传播	chuanbo	распространять
-合理	heli	разумный
-主人	zhuren	владелец
-点头	diantou	кивок
-放心	fangxin	не беспокоиться
-厉害	lihai	сильный
-北方	beifang	северный
-太监	taijian	евнух
-停止	tingzhi	останавливать
 强大	qiangda	мощный
-高校	gaoxiao	вузы
-街道	jiedao	улица
-模式	moshi	модель
-演习	yanxi	учения
-性能	xingneng	свойство

@@ -28,37 +28,37 @@
       "cover_label": "会话",
       "motif": 1,
       "file": "talk.tsv",
-      "count": 99
+      "count": 98
     },
     {
       "id": "a1",
       "title": "基础俄语 A1",
       "category": "基础等级",
-      "description": "人称、日常事物和最常用的词。",
+      "description": "最基础的生活词：人或物、动作和性状。",
       "cover_label": "A1",
       "motif": 0,
       "file": "a1.tsv",
-      "count": 320
+      "count": 75
     },
     {
       "id": "a2",
       "title": "基础俄语 A2",
       "category": "基础等级",
-      "description": "描述人、事物和动作的常用词。",
+      "description": "日常里再往前走一步会用到的词。",
       "cover_label": "A2",
       "motif": 1,
       "file": "a2.tsv",
-      "count": 280
+      "count": 81
     },
     {
       "id": "b1",
       "title": "基础俄语 B1",
       "category": "基础等级",
-      "description": "看法、计划和学习工作里更抽象的词。",
+      "description": "稍抽象但仍常用的词。",
       "cover_label": "B1",
       "motif": 2,
       "file": "b1.tsv",
-      "count": 240
+      "count": 90
     },
     {
       "id": "advance",
@@ -78,7 +78,7 @@
       "cover_label": "日常",
       "motif": 5,
       "file": "daily.tsv",
-      "count": 97
+      "count": 96
     },
     {
       "id": "culture",
@@ -118,7 +118,7 @@
       "cover_label": "租房",
       "motif": 6,
       "file": "rent.tsv",
-      "count": 80
+      "count": 79
     },
     {
       "id": "study",

@@ -6,7 +6,7 @@
 # 每条只保留一个最常用、最贴合主题的简短俄语释义。
 # 列：简体<TAB>拼音<TAB>俄语
 请问	qingwen	спросить
-麻烦	mafan	хлопоты
+麻烦	mafan	беспокоить
 明白	mingbai	понимать
 回答	huida	ответ
 告诉	gaosu	сказать
@@ -30,7 +30,6 @@
 或者	huozhe	а́ли
 还是	haishi	всё ещё
 然后	ranhou	затем
-首先	shouxian	впервые
 最后	zuihou	последний
 其实	qishi	на самом деле
 当然	dangran	конечно
@@ -46,7 +45,7 @@
 也许	yexu	может быть
 大概	dagai	приме́рно
 已经	yijing	уже
-正在	zhengzai	как раз
+正在	zhengzai	в процессе
 一起	yiqi	вместе
 帮助	bangzhu	помощь
 问题	wenti	вопро́с
@@ -72,7 +71,7 @@
 重要	zhongyao	важный
 非常	feichang	очень
 懂	dong	понимать
-请坐	qingzuo	вежл
+请坐	qingzuo	садиться
 慢	man	медленный
 快	kuai	быстрый
 请	qing	пожа́луйста
