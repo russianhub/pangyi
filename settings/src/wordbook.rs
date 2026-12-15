@@ -51,6 +51,8 @@ pub struct ShelfCard {
     pub words: String,
     pub added: bool,
     pub motif: i32,
+    /// 同一组里的序号。首页把「俄语入门」放在横幅上，序号为 -1。
+    pub slot: i32,
     pub cover_label: String,
     pub cover_top: (u8, u8, u8),
     pub cover_bottom: (u8, u8, u8),
@@ -101,13 +103,13 @@ fn paint(id: &str, category: &str) -> ((u8, u8, u8), (u8, u8, u8), (u8, u8, u8),
     let cover = match id {
         "intro" => ((47, 102, 214), (24, 58, 140)),
         "talk" => ((14, 148, 136), (10, 92, 86)),
-        "a1" => ((59, 111, 224), (30, 58, 138)),
-        "a2" => ((15, 159, 138), (11, 94, 86)),
+        "a1" => ((196, 64, 96), (132, 32, 64)),
+        "a2" => ((176, 72, 156), (110, 36, 100)),
         "b1" => ((124, 92, 214), (61, 42, 120)),
-        "advance" => ((90, 62, 140), (48, 28, 88)),
+        "advance" => ((140, 40, 64), (88, 22, 44)),
         "daily" => ((214, 112, 72), (150, 62, 36)),
         "culture" => ((176, 92, 64), (110, 48, 36)),
-        "traffic" => ((224, 122, 61), (154, 62, 22)),
+        "traffic" => ((48, 144, 176), (24, 88, 116)),
         "shopping" => ((226, 85, 122), (142, 35, 72)),
         "rent" => ((62, 155, 90), (30, 92, 52)),
         "study" => ((58, 124, 165), (26, 62, 88)),
@@ -135,7 +137,8 @@ pub fn shelf_cards(dir: &Path, tab: i32, query: &str) -> Vec<ShelfCard> {
         .map(String::as_str)
         .unwrap_or("全部");
     let query = query.trim().to_lowercase();
-    manifest()
+    let home = tab_name == "全部" && query.is_empty();
+    let mut cards: Vec<ShelfCard> = manifest()
         .books
         .iter()
         .filter(|book| tab_name == "全部" || book.category == tab_name)
@@ -151,6 +154,7 @@ pub fn shelf_cards(dir: &Path, tab: i32, query: &str) -> Vec<ShelfCard> {
                 words: format!("{count} 词"),
                 added: enabled.contains(&book.id) && book_ready(dir, &book.id),
                 motif: book.motif,
+                slot: 0,
                 cover_label: book.cover_label.clone(),
                 cover_top: top,
                 cover_bottom: bottom,
@@ -159,7 +163,30 @@ pub fn shelf_cards(dir: &Path, tab: i32, query: &str) -> Vec<ShelfCard> {
                 count,
             }
         })
-        .collect()
+        .collect();
+    let mut level = 0i32;
+    let mut life = 0i32;
+    let mut tail = 0i32;
+    for (index, card) in cards.iter_mut().enumerate() {
+        if !home {
+            card.slot = index as i32;
+            continue;
+        }
+        // 首页横幅单独放「俄语入门」。其余按组从 0 编号，方便排成两列。
+        if card.id == "intro" {
+            card.slot = -1;
+        } else if card.category == "基础等级" {
+            card.slot = level;
+            level += 1;
+        } else if card.category == "生活场景" {
+            card.slot = life;
+            life += 1;
+        } else {
+            card.slot = tail;
+            tail += 1;
+        }
+    }
+    cards
 }
 
 fn haystack(book: &ManifestBook) -> String {
@@ -168,6 +195,80 @@ fn haystack(book: &ManifestBook) -> String {
         book.title, book.category, book.description, book.cover_label
     )
     .to_lowercase()
+}
+
+/// 首页按组排成两列。分类和搜索仍用一份列表，单数时右格空着。
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CardPair {
+    pub left: ShelfCard,
+    pub right: Option<ShelfCard>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ShelfSections {
+    pub home: bool,
+    pub featured: Option<ShelfCard>,
+    pub mine: Vec<ShelfCard>,
+    pub level: Vec<CardPair>,
+    pub life: Vec<CardPair>,
+    pub tail: Vec<CardPair>,
+    pub browse: Vec<CardPair>,
+}
+
+pub fn shelf_sections(dir: &Path, tab: i32, query: &str) -> ShelfSections {
+    let cards = shelf_cards(dir, tab, query);
+    let home = tab == 0 && query.trim().is_empty();
+    if !home {
+        return ShelfSections {
+            home: false,
+            featured: None,
+            mine: Vec::new(),
+            level: Vec::new(),
+            life: Vec::new(),
+            tail: Vec::new(),
+            browse: pair_cards(&cards),
+        };
+    }
+    let featured = cards.iter().find(|card| card.id == "intro").cloned();
+    let mine = cards
+        .iter()
+        .filter(|card| card.added)
+        .cloned()
+        .collect::<Vec<_>>();
+    let level = cards
+        .iter()
+        .filter(|card| card.category == "基础等级" && card.id != "intro")
+        .cloned()
+        .collect::<Vec<_>>();
+    let life = cards
+        .iter()
+        .filter(|card| card.category == "生活场景")
+        .cloned()
+        .collect::<Vec<_>>();
+    let tail = cards
+        .iter()
+        .filter(|card| card.category != "基础等级" && card.category != "生活场景")
+        .cloned()
+        .collect::<Vec<_>>();
+    ShelfSections {
+        home: true,
+        featured,
+        mine,
+        level: pair_cards(&level),
+        life: pair_cards(&life),
+        tail: pair_cards(&tail),
+        browse: Vec::new(),
+    }
+}
+
+fn pair_cards(cards: &[ShelfCard]) -> Vec<CardPair> {
+    cards
+        .chunks(2)
+        .map(|chunk| CardPair {
+            left: chunk[0].clone(),
+            right: chunk.get(1).cloned(),
+        })
+        .collect()
 }
 
 pub fn added_count(dir: &Path) -> usize {
@@ -346,6 +447,55 @@ mod tests {
             assert!(text.contains(&book.title));
         }
         assert_eq!(categories()[0], "全部");
+    }
+
+    #[test]
+    fn home_puts_intro_on_the_banner_and_splits_the_rest() {
+        let dir = tmp();
+        let home = shelf_sections(&dir, 0, "");
+        assert!(home.home);
+        assert_eq!(
+            home.featured.as_ref().map(|card| card.id.as_str()),
+            Some("intro")
+        );
+        assert!(home.mine.is_empty());
+        assert!(home.browse.is_empty());
+        let level = pair_ids(&home.level);
+        assert!(!level.iter().any(|id| *id == "intro"));
+        assert!(level.iter().any(|id| *id == "a1"));
+        assert!(level.iter().any(|id| *id == "advance"));
+        assert!(home.level.last().is_some_and(|pair| pair.right.is_none()));
+        let life = pair_ids(&home.life);
+        assert!(life.len() >= 3);
+        assert!(home
+            .life
+            .iter()
+            .all(|pair| pair.left.category == "生活场景"));
+        let tail = pair_ids(&home.tail);
+        assert!(tail.iter().any(|id| *id == "study"));
+        assert!(tail.iter().any(|id| *id == "culture"));
+        assert!(!tail.iter().any(|id| *id == "traffic"));
+
+        let scene = shelf_sections(&dir, 2, "");
+        assert!(!scene.home);
+        assert!(scene.featured.is_none());
+        assert!(scene.level.is_empty());
+        let browse = pair_ids(&scene.browse);
+        assert!(browse.len() >= 3);
+        assert!(scene
+            .browse
+            .iter()
+            .all(|pair| pair.left.category == "生活场景"));
+    }
+
+    fn pair_ids(pairs: &[CardPair]) -> Vec<&str> {
+        pairs
+            .iter()
+            .flat_map(|pair| {
+                std::iter::once(pair.left.id.as_str())
+                    .chain(pair.right.as_ref().map(|card| card.id.as_str()))
+            })
+            .collect()
     }
 
     #[test]

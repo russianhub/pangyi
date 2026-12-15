@@ -14,6 +14,7 @@ export struct ShelfBook {
     words: string,
     added: bool,
     motif: int,
+    slot: int,
     cover-label: string,
     cover-top: color,
     cover-bottom: color,
@@ -37,6 +38,23 @@ component BookCover inherits Rectangle {
         width: 7px;
         height: parent.height;
         background: #00000033;
+    }
+
+    // 光斑。位置随封面花样变，各本不会画成同一张。
+    Rectangle {
+        x: root.motif == 2 || root.motif == 5 || root.motif == 6 ? 10px : parent.width - 26px;
+        y: root.motif == 1 || root.motif == 4 ? parent.height - 46px : 10px;
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: #FFFFFF2E;
+    }
+    Rectangle {
+        x: 14px;
+        y: 22px;
+        width: parent.width - 24px;
+        height: 1px;
+        background: #FFFFFF44;
     }
 
     // 书签
@@ -524,12 +542,323 @@ component ShelfCard inherits Rectangle {
     }
 }
 
+component SectionHead inherits HorizontalLayout {
+    in property <string> title;
+    in property <string> hint;
+    spacing: 10px;
+    alignment: start;
+    vertical-stretch: 0;
+
+    Text {
+        text: root.title;
+        font-family: "Microsoft YaHei UI";
+        font-size: 18px;
+        font-weight: 600;
+        color: Palette.foreground;
+        vertical-alignment: center;
+        horizontal-stretch: 0;
+    }
+
+    Text {
+        text: root.hint;
+        font-family: "Microsoft YaHei UI";
+        font-size: 13px;
+        color: Palette.foreground.with-alpha(0.55);
+        vertical-alignment: center;
+    }
+}
+
+component ShelfTile inherits Rectangle {
+    in property <ShelfBook> book;
+    callback toggle(string);
+    vertical-stretch: 0;
+    horizontal-stretch: 1;
+    border-radius: 16px;
+    background: Palette.control-background;
+    border-width: 1px;
+    border-color: tile-hit.has-hover ? ShelfTheme.accent.with-alpha(0.55) : Palette.foreground.with-alpha(0.08);
+    drop-shadow-blur: tile-hit.has-hover ? 20px : 12px;
+    drop-shadow-offset-y: 4px;
+    drop-shadow-color: #00000014;
+
+    tile-hit := TouchArea {
+        mouse-cursor: pointer;
+    }
+
+    VerticalLayout {
+        padding: 14px;
+        spacing: 10px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: center;
+            BookCover {
+                vertical-stretch: 0;
+                horizontal-stretch: 0;
+                width: 84px;
+                height: 118px;
+                top: book.cover-top;
+                bottom: book.cover-bottom;
+                label: book.cover-label;
+                motif: book.motif;
+            }
+        }
+
+        Text {
+            text: book.title;
+            font-family: "Microsoft YaHei UI";
+            font-size: 15px;
+            font-weight: 600;
+            color: Palette.foreground;
+            overflow: elide;
+        }
+
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            Rectangle {
+                vertical-stretch: 0;
+                horizontal-stretch: 0;
+                height: 20px;
+                border-radius: 6px;
+                background: book.tag-bg;
+                HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    alignment: center;
+                    Text {
+                        text: book.category;
+                        font-size: 11px;
+                        font-weight: 600;
+                        color: book.tag-fg;
+                        font-family: "Microsoft YaHei UI";
+                    }
+                }
+            }
+            Text {
+                text: book.words;
+                font-size: 12px;
+                color: Palette.foreground.with-alpha(0.62);
+                font-family: "Microsoft YaHei UI";
+                vertical-alignment: center;
+            }
+        }
+
+        Text {
+            text: book.blurb;
+            font-size: 12px;
+            color: Palette.foreground.with-alpha(0.62);
+            font-family: "Microsoft YaHei UI";
+            wrap: word-wrap;
+            overflow: elide;
+            height: 34px;
+        }
+
+        ShelfButton {
+            vertical-stretch: 0;
+            horizontal-stretch: 0;
+            added: book.added;
+            accessible-label: (book.added ? "移除 " : "下载 ") + book.title;
+            clicked => {
+                root.toggle(book.id);
+            }
+        }
+    }
+}
+
+component HeroBanner inherits Rectangle {
+    in property <ShelfBook> book;
+    callback toggle(string);
+    vertical-stretch: 0;
+    min-height: 168px;
+    border-radius: 18px;
+    background: book.cover-bottom;
+    clip: true;
+    drop-shadow-blur: 18px;
+    drop-shadow-offset-y: 6px;
+    drop-shadow-color: #00000018;
+
+    Rectangle {
+        x: parent.width - 180px;
+        y: -30px;
+        width: 220px;
+        height: 220px;
+        border-radius: 110px;
+        background: book.cover-top.with-alpha(0.55);
+    }
+
+    HorizontalLayout {
+        padding: 18px;
+        spacing: 18px;
+        alignment: start;
+
+        BookCover {
+            vertical-stretch: 0;
+            width: 96px;
+            height: 132px;
+            top: book.cover-top;
+            bottom: book.cover-bottom;
+            label: book.cover-label;
+            motif: book.motif;
+        }
+
+        VerticalLayout {
+            spacing: 8px;
+            alignment: center;
+
+            Text {
+                text: "从这里开始";
+                font-family: "Microsoft YaHei UI";
+                font-size: 12px;
+                font-weight: 700;
+                color: #F6D58A;
+            }
+
+            Text {
+                text: book.title;
+                font-family: "Microsoft YaHei UI";
+                font-size: 22px;
+                font-weight: 700;
+                color: #FFFFFF;
+                overflow: elide;
+            }
+
+            Text {
+                text: book.words + "  ·  " + book.blurb;
+                font-family: "Microsoft YaHei UI";
+                font-size: 13px;
+                color: #FFFFFFD0;
+                wrap: word-wrap;
+            }
+
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                ShelfButton {
+                    vertical-stretch: 0;
+                    horizontal-stretch: 0;
+                    added: book.added;
+                    accessible-label: (book.added ? "移除 " : "下载 ") + book.title;
+                    clicked => {
+                        root.toggle(book.id);
+                    }
+                }
+            }
+        }
+    }
+}
+
+component MineCard inherits Rectangle {
+    in property <ShelfBook> book;
+    callback toggle(string);
+    vertical-stretch: 0;
+    min-height: 76px;
+    border-radius: 14px;
+    background: Palette.control-background;
+    border-width: 1px;
+    border-color: Palette.foreground.with-alpha(0.08);
+
+    HorizontalLayout {
+        padding: 8px;
+        padding-left: 10px;
+        padding-right: 12px;
+        spacing: 12px;
+        alignment: center;
+
+        BookCover {
+            vertical-stretch: 0;
+            width: 44px;
+            height: 60px;
+            top: book.cover-top;
+            bottom: book.cover-bottom;
+            label: book.cover-label;
+            motif: book.motif;
+        }
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            Text {
+                text: book.title;
+                font-family: "Microsoft YaHei UI";
+                font-size: 14px;
+                font-weight: 600;
+                color: Palette.foreground;
+                overflow: elide;
+            }
+            Text {
+                text: book.words + " · 已在本机";
+                font-family: "Microsoft YaHei UI";
+                font-size: 12px;
+                color: Palette.foreground.with-alpha(0.62);
+            }
+        }
+
+        ShelfButton {
+            vertical-stretch: 0;
+            horizontal-stretch: 0;
+            added: book.added;
+            accessible-label: "移除 " + book.title;
+            clicked => {
+                root.toggle(book.id);
+            }
+        }
+    }
+}
+
+export struct ShelfPair {
+    left: ShelfBook,
+    right: ShelfBook,
+    has-right: bool,
+}
+
+component PairGrid inherits VerticalLayout {
+    in property <[ShelfPair]> rows;
+    callback toggle(string);
+    spacing: 14px;
+    alignment: start;
+    vertical-stretch: 0;
+
+    for row in root.rows: HorizontalLayout {
+        spacing: 14px;
+        horizontal-stretch: 1;
+        vertical-stretch: 0;
+        alignment: start;
+
+        ShelfTile {
+            book: row.left;
+            horizontal-stretch: 1;
+            toggle(id) => {
+                root.toggle(id);
+            }
+        }
+        if row.has-right: ShelfTile {
+            book: row.right;
+            horizontal-stretch: 1;
+            toggle(id) => {
+                root.toggle(id);
+            }
+        }
+        if !row.has-right: Rectangle {
+            horizontal-stretch: 1;
+        }
+    }
+}
+
 export component ShelfView inherits VerticalLayout {
     in-out property <string> query;
     in-out property <int> tab;
     in property <[ShelfBook]> books;
     in property <string> added-label: "尚未下载";
     in property <bool> empty: false;
+    in property <bool> home: false;
+    in property <bool> show-featured: false;
+    in property <ShelfBook> featured;
+    in property <[ShelfBook]> mine-books;
+    in property <[ShelfPair]> level-rows;
+    in property <[ShelfPair]> life-rows;
+    in property <[ShelfPair]> tail-rows;
+    in property <[ShelfPair]> browse-rows;
     callback changed();
     callback toggle(string);
     spacing: 16px;
@@ -700,14 +1029,93 @@ export component ShelfView inherits VerticalLayout {
         }
     }
 
-    if !root.empty: VerticalLayout {
-        spacing: 12px;
+    if root.home: VerticalLayout {
+        spacing: 28px;
         alignment: start;
-        for book in root.books: ShelfCard {
-            book: book;
+
+        if root.show-featured: HeroBanner {
+            book: root.featured;
             toggle(id) => {
                 root.toggle(id);
             }
+        }
+
+        if root.mine-books.length > 0: VerticalLayout {
+            spacing: 10px;
+            alignment: start;
+            SectionHead {
+                title: "我的词书";
+                hint: root.added-label;
+            }
+            VerticalLayout {
+                spacing: 8px;
+                alignment: start;
+                for book in root.mine-books: MineCard {
+                    book: book;
+                    toggle(id) => {
+                        root.toggle(id);
+                    }
+                }
+            }
+        }
+
+        VerticalLayout {
+            spacing: 12px;
+            alignment: start;
+            SectionHead {
+                title: "基础等级";
+                hint: "开口、会话，再到稍抽象的词";
+            }
+            PairGrid {
+                rows: root.level-rows;
+                toggle(id) => {
+                    root.toggle(id);
+                }
+            }
+        }
+
+        VerticalLayout {
+            spacing: 12px;
+            alignment: start;
+            SectionHead {
+                title: "生活场景";
+                hint: "吃饭、出门、买东西、住下来";
+            }
+            PairGrid {
+                rows: root.life-rows;
+                toggle(id) => {
+                    root.toggle(id);
+                }
+            }
+        }
+
+        VerticalLayout {
+            spacing: 12px;
+            alignment: start;
+            SectionHead {
+                title: "办事与文化";
+                hint: "学校、考试、时间和社会";
+            }
+            PairGrid {
+                rows: root.tail-rows;
+                toggle(id) => {
+                    root.toggle(id);
+                }
+            }
+        }
+    }
+
+    if !root.home && !root.empty && root.books.length == 1: ShelfCard {
+        book: root.books[0];
+        toggle(id) => {
+            root.toggle(id);
+        }
+    }
+
+    if !root.home && root.books.length > 1: PairGrid {
+        rows: root.browse-rows;
+        toggle(id) => {
+            root.toggle(id);
         }
     }
 

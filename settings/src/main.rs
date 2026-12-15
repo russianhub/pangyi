@@ -436,28 +436,79 @@ fn push_preview(ui: &MainWindow, palette: &PreviewPalette, scale: i32, horizonta
 }
 
 fn push_shelf(ui: &MainWindow, dir: &Path) {
+    let sections =
+        pangyi_settings::shelf_sections(dir, ui.get_shelf_tab(), ui.get_shelf_query().as_str());
     let cards =
         pangyi_settings::shelf_cards(dir, ui.get_shelf_tab(), ui.get_shelf_query().as_str());
     ui.set_shelf_empty(cards.is_empty());
     ui.set_shelf_added(pangyi_settings::added_label(pangyi_settings::added_count(dir)).into());
-    let books: Vec<ShelfBook> = cards
+    ui.set_shelf_home(sections.home);
+    ui.set_shelf_show_featured(sections.featured.is_some());
+    ui.set_shelf_featured(
+        sections
+            .featured
+            .as_ref()
+            .map(shelf_book)
+            .unwrap_or_else(blank_book),
+    );
+    ui.set_shelf_books(slint::ModelRc::new(slint::VecModel::from(
+        cards.iter().map(shelf_book).collect::<Vec<_>>(),
+    )));
+    ui.set_shelf_mine(slint::ModelRc::new(slint::VecModel::from(
+        sections.mine.iter().map(shelf_book).collect::<Vec<_>>(),
+    )));
+    ui.set_shelf_level(shelf_rows(&sections.level));
+    ui.set_shelf_life(shelf_rows(&sections.life));
+    ui.set_shelf_tail(shelf_rows(&sections.tail));
+    ui.set_shelf_browse(shelf_rows(&sections.browse));
+}
+
+fn shelf_book(card: &pangyi_settings::ShelfCard) -> ShelfBook {
+    ShelfBook {
+        id: card.id.as_str().into(),
+        title: card.title.as_str().into(),
+        category: card.category.as_str().into(),
+        blurb: card.blurb.as_str().into(),
+        words: card.words.as_str().into(),
+        added: card.added,
+        motif: card.motif,
+        slot: card.slot,
+        cover_label: card.cover_label.as_str().into(),
+        cover_top: rgb(card.cover_top),
+        cover_bottom: rgb(card.cover_bottom),
+        tag_bg: rgb(card.tag_bg),
+        tag_fg: rgb(card.tag_fg),
+    }
+}
+
+fn blank_book() -> ShelfBook {
+    ShelfBook {
+        id: "".into(),
+        title: "".into(),
+        category: "".into(),
+        blurb: "".into(),
+        words: "".into(),
+        added: false,
+        motif: 0,
+        slot: 0,
+        cover_label: "".into(),
+        cover_top: slint::Color::from_rgb_u8(0, 0, 0),
+        cover_bottom: slint::Color::from_rgb_u8(0, 0, 0),
+        tag_bg: slint::Color::from_rgb_u8(0, 0, 0),
+        tag_fg: slint::Color::from_rgb_u8(0, 0, 0),
+    }
+}
+
+fn shelf_rows(rows: &[pangyi_settings::CardPair]) -> slint::ModelRc<ShelfPair> {
+    let items = rows
         .iter()
-        .map(|card| ShelfBook {
-            id: card.id.as_str().into(),
-            title: card.title.as_str().into(),
-            category: card.category.as_str().into(),
-            blurb: card.blurb.as_str().into(),
-            words: card.words.as_str().into(),
-            added: card.added,
-            motif: card.motif,
-            cover_label: card.cover_label.as_str().into(),
-            cover_top: rgb(card.cover_top),
-            cover_bottom: rgb(card.cover_bottom),
-            tag_bg: rgb(card.tag_bg),
-            tag_fg: rgb(card.tag_fg),
+        .map(|row| ShelfPair {
+            left: shelf_book(&row.left),
+            right: shelf_book(row.right.as_ref().unwrap_or(&row.left)),
+            has_right: row.right.is_some(),
         })
-        .collect();
-    ui.set_shelf_books(slint::ModelRc::new(slint::VecModel::from(books)));
+        .collect::<Vec<_>>();
+    slint::ModelRc::new(slint::VecModel::from(items))
 }
 
 fn rgb(value: (u8, u8, u8)) -> slint::Color {

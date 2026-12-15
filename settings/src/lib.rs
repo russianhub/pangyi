@@ -160,5 +160,6 @@ mod wordbook;
 mod wordbook_fetch;
 pub use turtle::{desktop_turtle_enabled, save_desktop_turtle};
 pub use wordbook::{
-    added_count, added_label, install_downloaded, shelf_cards, shelf_toggle, ShelfCard, ShelfChange,
+    added_count, added_label, install_downloaded, shelf_cards, shelf_sections, shelf_toggle,
+    CardPair, ShelfCard, ShelfChange, ShelfSections,
 };
