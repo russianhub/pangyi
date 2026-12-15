@@ -373,10 +373,11 @@ mod tests {
         hits[1].ru = "旧".into();
         merge_hits(&mut hits, 0, "dengjikou");
         let words: Vec<&str> = hits.iter().map(|hit| hit.word.as_str()).collect();
-        assert_eq!(words, vec!["甲", "登机口", "丙", "乙"]);
-        assert_eq!(hits[1].ru, "旧");
-        assert_eq!(hits[2].ru, "тре́тий");
-        assert!(hits[2].exact);
+        // 丙是词书里多出来的词，紧跟第一条精确候选。登机口本来就在候选里，位置和释义不动。
+        assert_eq!(words, vec!["甲", "丙", "登机口", "乙"]);
+        assert_eq!(hits[1].ru, "тре́тий");
+        assert!(hits[1].exact);
+        assert_eq!(hits[2].ru, "旧");
     }
 
     #[test]
