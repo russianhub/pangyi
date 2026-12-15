@@ -1,0 +1,49 @@
+# name: 数字与时间
+# category: 数字时间
+# description: 数字、星期和一天里的时间。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+零	ling	ноль
+一	yi	один
+二	er	два
+三	san	три
+四	si	четыре
+五	wu	пять
+六	liu	шесть
+七	qi	семь
+八	ba	восемь
+九	jiu	девять
+十	shi	десять
+百	bai	сто
+千	qian	тысяча
+万	wan	де́сять ты́сяч
+半	ban	половина
+点	dian	час
+分	fen	мину́та
+秒	miao	секунда
+小时	xiaoshi	час
+分钟	fenzhong	мину́та
+今天	jintian	сегодня
+明天	mingtian	завтра
+昨天	zuotian	вчера
+早上	zaoshang	утром
+中午	zhongwu	полдень
+下午	xiawu	втора́я полови́на дня
+晚上	wanshang	вечер
+年	nian	год
+月	yue	ме́сяц
+日	ri	день (светлое время суток)
+星期	xingqi	неделя
+现在	xianzai	сейча́с
+时间	shijian	время
+星期一	xingqiyi	понедельник
+星期二	xingqier	вто́рник
+星期三	xingqisan	среда
+星期四	xingqisi	четверг
+星期五	xingqiwu	пя́тница
+星期六	xingqiliu	суббота
+星期日	xingqiri	воскресе́нье
+点钟	dianzhong	в час

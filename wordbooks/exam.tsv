@@ -1,0 +1,51 @@
+# name: 对外俄语等级考试
+# category: 等级考试
+# description: 按考试里常见的办事和语言话题整理，不是官方大纲。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+护照	huzhao	па́спорт
+签证	qianzheng	ви́за
+申请	shenqing	заявле́ние
+表格	biaoge	бланк
+签名	qianming	по́дпись
+照片	zhaopian	фотогра́фия
+出生	chusheng	рожде́ние
+国籍	guoji	гражда́нство
+地址	dizhi	адрес
+职业	zhiye	профе́ссия
+目的	mudi	цель
+入境	rujing	въезд
+出境	chujing	вые́зд
+海关	haiguan	таможня
+行李	xingli	багаж
+机场	jichang	аэропо́рт
+酒店	jiudian	гости́ница
+预约	yuyue	за́пись
+取消	quxiao	отмени́ть
+确认	queren	подтверди́ть
+支付	zhifu	плати́ть
+现金	xianjin	нали́чные
+收据	shouju	чек
+警察	jingcha	поли́ция
+大使馆	dashiguan	посольство
+翻译	fanyi	перевести́
+理解	lijie	понима́ние
+阅读	yuedu	читать
+听力	tingli	ауди́рование
+写作	xiezuo	писать
+口语	kouyu	разговорный язык
+语法	yufa	грамма́тика
+词汇	cihui	ле́ксика
+题目	timu	зада́ние
+答案	daan	отве́т
+分数	fenshu	балл
+证书	zhengshu	докуме́нт
+报名	baoming	запи́сывать
+考场	kaochang	аудито́рия
+身份证	shenfenzheng	ли́чное удостовере́ние
+姓名	xingming	имя и фамилия
+性别	xingbie	пол
+年龄	nianling	во́зраст

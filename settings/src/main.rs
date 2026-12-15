@@ -3,12 +3,13 @@
 
 #![cfg_attr(all(not(test), target_os = "windows"), windows_subsystem = "windows")]
 
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::io::Read;
 
 mod lexicon_ui;
 
+use pangyi_settings::quick_add;
 use pangyi_settings::{
     accent_strong, data_dir, effective_dark, ensure_phrases_file, existing_file_or_dir,
     format_count, load_counts, load_dir, packs_dir, phrase_path, preview_palette, scaled_px,
@@ -16,17 +17,20 @@ use pangyi_settings::{
     ACCOUNT_ARG, ACCOUNT_EXE, ANNO_PX, INDEX_PX, MSG_NO_ACCOUNT, MSG_NO_UPDATER, TEXT_PX,
     UPDATER_DISABLE, UPDATER_ENABLE, UPDATER_EXE, UPDATER_MANUAL,
 };
-use slint::ComponentHandle;
 use slint::winit_030::{winit::event::WindowEvent, EventResult, WinitWindowAccessor};
-use pangyi_settings::quick_add;
+use slint::ComponentHandle;
 
 slint::include_modules!();
 
 fn main() {
     if std::env::args().nth(1).as_deref() == Some(quick_add::COMMAND) {
-        let result = serde_json::from_reader(std::io::stdin().lock().take(quick_add::MAX_REQUEST_BYTES + 1))
-            .map_err(std::io::Error::other)
-            .and_then(|candidate| pangyi_settings::quick_add_word(&data_dir(), candidate));
+        let result = serde_json::from_reader(
+            std::io::stdin()
+                .lock()
+                .take(quick_add::MAX_REQUEST_BYTES + 1),
+        )
+        .map_err(std::io::Error::other)
+        .and_then(|candidate| pangyi_settings::quick_add_word(&data_dir(), candidate));
         std::process::exit(match result {
             Ok(true) => 0,
             Ok(false) => quick_add::EXISTS,
@@ -70,6 +74,7 @@ fn run() -> Result<(), slint::PlatformError> {
     if let Err(err) = refresh(&ui, &dir) {
         ui.set_status(format!("没能读取设置：{err}").into());
     }
+    push_shelf(&ui, &dir);
     push_stats(&ui, &load_counts(&dir));
     ui.run()
 }
@@ -77,6 +82,35 @@ fn run() -> Result<(), slint::PlatformError> {
 fn wire(ui: &MainWindow, dir: PathBuf) {
     let ui_weak = ui.as_weak();
     lexicon_ui::wire(ui, &dir);
+
+    let path = dir.clone();
+    let weak = ui_weak.clone();
+    ui.on_shelf_changed(move || {
+        if let Some(ui) = weak.upgrade() {
+            push_shelf(&ui, &path);
+        }
+    });
+    let path = dir.clone();
+    let weak = ui_weak.clone();
+    ui.on_shelf_toggle(move |id| {
+        let result = pangyi_settings::shelf_toggle(&path, id.as_str());
+        if let Some(ui) = weak.upgrade() {
+            push_shelf(&ui, &path);
+            ui.set_status(
+                match &result {
+                    Ok(change) if change.added => {
+                        format!(
+                            "已下载「{}」。候选窗会优先显示这本书的俄语释义。",
+                            change.title
+                        )
+                    }
+                    Ok(change) => format!("已移除「{}」。", change.title),
+                    Err(err) => err.clone(),
+                }
+                .into(),
+            );
+        }
+    });
 
     let path = dir.clone();
     let weak = ui_weak.clone();
@@ -399,6 +433,35 @@ fn push_preview(ui: &MainWindow, palette: &PreviewPalette, scale: i32, horizonta
     ui.set_pv_anno_px(px(scaled_px(ANNO_PX, scale)));
     ui.set_pv_index_px(px(scaled_px(INDEX_PX, scale)));
     ui.set_pv_horizontal(horizontal);
+}
+
+fn push_shelf(ui: &MainWindow, dir: &Path) {
+    let cards =
+        pangyi_settings::shelf_cards(dir, ui.get_shelf_tab(), ui.get_shelf_query().as_str());
+    ui.set_shelf_empty(cards.is_empty());
+    ui.set_shelf_added(pangyi_settings::added_label(pangyi_settings::added_count(dir)).into());
+    let books: Vec<ShelfBook> = cards
+        .iter()
+        .map(|card| ShelfBook {
+            id: card.id.as_str().into(),
+            title: card.title.as_str().into(),
+            category: card.category.as_str().into(),
+            blurb: card.blurb.as_str().into(),
+            words: card.words.as_str().into(),
+            added: card.added,
+            motif: card.motif,
+            cover_label: card.cover_label.as_str().into(),
+            cover_top: rgb(card.cover_top),
+            cover_bottom: rgb(card.cover_bottom),
+            tag_bg: rgb(card.tag_bg),
+            tag_fg: rgb(card.tag_fg),
+        })
+        .collect();
+    ui.set_shelf_books(slint::ModelRc::new(slint::VecModel::from(books)));
+}
+
+fn rgb(value: (u8, u8, u8)) -> slint::Color {
+    slint::Color::from_rgb_u8(value.0, value.1, value.2)
 }
 
 fn push_stats(ui: &MainWindow, counts: &LocalCounts) {

@@ -1,17 +1,18 @@
 //! 旁译设置程序的纯逻辑。
 //!
-//! 界面在 `main.rs`。这里不链接输入法，不读词库表，也不联网。
+//! 界面在 `main.rs`。这里不链接输入法，不读内置词库表。
+//! 唯一的联网是词书下载，放在 `wordbook_fetch`，不进输入法 DLL。
 //! 设置真源仍是输入法里的 `ime/src/settings.rs`；本包抄了同一套读入规则，
 //! 写回时比旧的整文件 `save()` 更窄：改前重读，只改一个键。
 
 mod colors;
-mod lexicon;
 pub mod learned;
+mod lexicon;
 mod local_files;
-mod settings_file;
-mod updater_cfg;
 #[path = "../../shared/quick_add.rs"]
 pub mod quick_add;
+mod settings_file;
+mod updater_cfg;
 pub use lexicon::quick_add_word;
 
 pub use colors::{
@@ -44,7 +45,7 @@ mod guard {
     use std::fs;
     use std::path::Path;
 
-    fn read_tree(dir: &Path, out: &mut String) {
+    fn read_tree(dir: &Path, skip: &[&str], out: &mut String) {
         for entry in fs::read_dir(dir).unwrap() {
             let entry = entry.unwrap();
             let path = entry.path();
@@ -52,8 +53,15 @@ mod guard {
                 if path.file_name().is_some_and(|name| name == "target") {
                     continue;
                 }
-                read_tree(&path, out);
+                read_tree(&path, skip, out);
             } else if path.is_file() {
+                if path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .is_some_and(|name| skip.contains(&name))
+                {
+                    continue;
+                }
                 if let Ok(text) = fs::read_to_string(&path) {
                     out.push_str(&text);
                     out.push('\n');
@@ -63,20 +71,14 @@ mod guard {
     }
 
     #[test]
-    fn package_does_not_add_network_or_the_ime_dictionary() {
+    fn package_does_not_embed_the_ime_dictionary() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
         let mut blob = String::new();
-        read_tree(&root.join("src"), &mut blob);
-        read_tree(&root.join("ui"), &mut blob);
+        read_tree(&root.join("src"), &[], &mut blob);
+        read_tree(&root.join("ui"), &[], &mut blob);
         blob.push_str(&fs::read_to_string(root.join("Cargo.toml")).unwrap());
         // 针分成两段，避免本测试自己的源码被扫进去。
         let needles = [
-            ["ure", "q"],
-            ["req", "west"],
-            ["hy", "per"],
-            ["Tcp", "Stream"],
-            ["Win", "Http"],
-            ["win", "http"],
             ["account", ".dat"],
             ["dict", ".tsv"],
             ["lm", ".tsv"],
@@ -93,6 +95,46 @@ mod guard {
                 !contains_as_its_own_token(&blob, &needle),
                 "设置程序里不该出现 {needle}"
             );
+        }
+    }
+
+    #[test]
+    fn only_the_wordbook_fetcher_names_a_network_client() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let mut blob = String::new();
+        read_tree(&root.join("src"), &["wordbook_fetch.rs"], &mut blob);
+        read_tree(&root.join("ui"), &[], &mut blob);
+        let client = ["ure", "q"];
+        let others = [
+            ["req", "west"],
+            ["hy", "per"],
+            ["Tcp", "Stream"],
+            ["Win", "Http"],
+            ["win", "http"],
+        ];
+        for parts in others {
+            let needle = format!("{}{}", parts[0], parts[1]);
+            assert!(
+                !contains_as_its_own_token(&blob, &needle),
+                "除词书下载外不该出现 {needle}"
+            );
+        }
+        let name = format!("{}{}", client[0], client[1]);
+        assert!(
+            !contains_as_its_own_token(&blob, &name),
+            "除词书下载外不该出现 {name}"
+        );
+        let fetch = fs::read_to_string(root.join("src/wordbook_fetch.rs")).unwrap();
+        let cargo = fs::read_to_string(root.join("Cargo.toml")).unwrap();
+        assert!(fetch.contains(&name), "词书下载要有 HTTP 客户端");
+        assert!(cargo.contains(&name), "词书下载的依赖要写在设置程序里");
+        for parts in others {
+            let needle = format!("{}{}", parts[0], parts[1]);
+            assert!(
+                !contains_as_its_own_token(&cargo, &needle),
+                "Cargo.toml 不该出现 {needle}"
+            );
+            assert!(!contains_as_its_own_token(&fetch, &needle) || needle == name);
         }
     }
 
@@ -114,4 +156,9 @@ mod guard {
 }
 
 mod turtle;
+mod wordbook;
+mod wordbook_fetch;
 pub use turtle::{desktop_turtle_enabled, save_desktop_turtle};
+pub use wordbook::{
+    added_count, added_label, install_downloaded, shelf_cards, shelf_toggle, ShelfCard, ShelfChange,
+};

@@ -12,6 +12,7 @@ mod gloss_override;
 mod packs;
 mod quick_add;
 mod user_dict;
+mod wordbook;
 pub mod settings;
 pub mod status;
 #[cfg(windows)]

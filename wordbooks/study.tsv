@@ -1,0 +1,34 @@
+# name: 留学办事
+# category: 留学办事
+# description: 学校、宿舍和到了以后要办的手续。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+大学	daxue	университе́т
+学生	xuesheng	студе́нт
+老师	laoshi	учитель
+课程	kecheng	курс
+专业	zhuanye	специа́льность
+宿舍	sushe	общежи́тие
+图书馆	tushuguan	библиоте́ка
+食堂	shitang	столо́вая
+注册	zhuce	регистра́ция
+学生证	xueshengzheng	студе́нческий биле́т
+成绩	chengji	оце́нка
+奖学金	jiangxuejin	стипе́ндия
+签证	qianzheng	ви́за
+护照	huzhao	па́спорт
+大使馆	dashiguan	посольство
+银行	yinhang	банк
+保险	baoxian	страхо́вка
+医院	yiyuan	больница
+申请	shenqing	заявле́ние
+截止日期	jiezhiriqi	крайний срок
+同学	tongxue	однока́шник
+教室	jiaoshi	класс
+作业	zuoye	дома́шнее зада́ние
+考试	kaoshi	экзамен
+毕业	biye	оканчивать учебное заведение
+留学	liuxue	уче́ба за грани́цей

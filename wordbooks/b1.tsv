@@ -1,0 +1,65 @@
+# name: 基础俄语 B1
+# category: 基础等级
+# description: 看法、计划和学习工作里更抽象的词。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+意见	yijian	мне́ние
+同意	tongyi	согла́сие
+反对	fandui	возражать
+决定	jueding	реше́ние
+计划	jihua	план
+经验	jingyan	о́пыт
+机会	jihui	возмо́жность
+解决	jiejue	реши́ть
+比较	bijiao	сра́внивать
+重要	zhongyao	важный
+可能	keneng	возможность
+应该	yinggai	следует
+必须	bixu	до́лжен
+虽然	suiran	хотя
+如果	ruguo	если
+为了	weile	для того чтобы
+关于	guanyu	каса́тельно
+例如	liru	например
+特别	tebie	особенный
+一般	yiban	обы́чно
+经常	jingchang	часто
+最近	zuijin	в после́днее вре́мя
+以前	yiqian	ра́ньше
+以后	yihou	по́сле
+文化	wenhua	культура
+历史	lishi	исто́рия
+社会	shehui	о́бщество
+经济	jingji	эконо́мика
+环境	huanjing	среда́
+发展	fazhan	разви́тие
+教育	jiaoyu	образова́ние
+大学	daxue	университе́т
+专业	zhuanye	специа́льность
+课程	kecheng	курс
+考试	kaoshi	экзамен
+成绩	chengji	оце́нка
+面试	mianshi	интервью́
+简历	jianli	резюме́
+合同	hetong	договор
+工资	gongzi	жа́лование
+同事	tongshi	колле́га
+经理	jingli	управля́ющий
+会议	huiyi	собра́ние
+邮件	youjian	по́чта
+通知	tongzhi	оповести́ть
+讨论	taolun	обсуждать
+建议	jianyi	предложе́ние
+责任	zeren	отве́тственность
+目标	mubiao	цель
+结果	jieguo	результа́т
+原因	yuanyin	причина
+影响	yingxiang	влияние
+选择	xuanze	выбирать
+改变	gaibian	измене́ние
+继续	jixu	продолжать
+开始	kaishi	начинать
+完成	wancheng	завершать

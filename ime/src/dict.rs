@@ -485,7 +485,8 @@ fn hit_of(line: &'static str) -> Option<Hit> {
     let freq: u64 = it.next().and_then(|s| s.parse().ok()).unwrap_or(0);
     let ru = it.next().unwrap_or("");
     let ru = crate::gloss_override::ru_for(word, py, disp, ru);
-    let ru = crate::user_dict::overlay_ru(word, py, disp, ru);
+    let ru = crate::wordbook::overlay_ru(word, py, disp, ru);
+    let ru = crate::user_dict::overlay_ru(word, py, disp, ru.as_ref());
     let _ini = it.next();
     let src = it.next().unwrap_or("");
     let tier = match src {
@@ -602,9 +603,10 @@ fn blended_rank(freq: u64, word: &str, tier: u8) -> f64 {
 /// 1~2 字母前缀走预热的按词频排的表。之前只留 max_cands*3 条，
 /// 用户看到的就永远是那八九个，翻不动。
 pub fn lookup(ascii: &str) -> Vec<Hit> {
-    // 整次查找钉住同一份用户词库和表情包，避免读到一半被重载。
+    // 整次查找钉住同一份用户词库、表情包和词书，避免读到一半被重载。
     let _user_snap = crate::user_dict::activate_snap();
     let _pack_snap = crate::packs::activate_snap();
+    let _book_snap = crate::wordbook::activate_snap();
     if ascii.is_empty() {
         return Vec::new();
     }
@@ -804,6 +806,8 @@ pub fn lookup(ascii: &str) -> Vec<Hit> {
     // 表情包用同一套档位，插在用户词后面（同一档里用户词更靠前）。
     crate::user_dict::merge_hits(&mut out, head, ascii);
     crate::packs::merge_hits(&mut out, head, ascii);
+    // 词书只补词典里没有的词，不改已经在词典里的词的顺序。
+    crate::wordbook::merge_hits(&mut out, head, ascii);
     out.truncate(MAX_HITS);
     out
 }
@@ -1094,10 +1098,12 @@ fn ru_first(ru: &str) -> &str {
 }
 
 /// 查一个词的俄语第一释义。逐字模式用：词上屏时跟在后面。
-/// 用户释义优先。词不在内置词典里时，只有用户只给了一种俄语才会返回。
+/// 用户释义优先，其次是已下载并启用的词书。词不在内置词典里时，
+/// 只有一种俄语才会返回。
 pub fn ru_of(word: &str) -> Option<String> {
     if let Some(e) = zh_index().by_word.get(word) {
-        let full = crate::user_dict::overlay_ru(word, e.ascii, e.disp, e.ru);
+        let book = crate::wordbook::overlay_ru(word, e.ascii, e.disp, e.ru);
+        let full = crate::user_dict::overlay_ru(word, e.ascii, e.disp, book.as_ref());
         let first = ru_first(full.as_ref());
         if first.is_empty() {
             None
@@ -1106,6 +1112,7 @@ pub fn ru_of(word: &str) -> Option<String> {
         }
     } else {
         crate::user_dict::lone_gloss(word)
+            .or_else(|| crate::wordbook::lone_gloss(word))
             .map(|g| ru_first(&g).to_string())
             .filter(|s| !s.is_empty())
     }

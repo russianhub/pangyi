@@ -7,7 +7,7 @@ name = "pangyi-settings"
 # settings/Cargo.lock 里 pangyi-settings 的版本改成标签版本。
 version = "4.22.3"
 edition = "2021"
-description = "旁译设置程序（独立于输入法 DLL，不联网）"
+description = "旁译设置程序（独立于输入法 DLL；词书下载在这里，不在输入法里）"
 # 本包源码是 MIT。链接的 Slint 按 LicenseRef-Slint-Royalty-free-2.0 使用，关于页放 AboutSlint。
 license = "MIT"
 publish = false
@@ -29,6 +29,17 @@ slint = { version = "1.19", default-features = false, features = [
     "renderer-femtovg",
     "accessibility",
 ] }
+image = { version = "0.25", optional = true, default-features = false, features = ["png"] }
+# 只给词书下载用。输入法 DLL 不依赖这个包。
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+
+[features]
+shelf-shot = ["dep:image"]
+
+[[bin]]
+name = "shelf-shot"
+path = "src/bin/shelf_shot.rs"
+required-features = ["shelf-shot"]
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_UI_Controls_Dialogs", "Win32_UI_Input_KeyboardAndMouse", "Win32_Foundation"] }

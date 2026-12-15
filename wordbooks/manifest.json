@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "categories": [
+    "全部",
+    "基础等级",
+    "生活场景",
+    "留学办事",
+    "等级考试",
+    "数字时间"
+  ],
+  "books": [
+    {
+      "id": "a1",
+      "title": "基础俄语 A1",
+      "category": "基础等级",
+      "description": "问候、人称和每天都会用到的词。",
+      "cover_label": "A1",
+      "motif": 0,
+      "count": 65,
+      "file": "a1.tsv"
+    },
+    {
+      "id": "a2",
+      "title": "基础俄语 A2",
+      "category": "基础等级",
+      "description": "天气、出行、购物和把句子连起来的词。",
+      "cover_label": "A2",
+      "motif": 1,
+      "count": 60,
+      "file": "a2.tsv"
+    },
+    {
+      "id": "b1",
+      "title": "基础俄语 B1",
+      "category": "基础等级",
+      "description": "看法、计划和学习工作里更抽象的词。",
+      "cover_label": "B1",
+      "motif": 2,
+      "count": 57,
+      "file": "b1.tsv"
+    },
+    {
+      "id": "exam",
+      "title": "对外俄语等级考试",
+      "category": "等级考试",
+      "description": "按考试里常见的办事和语言话题整理，不是官方大纲。",
+      "cover_label": "考试",
+      "motif": 3,
+      "count": 43,
+      "file": "exam.tsv"
+    },
+    {
+      "id": "traffic",
+      "title": "生活场景：交通",
+      "category": "生活场景",
+      "description": "机场、车站和路上会用到的词。",
+      "cover_label": "交通",
+      "motif": 4,
+      "count": 35,
+      "file": "traffic.tsv"
+    },
+    {
+      "id": "shopping",
+      "title": "生活场景：购物",
+      "category": "生活场景",
+      "description": "超市、价格和每天要买的东西。",
+      "cover_label": "购物",
+      "motif": 5,
+      "count": 30,
+      "file": "shopping.tsv"
+    },
+    {
+      "id": "rent",
+      "title": "生活场景：租房",
+      "category": "生活场景",
+      "description": "看房、签约和屋子里的东西。",
+      "cover_label": "租房",
+      "motif": 6,
+      "count": 23,
+      "file": "rent.tsv"
+    },
+    {
+      "id": "study",
+      "title": "留学办事",
+      "category": "留学办事",
+      "description": "学校、宿舍和到了以后要办的手续。",
+      "cover_label": "留学",
+      "motif": 7,
+      "count": 26,
+      "file": "study.tsv"
+    },
+    {
+      "id": "numbers",
+      "title": "数字与时间",
+      "category": "数字时间",
+      "description": "数字、星期和一天里的时间。",
+      "cover_label": "时间",
+      "motif": 8,
+      "count": 41,
+      "file": "numbers.tsv"
+    }
+  ]
+}

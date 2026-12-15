@@ -1,0 +1,5 @@
+# 词书下载根地址。设置程序请求「这一行 + /<id>.tsv」。
+# 不要在这个文件里写密钥、账号或查询参数。正式地址由维护者提供。
+# example.invalid 是占位，设置程序不会对它发起连接。
+# 本机要换地址时，写到 %LOCALAPPDATA%\Pangyi\wordbook-source.txt，不要提交那份文件。
+https://wordbooks.example.invalid/pangyi/v1

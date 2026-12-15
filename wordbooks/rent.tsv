@@ -1,0 +1,31 @@
+# name: 生活场景：租房
+# category: 生活场景
+# description: 看房、签约和屋子里的东西。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+房子	fangzi	дом
+房间	fangjian	ко́мната
+公寓	gongyu	кварти́ра
+房东	fangdong	арендода́тель
+房租	fangzu	аре́ндная пла́та
+押金	yajin	зало́г
+合同	hetong	договор
+钥匙	yaoshi	ключ
+家具	jiaju	ме́бель
+床	chuang	кровать
+桌子	zhuozi	стол (предмет мебели)
+椅子	yizi	стул
+厨房	chufang	кухня
+卫生间	weishengjian	ва́нная
+窗户	chuanghu	окно́
+电梯	dianti	лифт
+楼层	louceng	эта́ж
+地址	dizhi	адрес
+邻居	linju	сосе́д
+暖气	nuanqi	отопле́ние
+空调	kongtiao	кондиционе́р
+修理	xiuli	ремо́нт
+阳台	yangtai	балко́н

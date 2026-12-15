@@ -1,0 +1,43 @@
+# name: 生活场景：交通
+# category: 生活场景
+# description: 机场、车站和路上会用到的词。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+登机口	dengjikou	выход на посадку
+登机牌	dengjipai	посадочный талон
+行李提取处	xinglitiquchu	зона выдачи багажа
+换乘站	huanchengzhan	пересадочная станция
+购票机	goupiaoji	билетный автомат
+单程票	danchengpiao	билет в одну сторону
+往返票	wangfanpiao	билет туда и обратно
+靠窗座位	kaochuangzuowei	место у окна
+寄存行李	jicunxingli	сдать багаж на хранение
+随身行李	suishenxingli	ручная кладь
+入境检查	rujingjiancha	паспортный контроль при въезде
+预约接机	yuyuejieji	заказать трансфер из аэропорта
+地铁	ditie	метро́
+公交	gongjiao	общественный транспорт
+出租车	chuzuche	такси́
+火车	huoche	по́езд
+飞机	feiji	самолёт
+票	piao	билет
+车站	chezhan	авто́бусная остано́вка
+司机	siji	шофёр
+路	lu	дорога
+桥	qiao	мост
+机场	jichang	аэропо́рт
+出口	chukou	вы́ход
+入口	rukou	вход
+站台	zhantai	перрон
+行李	xingli	багаж
+地图	ditu	ка́рта
+方向	fangxiang	направление
+步行	buxing	пешко́м
+汽车	qiche	автомаши́на
+船	chuan	корабль
+自行车	zixingche	велосипед
+红绿灯	honglvdeng	светофо́р
+堵车	duche	про́бка

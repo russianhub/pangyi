@@ -1,0 +1,73 @@
+# name: 基础俄语 A1
+# category: 基础等级
+# description: 问候、人称和每天都会用到的词。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+你好	nihao	привет
+谢谢	xiexie	спаси́бо
+再见	zaijian	до свида́ния
+请	qing	пожа́луйста
+对不起	duibuqi	извини́те
+是	shi	быть
+不	bu	не
+我	wo	я
+你	ni	ты
+他	ta	он
+她	ta	она
+我们	women	мы
+朋友	pengyou	друг
+老师	laoshi	учитель
+学生	xuesheng	студе́нт
+人	ren	челове́к
+家	jia	дом
+爸爸	baba	па́па
+妈妈	mama	ма́ма
+水	shui	вода
+茶	cha	чай
+米饭	mifan	рис
+吃	chi	есть
+喝	he	пить
+去	qu	идти
+来	lai	приходить
+有	you	име́ть
+没有	meiyou	нет
+今天	jintian	сегодня
+明天	mingtian	завтра
+昨天	zuotian	вчера
+现在	xianzai	сейча́с
+早上	zaoshang	утром
+晚上	wanshang	вечер
+大	da	большо́й
+小	xiao	маленький
+好	hao	хороший
+名字	mingzi	и́мя
+中国	zhongguo	Китай
+俄罗斯	eluosi	Росси́я
+汉语	hanyu	кита́йский язы́к
+俄语	eyu	ру́сский язы́к
+学习	xuexi	учиться
+工作	gongzuo	рабо́та
+喜欢	xihuan	нравиться
+知道	zhidao	знать
+什么	shenme	что
+哪里	nali	где
+多少	duoshao	ско́лько
+一	yi	один
+二	er	два
+三	san	три
+四	si	четыре
+五	wu	пять
+六	liu	шесть
+七	qi	семь
+八	ba	восемь
+九	jiu	девять
+十	shi	десять
+也	ye	то́же
+和	he	и
+在	zai	находи́ться
+这	zhe	э́тот
+那	na	тот
+谁	shei	кто

@@ -1,6 +1,7 @@
 // 旁译设置窗口。控件用 Fluent；候选预览用旁译自己的色，不把整窗染成强调色。
 // 默认字体用微软雅黑 UI，版本号用 Segoe UI Variable。中文不依赖软件渲染器的西文回落。
 import { AboutSlint, Button, CheckBox, ComboBox, LineEdit, ListView, Palette, ScrollView, TextEdit } from "std-widgets.slint";
+import { ShelfBook, ShelfTheme, ShelfView } from "shelf.slint";
 
 export struct LexChoice {
     label: string,
@@ -941,11 +942,21 @@ export component MainWindow inherits Window {
     callback updater-toggled(bool);
     callback request-close();
 
+    in-out property <string> shelf-query: "";
+    in-out property <int> shelf-tab: 0;
+    in property <[ShelfBook]> shelf-books;
+    in property <string> shelf-added: "尚未下载";
+    in property <bool> shelf-empty: false;
+    callback shelf-changed();
+    callback shelf-toggle(string);
+
     // 配色、深浅变化时，把当前强调色同步给所有控件。
     function sync-accent() {
         Theme.accent = root.accent-index == 1 ? root.dot1 : root.accent-index == 2 ? root.dot2 : root.accent-index == 3 ? root.dot3 : root.accent-index == 4 ? root.dot4 : root.dot0;
         Theme.on-accent = root.on-accent;
         Theme.dark = root.mascot-dark;
+        ShelfTheme.accent = Theme.fill;
+        ShelfTheme.on-accent = Theme.on-accent;
     }
 
     init => {
@@ -1035,7 +1046,7 @@ export component MainWindow inherits Window {
                 }
 
                 NavItem {
-                    label: "账号与更新";
+                    label: "词书";
                     active: root.page == 4;
                     clicked => {
                         root.page = 4;
@@ -1043,10 +1054,18 @@ export component MainWindow inherits Window {
                 }
 
                 NavItem {
-                    label: "关于";
+                    label: "账号与更新";
                     active: root.page == 5;
                     clicked => {
                         root.page = 5;
+                    }
+                }
+
+                NavItem {
+                    label: "关于";
+                    active: root.page == 6;
+                    clicked => {
+                        root.page = 6;
                     }
                 }
             }
@@ -1799,7 +1818,21 @@ export component MainWindow inherits Window {
                         }
                     }
 
-                    if root.page == 4: VerticalLayout {
+                    if root.page == 4: ShelfView {
+                        query <=> root.shelf-query;
+                        tab <=> root.shelf-tab;
+                        books: root.shelf-books;
+                        added-label: root.shelf-added;
+                        empty: root.shelf-empty;
+                        changed => {
+                            root.shelf-changed();
+                        }
+                        toggle(id) => {
+                            root.shelf-toggle(id);
+                        }
+                    }
+
+                    if root.page == 5: VerticalLayout {
                         spacing: 20px;
                         alignment: start;
 
@@ -1865,7 +1898,7 @@ export component MainWindow inherits Window {
                         }
                     }
 
-                    if root.page == 5: VerticalLayout {
+                    if root.page == 6: VerticalLayout {
                         spacing: 16px;
                         alignment: start;
 

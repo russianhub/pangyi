@@ -1,0 +1,68 @@
+# name: 基础俄语 A2
+# category: 基础等级
+# description: 天气、出行、购物和把句子连起来的词。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+天气	tianqi	пого́да
+雨	yu	дождь
+冷	leng	холодный
+热	re	горячий
+医院	yiyuan	больница
+医生	yisheng	врач
+药	yao	лекарство
+病	bing	болезнь
+车站	chezhan	авто́бусная остано́вка
+火车	huoche	по́езд
+飞机	feiji	самолёт
+出租车	chuzuche	такси́
+地图	ditu	ка́рта
+左边	zuobian	ле́вая сторона́
+右边	youbian	пра́вый
+超市	chaoshi	магази́н
+商店	shangdian	магази́н
+钱	qian	деньги
+便宜	pianyi	дешёвый
+贵	gui	дорого́й
+衣服	yifu	оде́жда
+鞋	xie	обувь
+红色	hongse	кра́сный
+蓝色	lanse	си́ний
+白色	baise	бе́лый цвет
+黑色	heise	чёрный
+星期	xingqi	неделя
+小时	xiaoshi	час
+分钟	fenzhong	мину́та
+起床	qichuang	вставать с постели
+睡觉	shuijiao	спать
+洗澡	xizao	купа́ние
+电话	dianhua	телефон
+手机	shouji	мобильный телефон
+帮助	bangzhu	помощь
+问题	wenti	вопро́с
+明白	mingbai	понимать
+慢	man	медленный
+快	kuai	быстрый
+一起	yiqi	вместе
+因为	yinwei	потому что
+所以	suoyi	поэ́тому
+但是	danshi	но
+可以	keyi	можно
+需要	xuyao	ну́жно
+想	xiang	думать
+觉得	juede	счита́ть
+看	kan	смотреть
+听	ting	слу́шать
+说	shuo	говорить
+读	du	читать
+写	xie	писать
+买	mai	покупать
+卖	mai	продавать
+开	kai	открыва́ть
+关	guan	закрывать
+新	xin	новый
+旧	jiu	старый
+多	duo	много
+少	shao	ма́ло

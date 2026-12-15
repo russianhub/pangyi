@@ -1,0 +1,724 @@
+// 词书书架。封面是程序画的，不是教材书影。
+import { Palette } from "std-widgets.slint";
+
+export global ShelfTheme {
+    in-out property <color> accent: #1A8A99;
+    in-out property <color> on-accent: #FFFFFF;
+}
+
+export struct ShelfBook {
+    id: string,
+    title: string,
+    category: string,
+    blurb: string,
+    words: string,
+    added: bool,
+    motif: int,
+    cover-label: string,
+    cover-top: color,
+    cover-bottom: color,
+    tag-bg: color,
+    tag-fg: color,
+}
+
+component BookCover inherits Rectangle {
+    in property <color> top;
+    in property <color> bottom;
+    in property <string> label;
+    in property <int> motif;
+    width: 72px;
+    height: 104px;
+    border-radius: 6px;
+    background: @linear-gradient(180deg, root.top 0%, root.bottom 100%);
+    clip: true;
+
+    // 书脊
+    Rectangle {
+        width: 7px;
+        height: parent.height;
+        background: #00000033;
+    }
+
+    // 书签
+    Rectangle {
+        x: parent.width - 16px;
+        y: 0px;
+        width: 7px;
+        height: 16px;
+        background: #F6D58A;
+    }
+
+    Text {
+        x: 12px;
+        y: 6px;
+        text: "РУ";
+        font-size: 9px;
+        font-weight: 700;
+        color: #F6D58A;
+        font-family: "Segoe UI Variable";
+    }
+
+    // 洋葱头穹顶
+    if root.motif == 0: Rectangle {
+        x: (parent.width - 36px) / 2;
+        y: 24px;
+        width: 36px;
+        height: 22px;
+        border-radius: 18px;
+        background: #FFFFFF;
+    }
+    if root.motif == 0: Rectangle {
+        x: (parent.width - 24px) / 2;
+        y: 42px;
+        width: 24px;
+        height: 12px;
+        background: #FFFFFFDD;
+    }
+    if root.motif == 0: Rectangle {
+        x: parent.width / 2 - 1px;
+        y: 16px;
+        width: 2px;
+        height: 10px;
+        background: #F6D58A;
+    }
+
+    // 塔楼
+    if root.motif == 1: Rectangle {
+        x: (parent.width - 16px) / 2;
+        y: 22px;
+        width: 16px;
+        height: 36px;
+        background: #FFFFFF;
+    }
+    if root.motif == 1: Rectangle {
+        x: (parent.width - 8px) / 2;
+        y: 14px;
+        width: 8px;
+        height: 12px;
+        background: #F6D58A;
+    }
+    if root.motif == 1: Rectangle {
+        x: (parent.width - 22px) / 2;
+        y: 54px;
+        width: 22px;
+        height: 6px;
+        background: #FFFFFFCC;
+    }
+    if root.motif == 1: Rectangle {
+        x: parent.width / 2 - 5px;
+        y: 30px;
+        width: 3px;
+        height: 4px;
+        background: root.bottom;
+    }
+    if root.motif == 1: Rectangle {
+        x: parent.width / 2 + 2px;
+        y: 30px;
+        width: 3px;
+        height: 4px;
+        background: root.bottom;
+    }
+
+    // 桥
+    if root.motif == 2: Rectangle {
+        x: 14px;
+        y: 36px;
+        width: 44px;
+        height: 22px;
+        border-radius: 22px;
+        background: #FFFFFF;
+    }
+    if root.motif == 2: Rectangle {
+        x: 14px;
+        y: 48px;
+        width: 44px;
+        height: 16px;
+        background: root.bottom;
+    }
+    if root.motif == 2: Rectangle {
+        x: 16px;
+        y: 52px;
+        width: 6px;
+        height: 12px;
+        background: #FFFFFF;
+    }
+    if root.motif == 2: Rectangle {
+        x: parent.width - 22px;
+        y: 52px;
+        width: 6px;
+        height: 12px;
+        background: #FFFFFF;
+    }
+
+    // 印章
+    if root.motif == 3: Rectangle {
+        x: (parent.width - 34px) / 2;
+        y: 22px;
+        width: 34px;
+        height: 34px;
+        border-radius: 17px;
+        border-width: 2px;
+        border-color: #F6D58A;
+        background: transparent;
+    }
+    if root.motif == 3: Rectangle {
+        x: (parent.width - 10px) / 2;
+        y: 34px;
+        width: 10px;
+        height: 10px;
+        background: #FFFFFF;
+        transform-rotation: 45deg;
+    }
+
+    // 地铁拱门
+    if root.motif == 4: Rectangle {
+        x: (parent.width - 36px) / 2;
+        y: 22px;
+        width: 36px;
+        height: 28px;
+        border-radius: 18px;
+        background: #FFFFFF;
+    }
+    if root.motif == 4: Rectangle {
+        x: (parent.width - 36px) / 2;
+        y: 36px;
+        width: 36px;
+        height: 16px;
+        background: root.bottom;
+    }
+    if root.motif == 4: Rectangle {
+        x: 18px;
+        y: 54px;
+        width: 36px;
+        height: 3px;
+        background: #F6D58A;
+    }
+    if root.motif == 4: Rectangle {
+        x: 18px;
+        y: 60px;
+        width: 36px;
+        height: 2px;
+        background: #FFFFFFAA;
+    }
+
+    // 购物袋
+    if root.motif == 5: Rectangle {
+        x: (parent.width - 28px) / 2;
+        y: 30px;
+        width: 28px;
+        height: 26px;
+        border-radius: 4px;
+        background: #FFFFFF;
+    }
+    if root.motif == 5: Rectangle {
+        x: (parent.width - 16px) / 2;
+        y: 20px;
+        width: 16px;
+        height: 12px;
+        border-radius: 8px;
+        border-width: 2px;
+        border-color: #FFFFFF;
+        background: transparent;
+    }
+
+    // 房子
+    if root.motif == 6: Rectangle {
+        x: (parent.width - 36px) / 2;
+        y: 28px;
+        width: 36px;
+        height: 10px;
+        background: #F6D58A;
+    }
+    if root.motif == 6: Rectangle {
+        x: (parent.width - 20px) / 2;
+        y: 20px;
+        width: 20px;
+        height: 10px;
+        background: #F6D58A;
+    }
+    if root.motif == 6: Rectangle {
+        x: (parent.width - 28px) / 2;
+        y: 38px;
+        width: 28px;
+        height: 22px;
+        background: #FFFFFF;
+    }
+    if root.motif == 6: Rectangle {
+        x: parent.width / 2 - 4px;
+        y: 48px;
+        width: 8px;
+        height: 12px;
+        background: root.bottom;
+    }
+
+    // 柱廊
+    if root.motif == 7: Rectangle {
+        x: 16px;
+        y: 22px;
+        width: 40px;
+        height: 5px;
+        background: #FFFFFF;
+    }
+    if root.motif == 7: Rectangle {
+        x: 16px;
+        y: 54px;
+        width: 40px;
+        height: 5px;
+        background: #FFFFFF;
+    }
+    if root.motif == 7: Rectangle {
+        x: 20px;
+        y: 27px;
+        width: 5px;
+        height: 27px;
+        background: #FFFFFFDD;
+    }
+    if root.motif == 7: Rectangle {
+        x: parent.width / 2 - 2px;
+        y: 27px;
+        width: 5px;
+        height: 27px;
+        background: #FFFFFFDD;
+    }
+    if root.motif == 7: Rectangle {
+        x: parent.width - 25px;
+        y: 27px;
+        width: 5px;
+        height: 27px;
+        background: #FFFFFFDD;
+    }
+
+    // 时钟
+    if root.motif == 8: Rectangle {
+        x: (parent.width - 32px) / 2;
+        y: 22px;
+        width: 32px;
+        height: 32px;
+        border-radius: 16px;
+        border-width: 2px;
+        border-color: #FFFFFF;
+        background: transparent;
+    }
+    if root.motif == 8: Rectangle {
+        x: parent.width / 2 - 1px;
+        y: 28px;
+        width: 2px;
+        height: 10px;
+        background: #FFFFFF;
+    }
+    if root.motif == 8: Rectangle {
+        x: parent.width / 2;
+        y: 36px;
+        width: 9px;
+        height: 2px;
+        background: #F6D58A;
+    }
+
+    Rectangle {
+        y: parent.height - 28px;
+        height: 28px;
+        width: parent.width;
+        background: #00000066;
+
+        Text {
+            text: root.label;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: "Microsoft YaHei UI";
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}
+
+component ShelfButton inherits Rectangle {
+    in property <bool> added;
+    callback clicked();
+    width: 76px;
+    height: 32px;
+    border-radius: 16px;
+    background: root.added ? transparent : ShelfTheme.accent;
+    border-width: root.added ? 1px : 0px;
+    border-color: ShelfTheme.accent;
+    accessible-role: button;
+    accessible-label: root.added ? "移除" : "下载";
+
+    Text {
+        text: root.added ? "移除" : "下载";
+        color: root.added ? ShelfTheme.accent : ShelfTheme.on-accent;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: "Microsoft YaHei UI";
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+component ShelfTab inherits Rectangle {
+    in property <string> label;
+    in property <bool> selected;
+    callback clicked();
+    height: 32px;
+    min-width: caption.preferred-width + 28px;
+    horizontal-stretch: 0;
+    border-radius: 16px;
+    background: root.selected ? ShelfTheme.accent : (hit.has-hover ? Palette.foreground.with-alpha(0.08) : Palette.foreground.with-alpha(0.05));
+    accessible-role: tab;
+    accessible-label: root.label;
+
+    hit := TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            root.clicked();
+        }
+    }
+
+    caption := Text {
+        text: root.label;
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        font-family: "Microsoft YaHei UI";
+        font-size: 13px;
+        font-weight: root.selected ? 600 : 400;
+        color: root.selected ? ShelfTheme.on-accent : Palette.foreground;
+    }
+}
+
+component ShelfCard inherits Rectangle {
+    in property <ShelfBook> book;
+    callback toggle(string);
+    vertical-stretch: 0;
+    min-height: 120px;
+    border-radius: 14px;
+    background: Palette.control-background;
+    border-width: 1px;
+    border-color: Palette.foreground.with-alpha(0.08);
+    drop-shadow-blur: 18px;
+    drop-shadow-offset-y: 6px;
+    drop-shadow-color: #00000012;
+
+    HorizontalLayout {
+        padding: 14px;
+        spacing: 14px;
+
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            BookCover {
+                vertical-stretch: 0;
+                top: book.cover-top;
+                bottom: book.cover-bottom;
+                label: book.cover-label;
+                motif: book.motif;
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 6px;
+            horizontal-stretch: 1;
+
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Text {
+                    text: book.title;
+                    font-family: "Microsoft YaHei UI";
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: Palette.foreground;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+                if book.added: Rectangle {
+                    vertical-stretch: 0;
+                    horizontal-stretch: 0;
+                    height: 20px;
+                    border-radius: 10px;
+                    background: #E5F6EE;
+                    HorizontalLayout {
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        alignment: center;
+                        Text {
+                            text: "已下载";
+                            font-size: 11px;
+                            font-weight: 600;
+                            color: #1B7A45;
+                            font-family: "Microsoft YaHei UI";
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+            }
+
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Rectangle {
+                    vertical-stretch: 0;
+                    horizontal-stretch: 0;
+                    height: 22px;
+                    border-radius: 6px;
+                    background: book.tag-bg;
+                    HorizontalLayout {
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        alignment: center;
+                        Text {
+                            text: book.category;
+                            font-size: 12px;
+                            font-weight: 600;
+                            color: book.tag-fg;
+                            font-family: "Microsoft YaHei UI";
+                        }
+                    }
+                }
+                Text {
+                    text: book.words;
+                    font-size: 13px;
+                    color: Palette.foreground.with-alpha(0.62);
+                    font-family: "Microsoft YaHei UI";
+                    vertical-alignment: center;
+                }
+            }
+
+            Text {
+                text: book.blurb;
+                font-size: 13px;
+                color: Palette.foreground.with-alpha(0.62);
+                font-family: "Microsoft YaHei UI";
+                wrap: no-wrap;
+                overflow: elide;
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            ShelfButton {
+                vertical-stretch: 0;
+                added: book.added;
+                accessible-label: (book.added ? "移除 " : "下载 ") + book.title;
+                clicked => {
+                    root.toggle(book.id);
+                }
+            }
+        }
+    }
+}
+
+export component ShelfView inherits VerticalLayout {
+    in-out property <string> query;
+    in-out property <int> tab;
+    in property <[ShelfBook]> books;
+    in property <string> added-label: "尚未下载";
+    in property <bool> empty: false;
+    callback changed();
+    callback toggle(string);
+    spacing: 16px;
+    alignment: start;
+
+    HorizontalLayout {
+        spacing: 16px;
+        alignment: start;
+
+        VerticalLayout {
+            spacing: 4px;
+            horizontal-stretch: 1;
+            Text {
+                text: "词书";
+                font-family: "Microsoft YaHei UI";
+                font-size: 24px;
+                font-weight: 600;
+                color: Palette.foreground;
+            }
+            Text {
+                text: "下载到本机并启用后，候选窗优先显示这本书里的俄语释义。你自己写的俄语仍然优先。";
+                font-family: "Microsoft YaHei UI";
+                font-size: 13px;
+                wrap: word-wrap;
+                color: Palette.foreground.with-alpha(0.66);
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            Rectangle {
+                vertical-stretch: 0;
+                horizontal-stretch: 0;
+                height: 30px;
+                border-radius: 15px;
+                background: ShelfTheme.accent.with-alpha(0.12);
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    alignment: center;
+                    Text {
+                        text: root.added-label;
+                        font-size: 12px;
+                        font-weight: 600;
+                        color: ShelfTheme.accent;
+                        font-family: "Microsoft YaHei UI";
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        height: 42px;
+        border-radius: 21px;
+        background: Palette.control-background;
+        border-width: 1px;
+        border-color: Palette.foreground.with-alpha(0.10);
+        vertical-stretch: 0;
+
+        Rectangle {
+            x: 16px;
+            y: 13px;
+            width: 14px;
+            height: 14px;
+            border-radius: 7px;
+            border-width: 1.5px;
+            border-color: Palette.foreground.with-alpha(0.45);
+            background: transparent;
+        }
+        Rectangle {
+            x: 27px;
+            y: 25px;
+            width: 7px;
+            height: 1.5px;
+            background: Palette.foreground.with-alpha(0.45);
+            transform-rotation: 45deg;
+        }
+
+        if root.query == "": Text {
+            x: 42px;
+            y: 0px;
+            height: 42px;
+            text: "搜索词书、等级或场景";
+            font-size: 14px;
+            color: Palette.foreground.with-alpha(0.45);
+            font-family: "Microsoft YaHei UI";
+            vertical-alignment: center;
+        }
+
+        TextInput {
+            x: 40px;
+            y: 0px;
+            width: parent.width - 56px;
+            height: 42px;
+            text <=> root.query;
+            single-line: true;
+            font-size: 14px;
+            font-family: "Microsoft YaHei UI";
+            vertical-alignment: center;
+            accessible-label: "搜索词书";
+            changed text => {
+                root.changed();
+            }
+        }
+    }
+
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+
+        ShelfTab {
+            label: "全部";
+            selected: root.tab == 0;
+            clicked => {
+                root.tab = 0;
+                root.changed();
+            }
+        }
+        ShelfTab {
+            label: "基础等级";
+            selected: root.tab == 1;
+            clicked => {
+                root.tab = 1;
+                root.changed();
+            }
+        }
+        ShelfTab {
+            label: "生活场景";
+            selected: root.tab == 2;
+            clicked => {
+                root.tab = 2;
+                root.changed();
+            }
+        }
+        ShelfTab {
+            label: "留学办事";
+            selected: root.tab == 3;
+            clicked => {
+                root.tab = 3;
+                root.changed();
+            }
+        }
+        ShelfTab {
+            label: "等级考试";
+            selected: root.tab == 4;
+            clicked => {
+                root.tab = 4;
+                root.changed();
+            }
+        }
+        ShelfTab {
+            label: "数字时间";
+            selected: root.tab == 5;
+            clicked => {
+                root.tab = 5;
+                root.changed();
+            }
+        }
+    }
+
+    if !root.empty: VerticalLayout {
+        spacing: 12px;
+        alignment: start;
+        for book in root.books: ShelfCard {
+            book: book;
+            toggle(id) => {
+                root.toggle(id);
+            }
+        }
+    }
+
+    if root.empty: Rectangle {
+        height: 132px;
+        border-radius: 14px;
+        background: Palette.control-background;
+        border-width: 1px;
+        border-color: Palette.foreground.with-alpha(0.08);
+        vertical-stretch: 0;
+        Text {
+            text: "没有找到相关词书";
+            font-family: "Microsoft YaHei UI";
+            font-size: 14px;
+            color: Palette.foreground.with-alpha(0.62);
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}

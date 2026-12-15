@@ -1,0 +1,38 @@
+# name: 生活场景：购物
+# category: 生活场景
+# description: 超市、价格和每天要买的东西。
+# license: CC-BY-SA-4.0
+# 词条按主题从本仓库可再分发的词典整理，不是任何教材的词表。
+# 俄语取自 data/gloss-overrides.tsv 或 ime/src/dict.tsv 的义项，见 NOTICE.md。
+# 来源标成 orig 的行是旁译项目原创；标成 theme 的行来自 dictionaries/ 里的项目词表。
+# 列：简体<TAB>拼音<TAB>俄语
+超市	chaoshi	магази́н
+商店	shangdian	магази́н
+价格	jiage	цена́
+便宜	pianyi	дешёвый
+贵	gui	дорого́й
+现金	xianjin	нали́чные
+收据	shouju	чек
+衣服	yifu	оде́жда
+鞋	xie	обувь
+水果	shuiguo	фрукт
+蔬菜	shucai	о́вощ
+面包	mianbao	хлеб
+牛奶	niunai	коро́вье молоко́
+肉	rou	мясо
+鱼	yu	рыба
+鸡蛋	jidan	яйцо́
+盐	yan	соль
+糖	tang	сахар
+水	shui	вода
+茶	cha	чай
+咖啡	kafei	ко́фе
+苹果	pingguo	я́блоко
+香蕉	xiangjiao	бана́н
+大米	dami	рис
+尺寸	chicun	разме́р
+颜色	yanse	цвет
+购物袋	gouwudai	паке́т
+打折	dazhe	ски́дка
+付款	fukuan	платёж
+找零	zhaoling	сда́ча
