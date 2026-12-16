@@ -5,6 +5,7 @@ mod config;
 
 use std::{
     cell::{Cell, RefCell},
+    collections::BTreeSet,
     ffi::OsStr,
     io::{self, Write},
     os::windows::ffi::OsStrExt,
@@ -42,7 +43,7 @@ use windows::{
 const CLASS: PCWSTR = w!("PangyiDesktopTurtle");
 const TIMER: usize = 1;
 const POSITION_FILE: &str = "desktop-turtle-position.txt";
-static CLASS_USERS: Mutex<usize> = Mutex::new(0);
+static WINDOW_THREADS: Mutex<BTreeSet<u32>> = Mutex::new(BTreeSet::new());
 
 thread_local! {
     static PET: RefCell<ThreadPet> = RefCell::new(ThreadPet::default());
@@ -66,6 +67,9 @@ impl Host {
             pet.users += 1;
             if pet.window.is_none() {
                 pet.window = Window::new();
+                if pet.window.is_none() {
+                    crate::log("桌宠窗口初始化失败");
+                }
             }
         });
     }
@@ -136,8 +140,8 @@ impl Window {
             )
             .ok()?;
             let instance = HINSTANCE(module.0);
-            let mut users = CLASS_USERS.lock().ok()?;
-            if *users == 0 {
+            let mut threads = WINDOW_THREADS.lock().ok()?;
+            if threads.is_empty() {
                 let class = WNDCLASSW {
                     hInstance: instance,
                     lpszClassName: CLASS,
@@ -164,13 +168,13 @@ impl Window {
                 None,
             );
             if hwnd.0 == 0 {
-                if *users == 0 {
+                if threads.is_empty() {
                     let _ = UnregisterClassW(CLASS, instance);
                 }
                 return None;
             }
-            *users += 1;
-            drop(users);
+            threads.insert(GetCurrentThreadId());
+            drop(threads);
 
             let state = Rc::new(RefCell::new(State::new(dir)));
             set_userdata(hwnd, Rc::as_ptr(&state) as isize);
@@ -193,9 +197,9 @@ impl Drop for Window {
             let _ = KillTimer(self.hwnd, TIMER);
             set_userdata(self.hwnd, 0);
             let _ = DestroyWindow(self.hwnd);
-            if let Ok(mut users) = CLASS_USERS.lock() {
-                *users -= 1;
-                if *users == 0 {
+            if let Ok(mut threads) = WINDOW_THREADS.lock() {
+                threads.remove(&GetCurrentThreadId());
+                if threads.is_empty() {
                     let _ = UnregisterClassW(CLASS, self.instance);
                 }
             }
@@ -259,7 +263,25 @@ impl State {
         } else {
             fg
         };
-        let focused = fg.0 != 0 && GetWindowThreadProcessId(focus, None) == GetCurrentThreadId();
+        let mut foreground_pid = 0;
+        let foreground_thread = if fg.0 != 0 {
+            GetWindowThreadProcessId(fg, Some(&mut foreground_pid))
+        } else {
+            0
+        };
+        let focus_thread = if focus.0 != 0 {
+            GetWindowThreadProcessId(focus, None)
+        } else {
+            0
+        };
+        let focused = WINDOW_THREADS.lock().is_ok_and(|threads| {
+            art::display_thread(
+                foreground_pid == std::process::id(),
+                foreground_thread,
+                focus_thread,
+                &threads,
+            ) == Some(GetCurrentThreadId())
+        });
         if focused
             && self
                 .config_read
