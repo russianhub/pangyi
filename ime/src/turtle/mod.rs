@@ -213,7 +213,7 @@ struct State {
     last_frame: Instant,
     interval_ms: u32,
     pos: (i32, i32),
-    anchored: bool,
+    saved_pos: Option<(i32, i32)>,
     dpi: u32,
     drag: Option<POINT>,
 }
@@ -230,7 +230,7 @@ impl State {
             last_frame: Instant::now(),
             interval_ms: 150,
             pos: (0, 0),
-            anchored: false,
+            saved_pos: None,
             dpi: 96,
             drag: None,
         }
@@ -260,11 +260,11 @@ impl State {
             fg
         };
         let focused = fg.0 != 0 && GetWindowThreadProcessId(focus, None) == GetCurrentThreadId();
-        if focused
+        let refresh_config = focused
             && self
                 .config_read
-                .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(500))
-        {
+                .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(500));
+        if refresh_config {
             self.enabled = std::fs::read_to_string(self.dir.join(config::ENABLE_FILE))
                 .is_ok_and(|value| config::enabled(&value));
             self.config_read = Some(now);
@@ -305,26 +305,31 @@ impl State {
             redraw = true;
         }
         let mut position_changed = false;
-        if redraw && self.drag.is_none() {
-            let saved = std::fs::read_to_string(self.dir.join(POSITION_FILE))
-                .ok()
-                .and_then(|text| art::parse_point(&text));
-            self.anchored = saved.is_some();
-            let area = if let Some((x, y)) = saved {
-                MonitorFromPoint(POINT { x, y }, MONITOR_DEFAULTTONEAREST)
-            } else {
-                MonitorFromWindow(fg, MONITOR_DEFAULTTONEAREST)
-            };
-            if let Some(work) = work_area(area) {
-                let new = art::home(work, self.size(), saved, (16 * self.dpi / 96) as i32);
-                position_changed = new != self.pos;
-                self.pos = new;
+        if self.drag.is_none() {
+            if redraw {
+                self.saved_pos = std::fs::read_to_string(self.dir.join(POSITION_FILE))
+                    .ok()
+                    .and_then(|text| art::parse_point(&text));
             }
-        } else if !self.anchored && self.drag.is_none() {
-            if let Some(work) = work_area(MonitorFromWindow(fg, MONITOR_DEFAULTTONEAREST)) {
-                let new = art::home(work, self.size(), None, (16 * self.dpi / 96) as i32);
-                position_changed = new != self.pos;
-                self.pos = new;
+            // Recheck the work area on the existing settings cadence even
+            // when the pet is anchored and the foreground DPI did not change.
+            // A disconnected screen or moved taskbar must not strand the pet.
+            if redraw || refresh_config || self.saved_pos.is_none() {
+                let area = if let Some((x, y)) = self.saved_pos {
+                    MonitorFromPoint(POINT { x, y }, MONITOR_DEFAULTTONEAREST)
+                } else {
+                    MonitorFromWindow(fg, MONITOR_DEFAULTTONEAREST)
+                };
+                if let Some(work) = work_area(area) {
+                    let new = art::home(
+                        work,
+                        self.size(),
+                        self.saved_pos,
+                        (16 * self.dpi / 96) as i32,
+                    );
+                    position_changed = new != self.pos;
+                    self.pos = new;
+                }
             }
         }
         if position_changed && !redraw {
@@ -398,6 +403,9 @@ impl State {
             self.pos = art::home(work, self.size(), Some(self.pos), 0);
             self.move_window(hwnd);
         }
+        // Only a deliberate drag changes the anchor; monitor changes merely
+        // clamp its on-screen position until the original space is available.
+        self.saved_pos = Some(self.pos);
         if let Err(error) = save_position(&self.dir, self.pos) {
             crate::log(&format!("桌宠位置保存失败: {error}"));
         }
@@ -533,7 +541,6 @@ unsafe extern "system" fn window_proc(
                     if GetCursorPos(&mut pt).is_ok() {
                         SetCapture(hwnd);
                         state.drag = Some(pt);
-                        state.anchored = true;
                         state.interval(hwnd, 16);
                     }
                 }
